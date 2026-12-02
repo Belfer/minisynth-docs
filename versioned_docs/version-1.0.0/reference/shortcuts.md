@@ -52,6 +52,11 @@ Two rows of keys play about two and a half octaves, laid out like a piano: the l
 | I O P [ ] | MIDI 72, 74, 76, 77, 79 (white keys) |
 | , . / | MIDI 60, 62, 64 (same as Q, W, E) |
 
+- Velocity is fixed at 0.8.
+- A held key keeps its note if you change the octave or key, and releases it when you let go.
+- Keys don't play while you're typing in a text field or a dialog is open, or while Ctrl or Alt is held.
+- Switching to another window releases all notes.
+
 Note names here use the convention where MIDI 60 is C4; some DAWs call it C3.
 
 The on-screen **Keyboard** window has all 88 piano notes: press and sweep across it with the mouse (see [Keyboard](../getting-started/tour.md#keyboard-app-only)).

@@ -25,6 +25,10 @@ A filter envelope from 300 Hz to 5 kHz: *Scale* 4700, *Offset* 300. For a unipol
 
 Multiply an envelope by **Voice Input / Velocity** before it reaches its destination:
 
+- **Into the VCA**: harder hits are louder. To keep some level at low velocity, map velocity through Scale Offset first (*Scale* 0.6, *Offset* 0.4).
+- **Into the filter envelope**: harder hits are brighter.
+- **Into an FM modulator's Level**: harder hits are brighter and more metallic (electric pianos).
+
 ## Pitch: detune, octaves and vibrato
 
 Pitch is in Hz, so intervals are ratios: **multiply** the pitch.
@@ -34,6 +38,11 @@ Pitch is in Hz, so intervals are ratios: **multiply** the pitch.
 | 2 / 0.5 | an octave up / down |
 | 1.5 | a fifth up |
 | 1.0058 | 10 cents up |
+
+- **Detuned layer**: *Voice Input / Pitch → Multiply (B = 1.006) → second oscillator*.
+- **Vibrato**: *LFO (Depth 0.005) → Scale Offset (Scale 1, Offset 1) → Multiply* with the pitch.
+- **Transposition in semitones**: **Note To Freq** from *Voice Input / Note* with *Semitones* set.
+- **Pitch envelope** (808s, drum toms, "yoi" basses): *ADSR (short Decay, Sustain 0) → Scale Offset (Scale 1, Offset 1) → Multiply* with the pitch. The pitch starts an octave up and drops to the note.
 
 ## Key tracking
 

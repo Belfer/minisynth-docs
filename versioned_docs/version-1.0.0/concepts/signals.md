@@ -18,6 +18,11 @@ Each pin has a type. The type tells you what values the pin expects or produces,
 
 Connecting different types is often exactly what you want:
 
+- **Audio into Control**: audio-rate modulation, for example an oscillator into a filter Cutoff for FM-like growls.
+- **Control into Gate**: an LFO square into an ADSR Gate retriggers the envelope rhythmically.
+- **Gate into Trigger**: Voice Input / Gate into LFO Reset restarts the LFO with every note.
+- **Pitch into Control**: Voice Input / Pitch through Scale Offset into a filter Cutoff makes the filter follow the keyboard.
+
 Watch the ranges: a Pitch output (hundreds of Hz) into an input that expects 0 to 1 won't do anything sensible without a Scale Offset or Multiply in between.
 
 ## Unconnected inputs

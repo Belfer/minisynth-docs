@@ -19,6 +19,8 @@ Describe the sound, how you'll play it, and which controls you want. For example
 The AI answers with the file in a code block. Good things to ask for:
 
 - **Controls**: name the knobs you want; they become [variables](../concepts/parameters.md) on the Controls tab and DAW parameters.
+- **Playing range**: a bass played around C1-C2, a lead, chords.
+- **Character**: "darker", "more aggressive", "wider in stereo". You can keep asking for changes to the same file.
 
 ## 3. Save it and check it
 
@@ -37,3 +39,6 @@ It prints `OK` and a summary, or each problem (with its line number when the fil
 ## Tips
 
 - **Start from a sample.** Attach a [sample project](samples.md) close to what you want and ask for changes to it.
+- **One change at a time** works better than a long list.
+- **Check the levels.** If it's very loud or quiet, ask for the output Utility Gain to change, or adjust the Volume variable.
+- The AI can't embed audio files (wavetables or samples from WAV files). Load those yourself with *Load WAV...* in the Inspector after opening the synth.

@@ -9,6 +9,13 @@
 
 A `.msy` file is the synth itself. There's no separate compiled format: MiniSynth compiles the graph whenever it loads one, which takes a moment. It holds:
 
+- every node, with its type, id and position on the canvas;
+- every link;
+- the value of every unconnected input;
+- the variables (the synth's controls) and which Variable node outputs which variable;
+- the canvas zoom and scroll;
+- any loaded wavetables, samples and curves (embedded, so the file is self-contained).
+
 It's a readable text file, one item per line, so synths diff and merge well in version control, and you (or an AI model) can write or edit one by hand. If an edit goes wrong, open it in the editor and fix the graph.
 
 ```text
@@ -44,6 +51,8 @@ MiniSynth keeps its own files in one folder in your user account, shared by the 
 | macOS | `~/Library/Application Support/MiniSynth` |
 | Linux | `~/.config/MiniSynth` (or `$XDG_CONFIG_HOME/MiniSynth`) |
 
+- `settings.ini`: your settings, such as the theme. Plain `key=value` lines.
+- `imgui.ini`: the standalone app's window layout. Delete it (or use **View > Reset Layout**) to get the default layout back.
 - `logs/`: logs you turn on, such as the [VST2 host log](../getting-started/plugins.md#debugging-a-host).
 
 Deleting the folder resets everything; synths are never stored there.
