@@ -2,6 +2,7 @@
 
 MiniSynth comes as:
 
+- **MiniSynth**, the standalone app: the editor plus a playable keyboard, using your default sound card.
 - **MiniSynth** as a VST3 and a VST2 plugin: the synth's controls, with the whole editor inside. See [Using the plugin in a DAW](plugins.md).
 - The **sample projects**: over forty finished instruments to open and take apart. See [The sample projects](../guides/samples.md).
 
@@ -13,11 +14,11 @@ Download the latest version for your system from the [download page](https://bel
 
 | System | File | Start the app |
 |---|---|---|
-| Windows | `MiniSynth-<version>-windows-x64.zip` | `app/mini_synth.exe` |
-| macOS | `MiniSynth-<version>-macos-universal.zip` | `app/mini_synth` |
-| Linux | `MiniSynth-<version>-linux-x64.tar.gz` | `app/mini_synth` |
+| Windows | `MiniSynth-<version>-windows-x64.zip` | `MiniSynth.exe` |
+| macOS | `MiniSynth-<version>-macos-universal.zip` | `MiniSynth` |
+| Linux | `MiniSynth-<version>-linux-x64.tar.gz` | `MiniSynth` |
 
-Each download has four folders: `app/` (the standalone app), `VST3/` and `VST2/` (the plugins) and `samples/` (the sample projects), plus the third-party notices. The app keeps its settings in your user folder (see [Files and formats](../reference/files.md#other-files)), so you can put it anywhere. Every version, older ones included, is also on the [releases page](https://github.com/Belfer/minisynth-docs/releases).
+Each download has the standalone app at the top, three folders, `VST3/` and `VST2/` (the plugins) and `samples/` (the sample projects), and the third-party notices. The app keeps its settings in your user folder (see [Files and formats](../reference/files.md#other-files)), so you can put it anywhere. Every version, older ones included, is also on the [releases page](https://github.com/Belfer/minisynth-docs/releases).
 
 ### macOS: first launch
 

@@ -18,8 +18,21 @@ Supported files: PCM 8, 16, 24 or 32-bit, or 32/64-bit float WAV, at any sample 
 
 ## Wavetables
 
+- Each frame is a single cycle. If the file comes from Serum (or another tool that writes a `clm` chunk), the frame size is read from the file. Otherwise frames are 2048 samples; a shorter file is treated as one cycle and resampled.
+- Up to 256 frames are kept; larger tables are thinned evenly.
+- Stereo files are mixed to mono.
+- *Position* 0 is the first frame and 1 the last; positions in between crossfade the two nearest frames.
+- When loading, every frame is band-limited for each octave, so the oscillator stays alias-free over the whole keyboard.
+
 Without a loaded table, the oscillator uses its built-in *Table* choice (Basic Shapes, Pulse Width, Harmonic Sweep, Vocal, Sync).
 
 ## Samples
 
+- Mono or stereo, kept as recorded, at the file's own sample rate (played back at the right speed at any host rate).
+- The Sample Player plays it at its recorded pitch with *Pitch* 0 and *Playback Speed* 1. To play it chromatically, set *Pitch* from the note: *Voice Input / Note → Scale Offset (Scale 1, Offset -60) → Pitch* plays the recorded pitch on middle C.
+
 ## Curves
+
+- The samples, read in order, are the curve's points. Stereo files are mixed to mono. Up to 65536 points.
+- **Waveshaper (Custom)**: the points are the output for inputs from -1 (first point) to 1 (last point), linearly interpolated. A file going from -1 to 1 is a clean line; any other shape distorts. Make one in an audio editor by drawing or generating a single-cycle shape.
+- **Additive Oscillator**: the points are the amplitudes of partials 1, 2, 3 and so on (the first point is the fundamental). The `keys/rock_drawbar_organ` sample uses an 8-point curve as its drawbar setting.

@@ -2,6 +2,9 @@
 
 A synth has two kinds of values you can set:
 
+- **Variables**: the synth's controls. They appear on the **Controls** tab as knobs, sliders, drop-downs and so on, and the automatable ones are the parameters your DAW sees. You decide which values are variables.
+- **Input values**: every other unconnected input, set in the Inspector. They're part of the sound design and saved with the project, but not shown on the Controls tab or to the DAW.
+
 Changing either is instant and never recompiles. Most nodes smooth their inputs over a few milliseconds, so turning a knob or automating it doesn't click or "zipper".
 
 ## Variables
@@ -28,6 +31,10 @@ How a choice's options work depends on what it's connected to.
 
 **Connected to an input with named options** (like an Oscillator's *Waveform* or a filter's *Mode*), the options come from that input: the variable lists Sine, Saw, Square and Triangle, and each one sends exactly that waveform. You can't pick a wrong value. You're still free to:
 
+- **rename** an option: "Smooth" for Sine (the original name is shown next to a renamed one);
+- **reorder** them with the arrows: the control and the DAW follow your order;
+- **hide** ones you don't want on the front end with **x**, and bring them back from the *Hidden* list below.
+
 Connecting a choice variable to such an input replaces its options with the input's (unless they already are some of them). A Variable node also wired to an input *without* named options sends it the same numbers the named input gets (Sine 0, Saw 1, Square 2, Triangle 3); put a Scale Offset in between if it needs other numbers. If it feeds two inputs with different named options, the first one decides and a warning says so.
 
 **Not connected to such an input**, each option is a label and a number you type, for example *Left* 0, *Middle* 0.5 and *Right* 1 for a crossfader, or 0, 12 and 24 to switch octaves. Add options with **+ Option**.
@@ -35,6 +42,10 @@ Connecting a choice variable to such an input replaces its options with the inpu
 In a DAW, a choice steps through the options in your order, with your labels.
 
 ### Making variables
+
+- **Promote an input**: select a node, and in the Inspector click **Var** next to an input. The input becomes a variable with the same range, value and type, wired to the input through a new Variable node. This is the quickest way.
+- **From the Variables panel**: click **+ Variable**, set it up in the Inspector, then drag it onto the canvas to place a Variable node, and connect the node's *Value* output where you like.
+- **From the canvas**: right-click empty canvas, **Variables**, then a variable (or *New Variable*).
 
 One variable can feed any number of Variable nodes and inputs, in the voice section, the global section or both: one *Brightness* knob can open two filters and raise an FM index at once. Use **Scale Offset** between the Variable node and an input to give each destination its own amount.
 

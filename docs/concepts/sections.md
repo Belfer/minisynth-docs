@@ -24,11 +24,19 @@ Everything that **Master Output** depends on runs **once per audio block**, on t
 
 Put here everything that should be shared:
 
+- **Effects**: reverb, delay, chorus. One reverb for all notes sounds right (they share a room) and costs a sixteenth of sixteen reverbs.
+- **Dynamics**: compressor, limiter, soft clipping.
+- **Gain staging**: voices add up, so start with a gain reduction (Utility Gain at -6 to -12 dB, or a Multiply below 1).
+
 Nodes in the global section have no note: Voice Input can't reach them. An LFO here is shared by all notes (one wobble for the whole chord); in the voice section, each note has its own, starting with the note.
 
 ## Which section a node is in
 
 The compiler works it out from the connections:
+
+- Nodes that feed **Voice Output** are in the voice section.
+- Nodes that feed **Master Output** (through Voice Mix) are in the global section.
+- Nodes that reach neither output don't run, and the Engine window warns about them.
 
 A patch needs at least one of the two outputs:
 
@@ -40,6 +48,11 @@ A patch needs at least one of the two outputs:
 | Voice Output and Master Output, but nothing connects Voice Mix | Warning: the voices aren't heard |
 
 ## Rules the compiler checks
+
+- At most **one Voice Output** and **one Master Output**.
+- **Per-voice signals can't reach Master Output** directly; they must go through Voice Output and Voice Mix (the voices must be summed first).
+- **Voice Mix can't feed Voice Output**: the sum of all voices doesn't exist inside a voice.
+- **No feedback loops**: a node can't, through any path, depend on its own output. For feedback sounds, use nodes with internal feedback (Comb Filter, Delay, Flanger, Phaser, FM Operator Feedback).
 
 When a rule is broken, the Engine window shows an error and the last patch that compiled keeps playing. See [Troubleshooting](../reference/troubleshooting.md).
 

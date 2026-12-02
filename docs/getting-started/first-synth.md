@@ -15,6 +15,13 @@ Voice Mix ─▶ Multiply (Volume) ─▶ Master Output
 
 Teal **Variable** nodes feed the oscillator's waveform, the filter's cutoff and resonance, the envelope's attack and release, and the volume. They are the synth's controls, shown on the **Controls** tab.
 
+- **Voice Input** provides each note's pitch and gate.
+- **Oscillator** makes a saw wave at that pitch.
+- **Filter** removes high frequencies.
+- **ADSR** is an envelope that rises when you press a key and falls when you let go. Multiplying the sound by it (the **Multiply** node is a VCA) makes notes start and stop.
+- **Voice Output** ends the per-note part. Everything before it runs separately for every note you hold (up to 16).
+- **Voice Mix** sums all the notes, and the second **Multiply** turns them down (by *Volume*, 0.25) so chords don't clip. This *global* part runs once.
+
 Read [Voices and the global section](../concepts/sections.md) for more on the two halves.
 
 ## 2. Shape the tone

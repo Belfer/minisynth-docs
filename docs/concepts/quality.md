@@ -18,6 +18,12 @@ A digital signal can't contain frequencies above half the sample rate (the *Nyqu
 
 Nodes that deliberately don't avoid aliasing:
 
+- **Bitcrusher**: aliasing is the effect.
+- **LFO**: a modulator, not a sound source.
+- **FM Operator** and **FM Oscillator**: like hardware FM; very high indices alias.
+- **Sample Player** and **Granular Oscillator**: strong upward transposition can alias.
+- **Ladder** and **Multimode** filters: extreme drive near the top of the range can alias slightly.
+
 ## Latency
 
 A few nodes delay the signal:
@@ -33,3 +39,9 @@ Everything else has no latency. Inside these nodes the dry signal is delayed to 
 The plugins don't report latency to the host yet, so DAW delay compensation doesn't account for it.
 
 ## CPU
+
+- **Shared effects go in the global section.** A reverb in the voice section runs 16 times when 16 notes play.
+- **Oversampled nodes cost more** than simple ones; a voice with many distortion stages is the heaviest kind of patch.
+- **Unison voices and additive partials add up**: 16 unison voices or 64 partials per note are expensive in big chords.
+- Voices that have finished their release stop running.
+- Watch **Audio overruns** in the Engine window (app). If it keeps increasing, the patch is too heavy: simplify it, or reduce polyphony by playing fewer notes.

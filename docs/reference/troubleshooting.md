@@ -22,6 +22,11 @@ The **Diagnostics** section of the Engine window (in the app and in the plugin's
 
 Play the same patch in both and compare the Diagnostics:
 
+- **Noisy or crackly, with late blocks or a high peak load**: the host can't get the audio in time. Check that the plugin is a *Release build*, raise the host's buffer size, and use a lighter patch (fewer oversampled distortion stages, fewer unison voices, effects in the global section).
+- **Parameter changes keep rising while nothing is automated**: the host is sending parameter values. If they differ from the patch's values, the instrument sounds different. *Last* shows which parameter and value; compare it with the Inspector.
+- **Node blow-ups**: a node becomes unstable at the host's sample rate or with the host's parameter values. Note which patch it is and report it.
+- **A different sample rate** from the app (often 44.1 kHz in a DAW, 48 kHz in the app) shouldn't change the sound; every node and sample is tested at 44.1, 48 and 96 kHz.
+
 For a full record of what a host does, set the environment variable `MINISYNTH_VST2_LOG` to `1` (or a file path) before starting the host (see [Debugging a host](../getting-started/plugins.md#debugging-a-host)): the VST2 plugins then log every host call, parameter change, MIDI event and block.
 
 ## Engine window errors
@@ -47,11 +52,24 @@ See [Voices and the global section](../concepts/sections.md) for the rules behin
 
 ## No sound
 
+- Does the Engine window say *Graph compiles.*? If not, fix the error first.
+- Is the VCA's envelope connected to **Voice Input / Gate**? An ADSR with no gate stays at 0.
+- Is anything connected to **Voice Output / Left**? Right copies Left, but Left must be connected.
 - Did you change a filter's In from *connected* to unconnected? Audio inputs are [signal inputs](../concepts/signals.md#unconnected-inputs): silent when unconnected.
+- Sample Player, Granular Oscillator: has a WAV been loaded? Without one they're silent.
+- A Master Output with nothing connected from Voice Mix silences the voices (see the warning above).
 
 ## It's distorted or too loud
 
+- Several voices add up: put a gain reduction (Utility Gain at -6 to -12 dB) after Voice Mix and a Limiter before Master Output.
+- Resonant Comb Filters and high-resonance filters can be much louder than their input.
+- Check for DC offset (the waveform sits off-centre): pulse waves with a moving width, asymmetric distortion and bias all create it. Add a DC Blocker.
+
 ## Clicks
+
+- Notes cut off abruptly: lengthen the ADSR's *Release* (and *Attack*, if the start clicks).
+- A switch between choices (Waveform, Mode) can click, because choices change instantly; continuous controls are smoothed.
+- Modulating a signal input with a hard step (for example a Square LFO into a VCA) clicks by nature; pass it through a Slew Limiter.
 
 ## The audio stutters (standalone app)
 
@@ -71,3 +89,9 @@ Only variables marked *Automatable* are DAW parameters. Promote the input to a v
 | *The audio engine is busy. Try again.* | Importing a synth while the previous one is still being swapped in; try again. |
 
 ## Known limitations
+
+- No undo, copy/paste or duplicate yet: save often.
+- No feedback loops between nodes.
+- No pitch bend, portamento (glide between notes), MIDI input devices in the app, or host tempo sync yet.
+- The plugins don't report their latency to the host.
+- The plugin windows on macOS and Linux are new: they build and pass the automated tests, but have had less testing in DAWs than on Windows. Please report problems.

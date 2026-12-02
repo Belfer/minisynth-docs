@@ -43,6 +43,9 @@ FM Operator (sine, Feedback 0.2) ─▶ Multiply ◀─ v (depth 0.04 → 0.22) 
                      └─▶ Wavetable Oscillator / Phase Mod (saw) ─┘
 ```
 
+- The **unison stack** gives the width and the thick, beating texture. Its two outputs stay separate, so the left and right channels are processed separately all the way through.
+- The **FM'd wavetable** (like Serum's *FM from B*) is the grit, mixed into both sides. Its FM depth follows the vowel: as the vowel opens, the sound gets gnarlier.
+
 ## 3. A comb tuned to the note
 
 ```text
@@ -74,7 +77,14 @@ vowel ─▶ Saturation (Tanh 4 dB) ─▶ high-pass 110 Hz (two in series, 24 d
 both sides ─▶ Multiband Compressor (Depth 0.5) ─▶ Stereo Width (1.25)
 ```
 
+- The steep **high-pass** hands everything below 110 Hz to the sub and body. A gentle slope lets the growl's own fundamental leak through and fight the sub.
+- The **Multiband Compressor** at half depth is OTT used as glue: it brings out detail in each band without flattening the dynamics.
+- **Stereo Width** spreads the mids a little further. The sub and body join afterwards, so the low end stays mono.
+
 ## 6. Body and sub
+
+- **Body**: a saw at the note's pitch through a driven **Ladder Filter** at 320 Hz, high-passed at 60 Hz. It fills the low mids under the growl, where a bass's weight lives above the sub.
+- **Sub**: a **Sub Oscillator** (sine, Octave 0) on the note itself.
 
 A **Mixer 4** joins the mids (panned left and right), body and sub, and one ADSR shapes all of them together.
 
@@ -96,3 +106,9 @@ The room is a parallel send that only hears the mids, so it adds depth without b
 Play around F1 to F2 (MIDI 29-41), one note at a time. Low notes give the vowel filter more harmonics to work with. Rhythm matters as much as sound: short notes, rests, and alternating octaves make a growl line come alive. With `dubstep_uuuaaa_growl`, hold a note longer to let it open fully to "aaa", or cut it short for just a "uuu".
 
 ## Going further
+
+- **Change the vowel path** in the Scale Offset nodes feeding the three band-passes.
+- **Make it gnarlier**: raise the FM depth (the Scale Offset after the vowel control), the first Saturation's drive, or the Multiband Compressor's *Depth*.
+- **Make it wider or narrower** with *Stereo Width*, or the Unison Oscillator's *Stereo Spread*.
+- **Add a pitch "yoi"**: start each note a few semitones sharp and drop it over 60 ms (*ADSR → Scale Offset → Multiply* on the pitch).
+- **Use Dynamic Distortion** with the vowel control on *Modulation* for a distortion whose character moves with the vowel.

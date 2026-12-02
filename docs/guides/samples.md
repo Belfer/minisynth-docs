@@ -139,6 +139,9 @@ The kit selects each drum with *Comparator* nodes on the note number, which is a
 
 The samples are laid out in rows: modulation sources on the top row, the main signal chain in the middle row, envelopes and secondary layers below, and the global section at the bottom, left to right in signal order. Good ways in:
 
+- **Select a node** and read its values in the Inspector. Everything not connected is a parameter you can change.
+- **Delete a link** (Shift+click) to hear what a stage contributes, then reconnect it.
+- **Set a Mix to 0** on an effect or distortion to bypass it.
 - Look up any node in the [node reference](../nodes/README.md).
 
 ## Playing range
