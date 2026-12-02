@@ -183,3 +183,24 @@ body {
 .navbar__search-input {
   background-color: var(--ms-surface);
 }
+
+/* Theme fade (src/clientModules/themeFade.js): a crossfade between the old and new theme,
+   or, without view transitions, a colour transition while html.theme-fading is set. */
+:root {
+  /* A quick, subtle step towards the new theme (about 40% in the first 50 ms, so the
+     click shows at once), then a slow settle the rest of the way. */
+  --ms-theme-ease: linear(0, 0.4 7%, 0.6 18%, 0.75 32%, 0.86 48%, 0.94 66%, 0.98 83%, 1);
+  --ms-theme-fade: 700ms;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--ms-theme-fade);
+  animation-timing-function: var(--ms-theme-ease);
+}
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition: background-color var(--ms-theme-fade) var(--ms-theme-ease), color var(--ms-theme-fade) var(--ms-theme-ease), border-color var(--ms-theme-fade) var(--ms-theme-ease),
+    fill var(--ms-theme-fade) var(--ms-theme-ease), stroke var(--ms-theme-fade) var(--ms-theme-ease), box-shadow var(--ms-theme-fade) var(--ms-theme-ease) !important;
+}

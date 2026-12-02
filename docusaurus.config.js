@@ -42,6 +42,9 @@ module.exports = {
     aiContextPath: `ai/${released ? versions[0] : 'current'}/minisynth-ai-context.md`,
   },
 
+  // Fades between the light and dark themes when the toggle is used.
+  clientModules: ['./src/clientModules/themeFade.js'],
+
   staticDirectories: ['static', ...(fs.existsSync(path.join(__dirname, 'versioned_static')) ? ['versioned_static'] : [])],
 
   presets: [
