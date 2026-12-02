@@ -1,13 +1,13 @@
-# Builds the MiniSynth website and deploys it to GitHub Pages. Runs on every push
-# (new docs, new versions) and whenever a release changes, so the download page
-# always lists the current releases. Published from the main project; don't edit here.
+# Builds the MiniSynth website and deploys it to GitHub Pages. Runs on every push to
+# main: a release pushes its docs right after publishing, so the download page picks
+# it up. Pages only deploys from main, so there's no release trigger; after editing or
+# deleting a release by hand, run this from the Actions tab. Published from the main
+# project; don't edit here.
 name: Deploy site
 
 on:
   push:
     branches: [main]
-  release:
-    types: [published, edited, deleted]
   workflow_dispatch:
 
 permissions:

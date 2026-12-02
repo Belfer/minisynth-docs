@@ -19,7 +19,17 @@ try {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const res = await fetch(url, { headers });
   if (!res.ok) throw new Error(`GitHub API: ${res.status} ${res.statusText}`);
-  const releases = (await res.json())
+  const list = await res.json();
+  // The list lags a new release by a few minutes, and the release workflow deploys the
+  // site right after publishing; /releases/latest has it straight away.
+  const latest = await fetch(`${url.split('?')[0]}/latest`, { headers });
+  if (latest.ok) {
+    const r = await latest.json();
+    if (!list.some((x) => x.id === r.id)) list.unshift(r);
+  } else if (latest.status !== 404) {
+    throw new Error(`GitHub API (latest): ${latest.status} ${latest.statusText}`);
+  }
+  const releases = list
     .filter((r) => !r.draft)
     .map((r) => ({
       tag: r.tag_name,
