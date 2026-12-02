@@ -14,6 +14,8 @@
 | Delete | Delete the selected nodes (Node Editor focused) |
 | Esc | Close a dialog or message; in the app, quit (asks about unsaved changes) |
 
+On macOS, use Cmd instead of Ctrl for these shortcuts (Cmd+Z, Cmd+Shift+Z and so on).
+
 Shortcuts are ignored while a dialog or menu is open. While you're typing in a text field, Ctrl+Z and Ctrl+Y undo and redo the typing instead. In a DAW, the host may keep some shortcuts for itself; the **Edit** menu always works.
 
 ## Mouse in the Node Editor
