@@ -1,0 +1,49 @@
+# Using the plugin in a DAW
+
+MiniSynth is one plugin, available as VST3 and VST2. It's an instrument: send it MIDI notes and it outputs stereo audio. It contains the whole editor, so you can play a synth, tweak its controls, or rebuild it, all inside your DAW.
+
+| | |
+|---|---|
+| Window | The synth's controls, or the full editor (960 x 600, minimum 640 x 400) |
+| Starts with | The default patch |
+| Saved in the DAW project | The synth (its `.msy` text, audio files included) and the parameter values |
+
+## Two views
+
+- **The full editor**: everything in [A tour of the editor](getting-started/tour.md), except that there is no Keyboard window (play from your DAW) and no Exit item. Click **[Controls Only]** on the menu bar (or **View > Controls Only**) to go back.
+
+The view only changes the window; the synth keeps playing as it is. To play a synth you saved, use **File > Open Project** in the full editor and pick its `.msy`.
+
+## Parameters and automation
+
+The plugin exposes **128 parameter slots**. The synth's automatable [variables](concepts/parameters.md) each own one, named after the variable and with its range and unit; the Variables panel shows which (*[DAW n]*). Unused slots are named *Unused n*. Unconnected node inputs that aren't variables can't be automated: promote them to variables.
+
+A variable keeps its slot for life, so editing the graph never moves automation to a different control. Changing a variable (on the Controls tab or in the Inspector) is reported to the DAW as a parameter change, so it can be recorded as automation, and automation from the DAW moves the controls.
+
+## Saving
+
+Everything is saved inside the DAW project: the synth itself, as `.msy` text with any loaded audio files embedded, and all 128 slot values. Projects don't depend on any file on disk. When the project opens, the synth is compiled again from that text. VST2 and VST3 save the same state, so you can switch a track between them.
+
+The saved state is versioned: a newer MiniSynth always opens projects saved by an older one. See [Files and formats](reference/files.md#plugin-state).
+
+## MIDI
+
+Note on and note off are applied on their exact sample, with the host's velocity. The VST2 plugin also responds to All Notes Off and All Sound Off (CC 123 and 120). Pitch bend and other controllers aren't used yet; to control a sound from a MIDI controller, map the controller to a parameter slot in your DAW.
+
+## Resizing
+
+Drag the grip in the bottom-right corner of the plugin window, or the host window's edges in VST3 hosts that allow it. The window reopens at its last size while the plugin stays loaded.
+
+## LMMS
+
+LMMS hosts VST2 plugins through its **VeSTige** instrument (tested with LMMS 1.2.2):
+
+1. Copy `MiniSynth.dll` into a folder, for example `Documents\lmms\plugins\vst`, and set it as the VST folder in LMMS (Settings > Paths).
+2. Add a **VeSTige** instrument to a track, open it, and load the plugin.
+3. Click **Show/hide GUI** to open the plugin window.
+
+Don't use Carla Rack on LMMS 1.2.2 for Windows: it loads, but its *Show GUI* does nothing (fixed in LMMS 1.3).
+
+## Debugging a host
+
+Set the environment variable `MINISYNTH_VST2_LOG` to a file path before starting the host, and the VST2 plugin logs every host call, parameter change, MIDI event and per-block output level.
