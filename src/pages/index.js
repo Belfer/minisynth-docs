@@ -2,6 +2,7 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import ThemedImage from '@theme/ThemedImage';
 import DownloadButton from '@site/src/components/DownloadButton';
 import { latestRelease } from '@site/src/lib/releases';
 import styles from './index.module.css';
@@ -36,7 +37,11 @@ const FEATURES = [
 const PATCH = ['Voice Input', 'Oscillator', 'Filter', 'ADSR', 'Voice Output', 'Reverb', 'Master Output'];
 
 export default function Home() {
-  const shot = useBaseUrl('/img/screenshots/editor.png');
+  // The app in the same theme as the page (the light and dark app themes).
+  const shot = {
+    light: useBaseUrl('/img/screenshots/editor-light.png'),
+    dark: useBaseUrl('/img/screenshots/editor-dark.png'),
+  };
   return (
     <Layout
       title="A modular, polyphonic synthesizer"
@@ -66,7 +71,13 @@ export default function Home() {
 
       <main>
         <section className={styles.shot}>
-          <img src={shot} alt="The MiniSynth app: a patch in the node editor, the variables, the engine window and the on-screen keyboard" loading="lazy" />
+          <ThemedImage
+            sources={shot}
+            alt="The MiniSynth app: a patch in the node editor, the variables, the inspector and the on-screen keyboard"
+            width="1382"
+            height="750"
+            loading="lazy"
+          />
         </section>
 
         <section className={styles.patch} aria-label="The shape of a patch">
