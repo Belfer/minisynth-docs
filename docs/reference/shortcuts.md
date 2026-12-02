@@ -8,11 +8,13 @@
 | Ctrl+O | Open project |
 | Ctrl+S | Save project |
 | Ctrl+Shift+S | Save project as |
+| Ctrl+Z | Undo |
+| Ctrl+Y, Ctrl+Shift+Z | Redo |
 | Ctrl+E | Export synth (once the graph compiles) |
 | Delete | Delete the selected nodes (Node Editor focused) |
 | Esc | Close a dialog or message; in the app, quit (asks about unsaved changes) |
 
-Shortcuts are ignored while a dialog or menu is open.
+Shortcuts are ignored while a dialog or menu is open. While you're typing in a text field, Ctrl+Z and Ctrl+Y undo and redo the typing instead. In a DAW, the host may keep some shortcuts for itself; the **Edit** menu always works.
 
 ## Mouse in the Node Editor
 

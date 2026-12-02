@@ -110,6 +110,15 @@ Every note that's playing lights up, whether from the mouse or the computer keyb
 
 You're asked before unsaved changes are lost (*Save*, *Don't Save*, *Cancel*). The window title shows the project name, with `*` when there are unsaved changes.
 
+**Edit**
+
+| Item | Shortcut | |
+|---|---|---|
+| Undo | Ctrl+Z | Takes back the last change |
+| Redo | Ctrl+Y or Ctrl+Shift+Z | Puts back what you undid |
+
+Everything you change in the synth can be undone: adding, deleting and moving nodes, links, input values, variables and their settings, knob moves and loaded audio files. A whole drag (a knob turned or a node moved) is one step. Scrolling and zooming the canvas aren't. The last 200 steps are kept, until you open or start another project. Undoing back to what you last saved clears the `*` from the title.
+
 **Graph**: *Load Default Patch* rebuilds the starting patch; *Clear Graph* removes every node.
 
 **View**: *Reset Layout*, and *Theme* (*Dark* or *Light*). The theme is shared by the app and the plugin, and remembered. In the plugin's controls view, the **Light Theme** / **Dark Theme** button next to **Edit Synth** switches it too.
