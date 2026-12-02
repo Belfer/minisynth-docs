@@ -24,7 +24,7 @@ One or more per genre, mostly electronic. Each is a complete sound you'd find in
 
 | Preset | Genre | Synthesis | What it shows |
 |---|---|---|---|
-| `dubstep_uuuaaa_growl` | Dubstep | Unison + FM, tuned comb, 3 formants, layered sub and body | Every note says "uuu-aaa": an envelope holds the vowel on a dark U, then opens it to a bright A. Heavy from depth rather than loudness: wide mids, a mono body and sub, a room on the mids only. See [Designing a dubstep growl](guides/growl.md). |
+| `dubstep_uuuaaa_growl` | Dubstep | Unison + FM, tuned comb, 3 formants, layered sub and body | Every note says "uuu-aaa": an envelope holds the vowel on a dark U, then opens it to a bright A. Heavy from depth rather than loudness: wide mids, a mono body and sub, a room on the mids only. See [Designing a dubstep growl](growl.md). |
 | `dubstep_talking_growl` | Dubstep | The same, LFO-driven | The same growl talking u-a-u-a in time with the track (quarter notes at 140 BPM). |
 | `dubstep_deep_wobble` | Dubstep | The same layers, LFO lowpass | A classic wobble: the LFO sweeps a resonant lowpass instead of a vowel. |
 | `deep_sub_bass` | Bass music / Trap | Sine with a pitch drop | A deep, clean subwoofer bass: a sine that drops 2 semitones into each note over 50 ms for a soft punch, a little asymmetric saturation (2nd and 3rd harmonics around -23 dB) so it's still heard on small speakers, a lowpass at 220 Hz to keep it round, and a high-pass at 22 Hz against rumble. Mono and dry. Play it low, around C1-C2. |
@@ -76,7 +76,7 @@ Acoustic and classic instruments, built to be played and to show how each family
 
 ### Plucked strings (`samples/plucked`)
 
-These use the [Plucked String](nodes/generators.md#plucked-string) node, a physical model of a string, with EQ peaks for the instrument's body.
+These use the [Plucked String](../nodes/generators.md#plucked-string) node, a physical model of a string, with EQ peaks for the instrument's body.
 
 | Preset | How it's made |
 |---|---|
@@ -139,7 +139,7 @@ The kit selects each drum with *Comparator* nodes on the note number, which is a
 
 The samples are laid out in rows: modulation sources on the top row, the main signal chain in the middle row, envelopes and secondary layers below, and the global section at the bottom, left to right in signal order. Good ways in:
 
-- Look up any node in the [node reference](nodes/README.md).
+- Look up any node in the [node reference](../nodes/README.md).
 
 ## Playing range
 

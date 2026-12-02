@@ -4,9 +4,9 @@ Some nodes use audio data loaded from a WAV file, called a **resource**:
 
 | Kind | Used by | What the WAV contains |
 |---|---|---|
-| Wavetable | [Wavetable Oscillator](nodes/generators.md#wavetable-oscillator) | One or more single-cycle frames |
-| Sample | [Sample Player](nodes/generators.md#sample-player), [Granular Oscillator](nodes/generators.md#granular-oscillator) | A recording, mono or stereo |
-| Curve | [Waveshaper](nodes/distortion.md#waveshaper) (Custom curve), [Additive Oscillator](nodes/generators.md#additive-oscillator) (partial amplitudes) | A list of values |
+| Wavetable | [Wavetable Oscillator](../nodes/generators.md#wavetable-oscillator) | One or more single-cycle frames |
+| Sample | [Sample Player](../nodes/generators.md#sample-player), [Granular Oscillator](../nodes/generators.md#granular-oscillator) | A recording, mono or stereo |
+| Curve | [Waveshaper](../nodes/distortion.md#waveshaper) (Custom curve), [Additive Oscillator](../nodes/generators.md#additive-oscillator) (partial amplitudes) | A list of values |
 
 ## Loading
 

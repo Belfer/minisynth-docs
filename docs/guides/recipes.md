@@ -1,6 +1,6 @@
 # Patching recipes
 
-Small patterns that come up in almost every instrument. Node names link to the [node reference](nodes/README.md).
+Small patterns that come up in almost every instrument. Node names link to the [node reference](../nodes/README.md).
 
 ## VCA: notes that start and stop
 

@@ -1,13 +1,13 @@
 
 # Inputs and outputs
 
-The boundary nodes that connect a patch to the notes you play and to the speakers. See [Voices and the global section](concepts/sections.md).
+The boundary nodes that connect a patch to the notes you play and to the speakers. See [Voices and the global section](../concepts/sections.md).
 
-- [Voice Input](nodes/io.md#voice-input)
-- [Voice Output](nodes/io.md#voice-output)
-- [Voice Mix](nodes/io.md#voice-mix)
-- [Master Output](nodes/io.md#master-output)
-- [Variable](nodes/io.md#variable)
+- [Voice Input](io.md#voice-input)
+- [Voice Output](io.md#voice-output)
+- [Voice Mix](io.md#voice-mix)
+- [Master Output](io.md#master-output)
+- [Variable](io.md#variable)
 
 ## Voice Input
 

@@ -1,16 +1,16 @@
 
 # Distortion
 
-Nonlinear processing. Every distortion node except the Bitcrusher runs at twice the sample rate with anti-aliasing (63 samples of latency); see [Sound quality and latency](concepts/quality.md).
+Nonlinear processing. Every distortion node except the Bitcrusher runs at twice the sample rate with anti-aliasing (63 samples of latency); see [Sound quality and latency](../concepts/quality.md).
 
-- [Saturation](nodes/distortion.md#saturation)
-- [Waveshaper](nodes/distortion.md#waveshaper)
-- [Wavefolder](nodes/distortion.md#wavefolder)
-- [Bitcrusher](nodes/distortion.md#bitcrusher)
-- [Ring Modulator](nodes/distortion.md#ring-modulator)
-- [Frequency Shifter](nodes/distortion.md#frequency-shifter)
-- [Rectifier](nodes/distortion.md#rectifier)
-- [Dynamic Distortion](nodes/distortion.md#dynamic-distortion)
+- [Saturation](distortion.md#saturation)
+- [Waveshaper](distortion.md#waveshaper)
+- [Wavefolder](distortion.md#wavefolder)
+- [Bitcrusher](distortion.md#bitcrusher)
+- [Ring Modulator](distortion.md#ring-modulator)
+- [Frequency Shifter](distortion.md#frequency-shifter)
+- [Rectifier](distortion.md#rectifier)
+- [Dynamic Distortion](distortion.md#dynamic-distortion)
 
 ## Saturation
 
@@ -29,7 +29,7 @@ Drive into one of six saturation curves, alias-free.
 |---|---|---|
 | Out | Audio | The saturated signal. |
 
-Small signals pass at unity for every curve, so Drive sets how hard you push into it. See [Anti-aliasing](concepts/quality.md) for how the distortion nodes stay clean.
+Small signals pass at unity for every curve, so Drive sets how hard you push into it. See [Anti-aliasing](../concepts/quality.md) for how the distortion nodes stay clean.
 
 ## Waveshaper
 

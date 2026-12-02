@@ -41,7 +41,7 @@ A patch needs at least one of the two outputs:
 
 ## Rules the compiler checks
 
-When a rule is broken, the Engine window shows an error and the last patch that compiled keeps playing. See [Troubleshooting](reference/troubleshooting.md).
+When a rule is broken, the Engine window shows an error and the last patch that compiled keeps playing. See [Troubleshooting](../reference/troubleshooting.md).
 
 ## Mono and stereo
 

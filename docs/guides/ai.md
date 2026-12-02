@@ -1,10 +1,10 @@
 # Making synths with an AI
 
-A MiniSynth synth is a plain text file (a [`.msy`](reference/files.md)), so an AI model like Claude or ChatGPT can write one for you from a description: *"a warm analog pad with slow filter movement"*, *"an 808 with a long tail"*, *"a talking dubstep growl"*. If it gets something wrong, open the file and fix the graph yourself. The graph is always there to edit.
+A MiniSynth synth is a plain text file (a [`.msy`](../reference/files.md)), so an AI model like Claude or ChatGPT can write one for you from a description: *"a warm analog pad with slow filter movement"*, *"an 808 with a long tail"*, *"a talking dubstep growl"*. If it gets something wrong, open the file and fix the graph yourself. The graph is always there to edit.
 
 ## 1. Give the AI the context file
 
-<a href="ai/minisynth-ai-context.md" download="minisynth-ai-context.md"><strong>Download minisynth-ai-context.md</strong></a>
+<a href="pathname:///minisynth-docs/ai/current/minisynth-ai-context.md" download="minisynth-ai-context.md"><strong>Download minisynth-ai-context.md</strong></a>
 
 It's one Markdown file with everything a model needs: how MiniSynth works, the exact `.msy` format, the rules a working synth follows, a complete example, common patterns, and every node with its pins (by index), ranges and options. It's generated from MiniSynth itself, so it always matches the version it came with.
 
@@ -18,7 +18,7 @@ Describe the sound, how you'll play it, and which controls you want. For example
 
 The AI answers with the file in a code block. Good things to ask for:
 
-- **Controls**: name the knobs you want; they become [variables](concepts/parameters.md) on the Controls tab and DAW parameters.
+- **Controls**: name the knobs you want; they become [variables](../concepts/parameters.md) on the Controls tab and DAW parameters.
 
 ## 3. Save it and check it
 
@@ -36,4 +36,4 @@ It prints `OK` and a summary, or each problem (with its line number when the fil
 
 ## Tips
 
-- **Start from a sample.** Attach a [sample project](guides/samples.md) close to what you want and ask for changes to it.
+- **Start from a sample.** Attach a [sample project](samples.md) close to what you want and ask for changes to it.

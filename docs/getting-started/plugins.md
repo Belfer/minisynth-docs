@@ -10,13 +10,13 @@ MiniSynth is one plugin, available as VST3 and VST2. It's an instrument: send it
 
 ## Two views
 
-- **The full editor**: everything in [A tour of the editor](getting-started/tour.md), except that there is no Keyboard window (play from your DAW) and no Exit item. Click **[Controls Only]** on the menu bar (or **View > Controls Only**) to go back.
+- **The full editor**: everything in [A tour of the editor](tour.md), except that there is no Keyboard window (play from your DAW) and no Exit item. Click **[Controls Only]** on the menu bar (or **View > Controls Only**) to go back.
 
 The view only changes the window; the synth keeps playing as it is. To play a synth you saved, use **File > Open Project** in the full editor and pick its `.msy`.
 
 ## Parameters and automation
 
-The plugin exposes **128 parameter slots**. The synth's automatable [variables](concepts/parameters.md) each own one, named after the variable and with its range and unit; the Variables panel shows which (*[DAW n]*). Unused slots are named *Unused n*. Unconnected node inputs that aren't variables can't be automated: promote them to variables.
+The plugin exposes **128 parameter slots**. The synth's automatable [variables](../concepts/parameters.md) each own one, named after the variable and with its range and unit; the Variables panel shows which (*[DAW n]*). Unused slots are named *Unused n*. Unconnected node inputs that aren't variables can't be automated: promote them to variables.
 
 A variable keeps its slot for life, so editing the graph never moves automation to a different control. Changing a variable (on the Controls tab or in the Inspector) is reported to the DAW as a parameter change, so it can be recorded as automation, and automation from the DAW moves the controls.
 
@@ -24,7 +24,7 @@ A variable keeps its slot for life, so editing the graph never moves automation 
 
 Everything is saved inside the DAW project: the synth itself, as `.msy` text with any loaded audio files embedded, and all 128 slot values. Projects don't depend on any file on disk. When the project opens, the synth is compiled again from that text. VST2 and VST3 save the same state, so you can switch a track between them.
 
-The saved state is versioned: a newer MiniSynth always opens projects saved by an older one. See [Files and formats](reference/files.md#plugin-state).
+The saved state is versioned: a newer MiniSynth always opens projects saved by an older one. See [Files and formats](../reference/files.md#plugin-state).
 
 ## MIDI
 

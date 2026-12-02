@@ -1,0 +1,185 @@
+/*
+ * The look of the original Docsify docs (its "vue" theme), on Docusaurus.
+ * Colours come from palette.css, generated from branding/theme.json: change them there.
+ */
+
+:root {
+  --ifm-font-family-base: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+  --ifm-font-family-monospace: 'Roboto Mono', Monaco, Consolas, 'Courier New', monospace;
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.6;
+  --ifm-font-weight-bold: 600;
+  --ifm-heading-font-weight: 600;
+  --ifm-h1-font-size: 2rem;
+  --ifm-h2-font-size: 1.75rem;
+  --ifm-h3-font-size: 1.5rem;
+  --ifm-h4-font-size: 1.25rem;
+  --ifm-heading-margin-bottom: 0.8rem;
+  --ifm-code-font-size: 0.85em;
+  --ifm-code-border-radius: 2px;
+  --ifm-code-padding-vertical: 0.15rem;
+  --ifm-code-padding-horizontal: 0.35rem;
+  --ifm-pre-padding: 1.2em 1.4em;
+  --ifm-navbar-height: 3.5rem;
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-link-color: var(--ms-sidebar-text);
+  --ifm-navbar-link-hover-color: var(--ms-accent);
+  --ifm-menu-color: var(--ms-sidebar-text);
+  --ifm-menu-color-background-active: transparent;
+  --ifm-menu-color-background-hover: transparent;
+  --ifm-menu-link-padding-vertical: 0.2rem;
+  --ifm-menu-link-padding-horizontal: 1rem;
+  --ifm-toc-border-color: var(--ms-border);
+  --ifm-table-cell-padding: 6px 13px;
+  --ifm-table-border-color: var(--ms-table-border);
+  --ifm-table-stripe-background: var(--ms-surface);
+  --ifm-table-head-background: transparent;
+  --ifm-blockquote-border-left-width: 4px;
+  --ifm-blockquote-border-color: var(--ms-accent);
+  --ifm-blockquote-color: var(--ms-muted);
+  --doc-sidebar-width: 300px !important;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0;
+}
+
+/* ---- Top bar: plain and light, like Docsify's app name ---- */
+.navbar {
+  border-bottom: 1px solid var(--ms-border);
+}
+.navbar__title {
+  font-size: 1.35rem;
+  font-weight: 300;
+  color: var(--ms-heading);
+}
+.navbar__link {
+  font-weight: 400;
+}
+.navbar__link--active {
+  color: var(--ms-accent);
+  font-weight: 600;
+}
+
+/* ---- Sidebar ---- */
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--ms-border) !important;
+}
+.menu {
+  padding: 1.5rem 0 !important;
+  font-size: 14px;
+}
+.menu__link {
+  border-radius: 0;
+  color: var(--ms-sidebar-text);
+  font-weight: 400;
+}
+.menu__link:hover {
+  color: var(--ms-accent);
+  text-decoration: underline;
+}
+.menu__link--active:not(.menu__link--sublist) {
+  color: var(--ms-accent);
+  font-weight: 600;
+  border-right: 2px solid var(--ms-accent);
+}
+/* Section headings (Getting started, Concepts...), like Docsify's plain list items. */
+.menu__list-item-collapsible .menu__link--sublist-caret,
+.menu__caret {
+  color: var(--ms-heading);
+  font-weight: 600;
+}
+.menu__list .menu__list {
+  padding-left: 0.5rem;
+}
+
+/* ---- Page body ---- */
+.theme-doc-markdown {
+  max-width: 800px;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown strong {
+  color: var(--ms-heading);
+}
+.markdown h2 {
+  margin-top: 45px;
+}
+.markdown h3 {
+  margin-top: 40px;
+}
+.markdown h4 {
+  margin-top: 30px;
+}
+.markdown a {
+  font-weight: 600;
+}
+
+/* Inline code: orange on light grey, as in Docsify. */
+.markdown :not(pre) > code {
+  background: var(--ms-surface);
+  color: var(--ms-code);
+  border: none;
+  margin: 0 2px;
+  vertical-align: baseline;
+}
+.markdown a code {
+  color: inherit;
+}
+
+/* Code blocks: flat, light grey. */
+.markdown pre,
+.theme-code-block {
+  box-shadow: none !important;
+  border-radius: 2px;
+}
+[data-theme='light'] .theme-code-block,
+[data-theme='light'] .theme-code-block pre {
+  --prism-background-color: var(--ms-surface) !important;
+  background-color: var(--ms-surface) !important;
+}
+.markdown pre code {
+  line-height: 1.5rem;
+}
+
+/* Tables: full borders and striped rows. */
+.markdown table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+.markdown table thead tr {
+  border-bottom: none;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid var(--ms-table-border);
+  vertical-align: top;
+}
+.markdown th {
+  font-weight: 700;
+}
+.markdown td code {
+  white-space: pre;
+}
+
+.markdown blockquote {
+  margin: 2em 0;
+  padding: 0 0 0 20px;
+}
+
+/* The version banner and "edit"-style chrome stay quiet. */
+.theme-doc-version-badge {
+  background: transparent;
+  border: 1px solid var(--ms-border);
+  color: var(--ms-muted);
+}
+
+/* Search box in the top bar. */
+.navbar__search-input {
+  background-color: var(--ms-surface);
+}

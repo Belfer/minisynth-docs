@@ -3,17 +3,17 @@
 
 Sound sources: oscillators, noise, FM, additive, sample playback and granular.
 
-- [Oscillator](nodes/generators.md#oscillator)
-- [Noise](nodes/generators.md#noise)
-- [Wavetable Oscillator](nodes/generators.md#wavetable-oscillator)
-- [Unison Oscillator](nodes/generators.md#unison-oscillator)
-- [Sub Oscillator](nodes/generators.md#sub-oscillator)
-- [FM Operator](nodes/generators.md#fm-operator)
-- [FM Oscillator](nodes/generators.md#fm-oscillator)
-- [Additive Oscillator](nodes/generators.md#additive-oscillator)
-- [Sample Player](nodes/generators.md#sample-player)
-- [Plucked String](nodes/generators.md#plucked-string)
-- [Granular Oscillator](nodes/generators.md#granular-oscillator)
+- [Oscillator](generators.md#oscillator)
+- [Noise](generators.md#noise)
+- [Wavetable Oscillator](generators.md#wavetable-oscillator)
+- [Unison Oscillator](generators.md#unison-oscillator)
+- [Sub Oscillator](generators.md#sub-oscillator)
+- [FM Operator](generators.md#fm-operator)
+- [FM Oscillator](generators.md#fm-oscillator)
+- [Additive Oscillator](generators.md#additive-oscillator)
+- [Sample Player](generators.md#sample-player)
+- [Plucked String](generators.md#plucked-string)
+- [Granular Oscillator](generators.md#granular-oscillator)
 
 ## Oscillator
 

@@ -36,7 +36,7 @@ When the graph can't compile, the Engine window shows the error in red, and **th
 | *X feeds Voice Output. Voice Mix only exists after all voices are summed.* | A node fed by Voice Mix is connected into the voice section. Global signals can't go back into the voices. |
 | *X reaches Master Output. Per-voice signals must go through Voice Output and Voice Mix.* | A node fed by Voice Input is connected straight into the global section. Route it through Voice Output, then take it from Voice Mix. |
 
-See [Voices and the global section](concepts/sections.md) for the rules behind these.
+See [Voices and the global section](../concepts/sections.md) for the rules behind these.
 
 ## Engine window warnings
 
@@ -47,7 +47,7 @@ See [Voices and the global section](concepts/sections.md) for the rules behind t
 
 ## No sound
 
-- Did you change a filter's In from *connected* to unconnected? Audio inputs are [signal inputs](concepts/signals.md#unconnected-inputs): silent when unconnected.
+- Did you change a filter's In from *connected* to unconnected? Audio inputs are [signal inputs](../concepts/signals.md#unconnected-inputs): silent when unconnected.
 
 ## It's distorted or too loud
 
@@ -55,11 +55,11 @@ See [Voices and the global section](concepts/sections.md) for the rules behind t
 
 ## The audio stutters (standalone app)
 
-**Audio overruns** in the Engine window is rising: the patch is too heavy. Move effects into the global section, reduce unison voices or additive partials, use fewer oversampled distortion stages, or play fewer notes at once. See [Sound quality and latency](concepts/quality.md#cpu).
+**Audio overruns** in the Engine window is rising: the patch is too heavy. Move effects into the global section, reduce unison voices or additive partials, use fewer oversampled distortion stages, or play fewer notes at once. See [Sound quality and latency](../concepts/quality.md#cpu).
 
 ## A control isn't automatable in the DAW
 
-Only variables marked *Automatable* are DAW parameters. Promote the input to a variable (**Var** in the Inspector), or tick *Automatable* in the variable's settings. See [Variables and automation](concepts/parameters.md).
+Only variables marked *Automatable* are DAW parameters. Promote the input to a variable (**Var** in the Inspector), or tick *Automatable* in the variable's settings. See [Variables and automation](../concepts/parameters.md).
 
 ## Opening and saving
 

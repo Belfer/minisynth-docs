@@ -3,12 +3,12 @@
 
 Signals that move other parameters over time: envelopes, LFOs, random sources and followers.
 
-- [ADSR](nodes/modulators.md#adsr)
-- [LFO](nodes/modulators.md#lfo)
-- [Sample & Hold](nodes/modulators.md#sample-hold)
-- [Random Generator](nodes/modulators.md#random-generator)
-- [Slew Limiter](nodes/modulators.md#slew-limiter)
-- [Envelope Follower](nodes/modulators.md#envelope-follower)
+- [ADSR](modulators.md#adsr)
+- [LFO](modulators.md#lfo)
+- [Sample & Hold](modulators.md#sample--hold)
+- [Random Generator](modulators.md#random-generator)
+- [Slew Limiter](modulators.md#slew-limiter)
+- [Envelope Follower](modulators.md#envelope-follower)
 
 ## ADSR
 

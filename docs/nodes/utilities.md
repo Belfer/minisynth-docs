@@ -3,19 +3,19 @@
 
 Mixing, stereo tools, gain and clean-up.
 
-- [Soft Clipper](nodes/utilities.md#soft-clipper)
-- [Mixer 4](nodes/utilities.md#mixer-4)
-- [Mixer 8](nodes/utilities.md#mixer-8)
-- [Panner](nodes/utilities.md#panner)
-- [Crossfader](nodes/utilities.md#crossfader)
-- [Stereo Width](nodes/utilities.md#stereo-width)
-- [Mid-Side Encoder](nodes/utilities.md#mid-side-encoder)
-- [Mid-Side Decoder](nodes/utilities.md#mid-side-decoder)
-- [DC Blocker](nodes/utilities.md#dc-blocker)
-- [High-pass DC Filter](nodes/utilities.md#high-pass-dc-filter)
-- [Stereo Balance](nodes/utilities.md#stereo-balance)
-- [Utility Gain](nodes/utilities.md#utility-gain)
-- [Audio Rectifier](nodes/utilities.md#audio-rectifier)
+- [Soft Clipper](utilities.md#soft-clipper)
+- [Mixer 4](utilities.md#mixer-4)
+- [Mixer 8](utilities.md#mixer-8)
+- [Panner](utilities.md#panner)
+- [Crossfader](utilities.md#crossfader)
+- [Stereo Width](utilities.md#stereo-width)
+- [Mid-Side Encoder](utilities.md#mid-side-encoder)
+- [Mid-Side Decoder](utilities.md#mid-side-decoder)
+- [DC Blocker](utilities.md#dc-blocker)
+- [High-pass DC Filter](utilities.md#high-pass-dc-filter)
+- [Stereo Balance](utilities.md#stereo-balance)
+- [Utility Gain](utilities.md#utility-gain)
+- [Audio Rectifier](utilities.md#audio-rectifier)
 
 ## Soft Clipper
 

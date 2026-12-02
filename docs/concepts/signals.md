@@ -24,8 +24,8 @@ Watch the ranges: a Pitch output (hundreds of Hz) into an input that expects 0 t
 
 What an input does when nothing is connected depends on the input:
 
-- **Signal inputs**, shown as *(signal)* in the [node reference](nodes/README.md), are **silent** when unconnected. These are audio inputs such as a filter's *In*, and triggers such as *Reset*. They show *not connected* in the Inspector and are never parameters.
-- **All other inputs** take the value you set in the Inspector: saved with the project and smoothed when it changes. To put one on the Controls tab and make it automatable from a DAW, promote it to a [variable](concepts/parameters.md).
+- **Signal inputs**, shown as *(signal)* in the [node reference](../nodes/README.md), are **silent** when unconnected. These are audio inputs such as a filter's *In*, and triggers such as *Reset*. They show *not connected* in the Inspector and are never parameters.
+- **All other inputs** take the value you set in the Inspector: saved with the project and smoothed when it changes. To put one on the Controls tab and make it automatable from a DAW, promote it to a [variable](parameters.md).
 
 ## Ranges
 

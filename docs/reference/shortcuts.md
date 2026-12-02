@@ -33,7 +33,7 @@ In the Inspector, Ctrl+click a slider to type an exact value.
 
 ## Computer keyboard (standalone app)
 
-Two rows of keys play about two and a half octaves, laid out like a piano: the letter rows are the white keys and the row above them the black keys. The layout below is the default; move it with **Computer keys** in the [Keyboard window](getting-started/tour.md#keyboard-app-only) (an octave at a time, or to start on any key). The keyboard on screen marks the notes the keys play with a bar above them.
+Two rows of keys play about two and a half octaves, laid out like a piano: the letter rows are the white keys and the row above them the black keys. The layout below is the default; move it with **Computer keys** in the [Keyboard window](../getting-started/tour.md#keyboard-app-only) (an octave at a time, or to start on any key). The keyboard on screen marks the notes the keys play with a bar above them.
 
 ```text
  Black:   S   D       G   H   J          2   3       5   6   7
@@ -50,4 +50,4 @@ Two rows of keys play about two and a half octaves, laid out like a piano: the l
 
 Note names here use the convention where MIDI 60 is C4; some DAWs call it C3.
 
-The on-screen **Keyboard** window has all 88 piano notes: press and sweep across it with the mouse (see [Keyboard](getting-started/tour.md#keyboard-app-only)).
+The on-screen **Keyboard** window has all 88 piano notes: press and sweep across it with the mouse (see [Keyboard](../getting-started/tour.md#keyboard-app-only)).

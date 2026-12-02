@@ -3,12 +3,12 @@
 
 Tone shaping: lowpass, highpass, resonant, vowel, comb and EQ.
 
-- [Filter](nodes/filters.md#filter)
-- [Ladder Filter](nodes/filters.md#ladder-filter)
-- [Comb Filter](nodes/filters.md#comb-filter)
-- [Formant Filter](nodes/filters.md#formant-filter)
-- [Multimode Filter](nodes/filters.md#multimode-filter)
-- [Parametric EQ](nodes/filters.md#parametric-eq)
+- [Filter](filters.md#filter)
+- [Ladder Filter](filters.md#ladder-filter)
+- [Comb Filter](filters.md#comb-filter)
+- [Formant Filter](filters.md#formant-filter)
+- [Multimode Filter](filters.md#multimode-filter)
+- [Parametric EQ](filters.md#parametric-eq)
 
 ## Filter
 

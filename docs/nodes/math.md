@@ -3,21 +3,21 @@
 
 Arithmetic, mapping and logic for building modulation. Every pin carries a plain number, so these work on audio and control signals alike.
 
-- [Add](nodes/math.md#add)
-- [Multiply](nodes/math.md#multiply)
-- [Scale Offset](nodes/math.md#scale-offset)
-- [Constant](nodes/math.md#constant)
-- [Note To Freq](nodes/math.md#note-to-freq)
-- [Attenuverter](nodes/math.md#attenuverter)
-- [Min / Max](nodes/math.md#min-max)
-- [Clamp](nodes/math.md#clamp)
-- [Divide](nodes/math.md#divide)
-- [Absolute](nodes/math.md#absolute)
-- [Invert](nodes/math.md#invert)
-- [Quantizer](nodes/math.md#quantizer)
-- [Comparator](nodes/math.md#comparator)
-- [Gate](nodes/math.md#gate)
-- [Trigger](nodes/math.md#trigger)
+- [Add](math.md#add)
+- [Multiply](math.md#multiply)
+- [Scale Offset](math.md#scale-offset)
+- [Constant](math.md#constant)
+- [Note To Freq](math.md#note-to-freq)
+- [Attenuverter](math.md#attenuverter)
+- [Min / Max](math.md#min--max)
+- [Clamp](math.md#clamp)
+- [Divide](math.md#divide)
+- [Absolute](math.md#absolute)
+- [Invert](math.md#invert)
+- [Quantizer](math.md#quantizer)
+- [Comparator](math.md#comparator)
+- [Gate](math.md#gate)
+- [Trigger](math.md#trigger)
 
 ## Add
 

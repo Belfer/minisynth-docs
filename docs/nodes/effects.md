@@ -3,14 +3,14 @@
 
 Time-based effects and dynamics. Most belong in the global section, after Voice Mix, so they run once for all voices.
 
-- [Delay](nodes/effects.md#delay)
-- [Chorus](nodes/effects.md#chorus)
-- [Flanger](nodes/effects.md#flanger)
-- [Phaser](nodes/effects.md#phaser)
-- [Reverb](nodes/effects.md#reverb)
-- [Compressor](nodes/effects.md#compressor)
-- [Limiter](nodes/effects.md#limiter)
-- [Multiband Compressor](nodes/effects.md#multiband-compressor)
+- [Delay](effects.md#delay)
+- [Chorus](effects.md#chorus)
+- [Flanger](effects.md#flanger)
+- [Phaser](effects.md#phaser)
+- [Reverb](effects.md#reverb)
+- [Compressor](effects.md#compressor)
+- [Limiter](effects.md#limiter)
+- [Multiband Compressor](effects.md#multiband-compressor)
 
 ## Delay
 
