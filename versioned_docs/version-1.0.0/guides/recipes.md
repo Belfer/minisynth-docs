@@ -1,0 +1,95 @@
+# Patching recipes
+
+Small patterns that come up in almost every instrument. Node names link to the [node reference](../nodes/README.md).
+
+## VCA: notes that start and stop
+
+```text
+sound ─▶ Multiply (A)
+ADSR  ─▶ Multiply (B) ─▶ Voice Output
+```
+
+The envelope (0 to 1) sets the volume of each note. Without it, a note plays at full level until the voice is cut off.
+
+## Envelope or LFO to a parameter
+
+Modulators output 0 to 1 (or -1 to 1). **Scale Offset** maps that onto the range the parameter needs:
+
+```text
+ADSR ─▶ Scale Offset (Scale = depth, Offset = base) ─▶ Filter Cutoff
+```
+
+A filter envelope from 300 Hz to 5 kHz: *Scale* 4700, *Offset* 300. For a unipolar LFO into a pan control from -0.5 to 0.5: *Scale* 1, *Offset* -0.5.
+
+## Velocity sensitivity
+
+Multiply an envelope by **Voice Input / Velocity** before it reaches its destination:
+
+## Pitch: detune, octaves and vibrato
+
+Pitch is in Hz, so intervals are ratios: **multiply** the pitch.
+
+| Ratio | Interval |
+|---|---|
+| 2 / 0.5 | an octave up / down |
+| 1.5 | a fifth up |
+| 1.0058 | 10 cents up |
+
+## Key tracking
+
+Make a filter follow the keyboard so high notes are as bright as low ones:
+
+```text
+Voice Input / Pitch ─▶ Multiply (B = 4) ─▶ Filter Cutoff
+```
+
+The cutoff is always 4 times the note's frequency (two octaves above). Add an envelope on top with **Add**.
+
+## LFO that restarts with every note
+
+Connect **Voice Input / Gate** to the LFO's **Reset**. Every note then starts its wobble at the same point, which is essential for rhythmic basses. Leave Reset unconnected for free-running, more organic movement.
+
+## Tempo-synced rates
+
+There is no host tempo yet, so set rates by hand:
+
+| At BPM b | LFO Rate (Hz) | Delay Time (s) |
+|---|---|---|
+| One per beat (quarter) | b / 60 | 60 / b |
+| Eighth notes | b / 30 | 30 / b |
+| Dotted eighth | b / 45 | 45 / b |
+
+At 140 BPM a quarter note is 2.333 Hz or 0.4286 s.
+
+## Stereo voices
+
+A stereo source (Unison Oscillator, Sample Player, Granular Oscillator) needs one filter and one VCA per side. Connect both to *Voice Output / Left* and *Right*. To place a mono sound, use a **Panner** before Voice Output.
+
+## Layering a clean sub
+
+For basses, keep the low end clean and let the upper layers distort:
+
+```text
+mid layer ─▶ distortion ─▶ High-pass DC Filter (150 Hz, two in series) ─▶ Mixer
+Sub Oscillator (sine) ───────────────────────────────────────────────▶ Mixer ─▶ VCA
+```
+
+The steep high-pass keeps the distorted layer from fighting the sub's phase, which would make the low end come and go.
+
+## Headroom and the final stage
+
+Voices add up: 16 voices at full scale is +24 dB. End every patch the same way:
+
+```text
+Voice Mix ─▶ Utility Gain (-6 to -12 dB) ─▶ effects ─▶ Limiter (Ceiling -0.5 dB) ─▶ Master Output
+```
+
+For loud, dense sounds, put a **Soft Clipper** before the Limiter so peaks are rounded off before the Limiter has to catch them.
+
+## One knob for several inputs
+
+Connect a **Constant** to every input that should move together; its *Value* becomes the single parameter. Through **Scale Offset** nodes, one Constant can move several things by different amounts: a macro.
+
+## Random variation per note
+
+**Random Generator** (Seed 0, Rate very low) or **Sample & Hold** sampling **Noise** on each note gives every note a slightly different value: pitch drift, filter offset, pan. Small amounts make a patch sound less static.
