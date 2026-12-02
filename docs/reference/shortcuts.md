@@ -5,7 +5,7 @@
 | Keys | Action |
 |---|---|
 | Ctrl+N | New project |
-| Ctrl+O | Open project |
+| Ctrl+O | Open project (also in the plugin's controls view) |
 | Ctrl+S | Save project |
 | Ctrl+Shift+S | Save project as |
 | Ctrl+Z | Undo |

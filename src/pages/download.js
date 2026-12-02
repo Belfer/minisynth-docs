@@ -94,6 +94,10 @@ export default function Download() {
                 </>
               )}
             </p>
+            <p className={styles.note}>
+              MiniSynth is free to use and provided as is, without warranty. By downloading it, you agree to the{' '}
+              <Link to="/license">licence</Link>. To share it, link to this page rather than the files.
+            </p>
           </section>
         )}
 

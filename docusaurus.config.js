@@ -1,7 +1,7 @@
 // The public MiniSynth website (https://belfer.github.io/minisynth-docs/).
 //
 // This folder is the source; tools/publish_docs.py adds the generated parts (docs/,
-// sidebars.json, src/css/palette.css) and copies it all into the public minisynth-docs
+// sidebars.json, src/css/palette.css, src/pages/license.md) and copies it all into the public minisynth-docs
 // repository, whose workflow builds and deploys it. Released versions of the docs
 // (versioned_docs/, versions.json) only exist there: they're added by the release
 // workflow and never rewritten.
@@ -121,10 +121,11 @@ module.exports = {
             items: [
               { label: 'All releases', href: `${repo}/releases` },
               { label: 'Release checksums', href: `${repo}/releases/latest` },
+              { label: 'Licence', to: '/license' },
             ],
           },
         ],
-        copyright: `MiniSynth. VST is a registered trademark of Steinberg Media Technologies GmbH.`,
+        copyright: `Copyright © 2026 Conor Damery. MiniSynth is free to use and provided as is, without warranty. VST is a registered trademark of Steinberg Media Technologies GmbH.`,
       },
       prism: { theme: themes.github, darkTheme: themes.oneDark },
     }),

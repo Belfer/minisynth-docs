@@ -10,10 +10,10 @@ MiniSynth is one plugin, available as VST3 and VST2. It's an instrument: send it
 
 ## Two views
 
-- **Controls** (what it opens on): only the synth's controls, filling the window, like a regular instrument plugin. Click **Edit Synth** at the top right for the full editor.
+- **Controls** (what it opens on): only the synth's controls, filling the window, like a regular instrument plugin. At the top right, **Open Synth...** loads another synth and **Edit Synth** opens the full editor.
 - **The full editor**: everything in [A tour of the editor](tour.md), except that there is no Keyboard window (play from your DAW) and no Exit item. Click **[Controls Only]** on the menu bar (or **View > Controls Only**) to go back.
 
-The view only changes the window; the synth keeps playing as it is. To play a synth you saved, use **File > Open Project** in the full editor and pick its `.msy`.
+The view only changes the window; the synth keeps playing as it is. To play a synth you saved, or one of the samples, click **Open Synth...** (or press Ctrl+O) in the controls view and pick its `.msy`. **File > Open Project** in the full editor does the same. The file browser starts in the folder you last opened or saved a synth in.
 
 ## Parameters and automation
 

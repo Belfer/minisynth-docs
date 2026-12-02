@@ -18,7 +18,7 @@ Download the latest version for your system from the [download page](https://bel
 | macOS | `MiniSynth-<version>-macos-universal.zip` | `MiniSynth` |
 | Linux | `MiniSynth-<version>-linux-x64.tar.gz` | `MiniSynth` |
 
-Each download has the standalone app at the top, three folders, `VST3/` and `VST2/` (the plugins) and `samples/` (the sample projects), and the third-party notices. The app keeps its settings in your user folder (see [Files and formats](../reference/files.md#other-files)), so you can put it anywhere. Every version, older ones included, is also on the [releases page](https://github.com/Belfer/minisynth-docs/releases).
+Each download has the standalone app at the top, three folders, `VST3/` and `VST2/` (the plugins) and `samples/` (the sample projects), the licence (`LICENSE.md`) and the third-party notices. MiniSynth is free to use and comes as is, without warranty; see the [licence](https://belfer.github.io/minisynth-docs/license). The app keeps its settings in your user folder (see [Files and formats](../reference/files.md#other-files)), so you can put it anywhere. Every version, older ones included, is also on the [releases page](https://github.com/Belfer/minisynth-docs/releases).
 
 ### macOS: first launch
 

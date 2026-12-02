@@ -134,7 +134,7 @@ Everything you change in the synth can be undone: adding, deleting and moving no
 
 **Graph**: *Load Default Patch* rebuilds the starting patch; *Clear Graph* removes every node.
 
-**View**: *Reset Layout*, and *Theme* (*Dark* or *Light*). The theme is shared by the app and the plugin, and remembered. In the plugin's controls view, the **Light Theme** / **Dark Theme** button next to **Edit Synth** switches it too.
+**View**: *Reset Layout*, and *Theme* (*Dark* or *Light*). The theme is shared by the app and the plugin, and remembered. In the plugin's controls view, the **Light Theme** / **Dark Theme** button next to **Open Synth...** and **Edit Synth** switches it too.
 
 ## Files
 
