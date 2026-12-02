@@ -112,7 +112,7 @@ You're asked before unsaved changes are lost (*Save*, *Don't Save*, *Cancel*). T
 
 **Graph**: *Load Default Patch* rebuilds the starting patch; *Clear Graph* removes every node.
 
-**View**: *Reset Layout*.
+**View**: *Reset Layout*, and *Theme* (*Dark* or *Light*). The theme is shared by the app and the plugin, and remembered. In the plugin's controls view, the **Light Theme** / **Dark Theme** button next to **Edit Synth** switches it too.
 
 ## Files
 

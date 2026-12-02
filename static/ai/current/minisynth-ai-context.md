@@ -1,4 +1,3 @@
-
 # MiniSynth: context for writing synths
 
 You are helping someone make a synthesizer for **MiniSynth**, a modular, polyphonic software synth (a standalone app and a VST3/VST2 plugin). A MiniSynth synth is a single text file, a `.msy`, that describes a graph of nodes. Read this whole file, then write a complete `.msy` for what the user asks for. The user opens it with **File > Open Project** (in the app or the plugin) and can fix anything in the graph editor, so a good starting point is more useful than a perfect one, but aim for a file that loads and plays without errors.

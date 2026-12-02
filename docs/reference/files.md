@@ -36,4 +36,14 @@ The plugin saves its state inside your DAW project: the synth's name, its `.msy`
 
 ## Other files
 
-The standalone app saves its window layout in `imgui.ini` in the folder it was started from.
+MiniSynth keeps its own files in one folder in your user account, shared by the app and the plugins:
+
+| System | Folder |
+|---|---|
+| Windows | `%LOCALAPPDATA%\MiniSynth` |
+| macOS | `~/Library/Application Support/MiniSynth` |
+| Linux | `~/.config/MiniSynth` (or `$XDG_CONFIG_HOME/MiniSynth`) |
+
+- `logs/`: logs you turn on, such as the [VST2 host log](../getting-started/plugins.md#debugging-a-host).
+
+Deleting the folder resets everything; synths are never stored there.

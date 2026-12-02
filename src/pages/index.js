@@ -66,7 +66,7 @@ export default function Home() {
 
       <main>
         <section className={styles.shot}>
-          <img src={shot} alt="The MiniSynth app: the synth's controls, its variables and the on-screen keyboard" loading="lazy" />
+          <img src={shot} alt="The MiniSynth app: a patch in the node editor, the variables, the engine window and the on-screen keyboard" loading="lazy" />
         </section>
 
         <section className={styles.patch} aria-label="The shape of a patch">
@@ -91,7 +91,8 @@ export default function Home() {
           <h2>Make your first sound in five minutes</h2>
           <p>
             Follow <Link to="/docs/getting-started/first-synth">Your first synth</Link>, open one of the sample
-            projects, or browse the <Link to="/docs/nodes">node reference</Link>.
+            projects, have an AI write one with the <Link to="/download#ai-context">AI context file</Link>, or browse
+            the <Link to="/docs/nodes">node reference</Link>.
           </p>
           <div className={styles.buttons}>
             <DownloadButton className={styles.primary} />

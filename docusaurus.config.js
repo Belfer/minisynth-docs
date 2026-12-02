@@ -37,6 +37,11 @@ module.exports = {
     hooks: { onBrokenMarkdownLinks: 'throw' },
   },
 
+  // The AI context file of the docs the site shows (the latest release's, or the current one).
+  customFields: {
+    aiContextPath: `ai/${released ? versions[0] : 'current'}/minisynth-ai-context.md`,
+  },
+
   staticDirectories: ['static', ...(fs.existsSync(path.join(__dirname, 'versioned_static')) ? ['versioned_static'] : [])],
 
   presets: [

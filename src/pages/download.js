@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import Heading from '@theme/Heading';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import clsx from 'clsx';
 import {
   PLATFORMS,
@@ -60,6 +63,8 @@ export default function Download() {
   useEffect(() => setPlatform(detectPlatform()), []);
   const older = allReleases.filter((r) => r !== latestRelease && r !== latestPrerelease);
   const sums = checksums(latestRelease);
+  const { siteConfig } = useDocusaurusContext();
+  const aiContext = useBaseUrl(siteConfig.customFields.aiContextPath);
 
   return (
     <Layout title="Download" description="Download MiniSynth for Windows, macOS and Linux.">
@@ -118,6 +123,26 @@ export default function Download() {
             ))}
           </section>
         )}
+
+        <section className={styles.section}>
+          <Heading as="h2" id="ai-context">
+            Make synths with an AI
+          </Heading>
+          <p>
+            A MiniSynth synth is a plain text file, so an AI model like Claude or ChatGPT can write one for you. Give it
+            this context file first: the file format, the rules a working synth follows and every node, in one
+            Markdown file.
+          </p>
+          <p>
+            <a className={styles.button} href={aiContext} download="minisynth-ai-context.md">
+              Download minisynth-ai-context.md
+            </a>
+          </p>
+          <p className={styles.note}>
+            Then describe the sound you want and open the <code>.msy</code> file it writes. See{' '}
+            <Link to="/docs/guides/ai">Making synths with an AI</Link> for how to ask and check the result.
+          </p>
+        </section>
 
         <section className={styles.section}>
           <h2>macOS: first launch</h2>

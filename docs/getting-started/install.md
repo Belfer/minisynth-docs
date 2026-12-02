@@ -13,11 +13,11 @@ Download the latest version for your system from the [download page](https://bel
 
 | System | File | Start the app |
 |---|---|---|
-| Windows | `MiniSynth-<version>-windows-x64.zip` | `mini_synth.exe` |
-| macOS | `MiniSynth-<version>-macos-universal.zip` | `mini_synth` |
-| Linux | `MiniSynth-<version>-linux-x64.tar.gz` | `mini_synth` |
+| Windows | `MiniSynth-<version>-windows-x64.zip` | `app/mini_synth.exe` |
+| macOS | `MiniSynth-<version>-macos-universal.zip` | `app/mini_synth` |
+| Linux | `MiniSynth-<version>-linux-x64.tar.gz` | `app/mini_synth` |
 
-Each download has the app, the plugins (`VST3/` and `VST2/`), the sample projects and the third-party notices. Every version, older ones included, is also on the [releases page](https://github.com/Belfer/minisynth-docs/releases).
+Each download has four folders: `app/` (the standalone app), `VST3/` and `VST2/` (the plugins) and `samples/` (the sample projects), plus the third-party notices. The app keeps its settings in your user folder (see [Files and formats](../reference/files.md#other-files)), so you can put it anywhere. Every version, older ones included, is also on the [releases page](https://github.com/Belfer/minisynth-docs/releases).
 
 ### macOS: first launch
 

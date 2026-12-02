@@ -22,7 +22,7 @@ The **Diagnostics** section of the Engine window (in the app and in the plugin's
 
 Play the same patch in both and compare the Diagnostics:
 
-For a full record of what a host does, set the environment variable `MINISYNTH_VST2_LOG` to a file path before starting the host: the VST2 plugins then log every host call, parameter change, MIDI event and block.
+For a full record of what a host does, set the environment variable `MINISYNTH_VST2_LOG` to `1` (or a file path) before starting the host (see [Debugging a host](../getting-started/plugins.md#debugging-a-host)): the VST2 plugins then log every host call, parameter change, MIDI event and block.
 
 ## Engine window errors
 

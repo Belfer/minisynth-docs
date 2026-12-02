@@ -46,4 +46,4 @@ Don't use Carla Rack on LMMS 1.2.2 for Windows: it loads, but its *Show GUI* doe
 
 ## Debugging a host
 
-Set the environment variable `MINISYNTH_VST2_LOG` to a file path before starting the host, and the VST2 plugin logs every host call, parameter change, MIDI event and per-block output level.
+Set the environment variable `MINISYNTH_VST2_LOG` before starting the host, and the VST2 plugin logs every host call, parameter change, MIDI event and per-block output level. Set it to `1` to log to `logs/vst2.log` in MiniSynth's [settings folder](../reference/files.md#other-files), or to a file path to log there.
