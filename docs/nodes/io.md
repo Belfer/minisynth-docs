@@ -74,7 +74,7 @@ If a patch has no Master Output, Voice Mix goes straight to the output. Per-voic
 
 *Id* `VARG`
 
-Outputs the value of one of the synth's variables: its controls on the Controls tab and in the DAW.
+Outputs the value of one of the synth's variables: its controls in the Controls drawer and in the DAW.
 
 | Output | Type | Description |
 |---|---|---|

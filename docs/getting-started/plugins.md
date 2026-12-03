@@ -20,7 +20,7 @@ The view only changes the window; the synth keeps playing as it is. To play a sy
 
 The plugin exposes **128 parameter slots**. The synth's automatable [variables](../concepts/parameters.md) each own one, named after the variable and with its range and unit; the Variables panel shows which (*[DAW n]*). Unused slots are named *Unused n*. Unconnected node inputs that aren't variables can't be automated: promote them to variables.
 
-A variable keeps its slot for life, so editing the graph never moves automation to a different control. Changing a variable (on the Controls tab or in the Inspector) is reported to the DAW as a parameter change, so it can be recorded as automation, and automation from the DAW moves the controls.
+A variable keeps its slot for life, so editing the graph never moves automation to a different control. Changing a variable (in the controls view, the Controls drawer or the Inspector) is reported to the DAW as a parameter change, so it can be recorded as automation, and automation from the DAW moves the controls.
 
 ## Saving
 

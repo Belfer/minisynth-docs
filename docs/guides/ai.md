@@ -18,7 +18,7 @@ Describe the sound, how you'll play it, and which controls you want. For example
 
 The AI answers with the file in a code block. Good things to ask for:
 
-- **Controls**: name the knobs you want; they become [variables](../concepts/parameters.md) on the Controls tab and DAW parameters.
+- **Controls**: name the knobs you want; they become [variables](../concepts/parameters.md) in the Controls drawer and DAW parameters.
 - **Playing range**: a bass played around C1-C2, a lead, chords.
 - **Character**: "darker", "more aggressive", "wider in stereo". You can keep asking for changes to the same file.
 
@@ -38,7 +38,7 @@ It prints `OK` and a summary, or each problem (with its line number when the fil
 
 You can skip saving: copy the AI's answer and use **File > Open from Clipboard** (Ctrl+Shift+V), or **Paste Synth** in the plugin's controls view. If the synth is in a code block, only the code block is read. Save it from MiniSynth once you like it.
 
-**File > Open Project** in the app or the plugin opens a saved file. Play it, turn its controls on the **Controls** tab, and switch to the **Node Editor** to see how it's built. If something sounds wrong, fix it in the graph, or describe the problem to the AI ("the notes never stop", "it's too quiet") with the file.
+**File > Open Project** in the app or the plugin opens a saved file. Play it, turn its controls in the **Controls** drawer, and look at the graph next to it to see how it's built. If something sounds wrong, fix it in the graph, or describe the problem to the AI ("the notes never stop", "it's too quiet") with the file.
 
 ## Tips
 

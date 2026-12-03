@@ -26,7 +26,7 @@ Read [Voices and the global section](../concepts/sections.md) for more on the tw
 
 ## 2. Shape the tone
 
-Open the **Controls** tab. Change *Waveform* from Saw to Square and play: hollower. Set it back to Saw.
+Look at the **Controls** drawer on the left of the graph. Change *Waveform* from Saw to Square and play: hollower. Set it back to Saw.
 
 Turn *Cutoff* down to about 800 Hz and *Resonance* up to 0.5. The sound gets darker, with a peak at the cutoff.
 

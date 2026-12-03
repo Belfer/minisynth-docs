@@ -42,8 +42,11 @@ module.exports = {
     aiContextPath: `ai/${released ? versions[0] : 'current'}/minisynth-ai-context.md`,
   },
 
-  // Fades between the light and dark themes when the toggle is used.
-  clientModules: ['./src/clientModules/themeFade.js'],
+  // Fades between the light and dark themes when the toggle is used, and counts page views.
+  clientModules: ['./src/clientModules/themeFade.js', './src/clientModules/goatcounter.js'],
+
+  // Page views (privacy friendly: no cookies, no personal data). See src/clientModules/goatcounter.js.
+  scripts: [{ src: 'https://gc.zgo.at/count.js', async: true, 'data-goatcounter': 'https://minisynth.goatcounter.com/count' }],
 
   plugins: [
     // /latest.json: the latest full release, which the app checks once a day for a newer

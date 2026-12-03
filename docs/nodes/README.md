@@ -3,7 +3,7 @@
 
 Every node in MiniSynth, by category. Each node's page lists its pins with their [types](../concepts/signals.md), defaults and ranges.
 
-**74 nodes.** Inputs marked *(signal)* are silent when nothing is connected; every other unconnected input takes the value you set in the Inspector. Promote one to a [variable](../concepts/parameters.md) to put it on the Controls tab and automate it from your DAW.
+**74 nodes.** Inputs marked *(signal)* are silent when nothing is connected; every other unconnected input takes the value you set in the Inspector. Promote one to a [variable](../concepts/parameters.md) to put it in the Controls drawer and automate it from your DAW.
 
 ## Inputs and outputs
 
@@ -15,7 +15,7 @@ The boundary nodes that connect a patch to the notes you play and to the speaker
 | [Voice Output](io.md#voice-output) | `VOUT` | The end of the per-voice section: each voice's sound, summed with all other voices into Voice Mix. |
 | [Voice Mix](io.md#voice-mix) | `VMIX` | The start of the global section: the sum of all voices. |
 | [Master Output](io.md#master-output) | `MOUT` | The instrument's final output. |
-| [Variable](io.md#variable) | `VARG` | Outputs the value of one of the synth's variables: its controls on the Controls tab and in the DAW. |
+| [Variable](io.md#variable) | `VARG` | Outputs the value of one of the synth's variables: its controls in the Controls drawer and in the DAW. |
 | [MIDI Controls](io.md#midi-controls) | `MIDI` | What the MIDI controller's wheels, pedal and knobs are doing: pitch bend, mod wheel, aftertouch, expression, sustain and any controller number. |
 
 ## Generators

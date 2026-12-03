@@ -4,17 +4,19 @@ The editor is the same in the standalone app and in the plugin. It has a menu ba
 
 ```text
 ┌───────────────────────────────────────────┬──────────────┐
-│ [Node Editor] [Controls]                  │  Variables   │
-│                                           ├──────────────┤
-│   (two tabs sharing the main area)        │  Inspector   │
-│                                           ├──────────────┤
-│                                           │   Engine     │
+│ Controls │ Node Editor                    │  Variables   │
+│ (drawer) │                                ├──────────────┤
+│          │                                │ [Inspector]  │
+│                                           │ [Engine]     │
+│                                           │ (two tabs)   │
 ├───────────────────────────────────────────┴──────────────┤
+│  Transport (app only)                                    │
+├──────────────────────────────────────────────────────────┤
 │  Keyboard (app only)                                     │
 └──────────────────────────────────────────────────────────┘
 ```
 
-The main area has two tabs: the **Node Editor**, where you build the synth, and **Controls**, the synth's front end.
+The main area is the **Node Editor**, where you build the synth (its tab is hidden to leave more room; the small triangle in its top-left corner shows it), with the **Controls** drawer on its left: the synth's front end, so you can play with its knobs while you build. On the right, the **Inspector** and **Engine** share a space as two tabs, with the Inspector in front.
 
 ## Node Editor
 
@@ -64,9 +66,11 @@ There is no undo, copy/paste or duplicate yet, so save often. The zoom and scrol
 
 **Variable nodes** (teal, titled with the variable's name) output a [variable](../concepts/parameters.md)'s value. Drag a variable from the Variables panel onto the canvas to place one, or use the canvas menu's **Variables** submenu.
 
-## Controls
+## Controls drawer
 
 The synth's front end: every [variable](../concepts/parameters.md) as its widget (a knob, slider, number field, toggle or drop-down), in sections by group and in the Variables panel's order. Knobs flow in rows.
+
+The drawer sits on the left of the Node Editor. The thin strip with an arrow at its edge hides it or shows it again when you click it, and resizes it when you drag it; it stays the way you leave it. When the window is too narrow for both, the drawer hides by itself and comes back when there's room; clicking the strip then slides it out over the graph, until you click in the graph. In the plugin, the controls view (what the plugin opens on) shows the same controls filling the window.
 
 - **Knobs**: drag up or down; hold Shift for fine control. Double-click to reset.
 - **Reset button**: once a control is changed from its default, a circular arrow appears next to it (top right of a knob). Click it to set the control back.
@@ -85,13 +89,15 @@ Shows the selected variable's settings (see [Variables and automation](../concep
 - **Connected inputs** read *connected*.
 - **Signal inputs** that aren't connected read *not connected*. They are silent; see [Signals](../concepts/signals.md).
 - **Every other input** has a control to set its value: a drop-down for choices, a whole-number slider, a logarithmic slider for frequencies and times, or a drag field for wide ranges. Ctrl+click a slider to type a value. Changes are heard immediately, without recompiling. Once you change an input, a reset button appears after it that sets it back to its built-in default (the one in the [node reference](../nodes/README.md)).
-- **Var** next to an input promotes it to a [variable](../concepts/parameters.md): a control on the Controls tab, automatable in a DAW, wired to the input through a new Variable node.
+- **Var** next to an input promotes it to a [variable](../concepts/parameters.md): a control in the Controls drawer, automatable in a DAW, wired to the input through a new Variable node.
 
 Nodes that use audio files (Wavetable Oscillator, Sample Player, Granular Oscillator, Waveshaper, Additive Oscillator) also show the loaded file, a **Load WAV...** button and **Clear**. See [Wavetables, samples and curves](../concepts/resources.md).
 
 ## Engine
 
-The compiler's view of your patch. The graph is recompiled automatically after every change to its structure (adding, removing or connecting nodes).
+The compiler's view of your patch, in a tab behind the Inspector.
+
+A small box in the Node Editor's bottom-right corner keeps the essentials in view while you play: **CPU** (the DSP load; green, then amber above 70% and red above 100%), **Voices** playing, and, only when they happen, **Late** blocks, audio **Overruns** (app only) and **Clipping** (while the output clips, and for 3 seconds after). It also shows **Graph error** or a warning count when the patch has problems. Click the box to bring up the Engine tab, with all of it in full. The graph is recompiled automatically after every change to its structure (adding, removing or connecting nodes).
 
 - **Graph compiles.** (green): it's playing.
 - **Error:** lines (red): the patch can't compile. *The last program that compiled keeps playing*, so you can fix the error without silence. See [Troubleshooting](../reference/troubleshooting.md) for each message.
@@ -99,6 +105,55 @@ The compiler's view of your patch. The graph is recompiled automatically after e
 - **Program:** the number of voice and global operations, buffers and parameters.
 - **Audio overruns** (app only): audio callbacks the sound card had to wait for.
 - **Diagnostics** (app and plugin): what the audio engine is really doing, updated twice a second. See [Diagnostics](../reference/troubleshooting.md#diagnostics) for what each line means.
+
+## Transport (app only)
+
+The bar above the Keyboard window, always in view, in three parts.
+
+**Playing and recording**
+
+- **Play** plays the track from bar 1, and **Stop** goes back there. The Space bar does the same.
+- **Record** counts in, then records what you play from bar 1 until you press **Stop** (or Space): the notes and how hard you played them, pitch bend, the mod wheel, the sustain pedal and other controllers, from the computer keys, the on-screen keyboard and wheels, and MIDI. It records into the selected [layer](#layers), replacing what was in it, while the other layers play along. The track plays back through the synth, so it sounds like whatever the synth does now. A note played just before bar 1 counts as starting on it.
+- The **position** shows the bar and beat (during the count-in, bars 0 and below).
+
+**Tempo**
+
+- **BPM** sets the tempo, for the song and the [Tempo](../nodes/modulators.md#tempo) node; drag it, or double-click to type. Next to it is the **time signature**: beats in a bar, and the note that gets a beat.
+- **Click** turns the metronome on and off; it's lit while it's on. The **metronome** clicks on every beat while the song plays, higher on the first beat of a bar. Right-click Click to set the **count-in**: how many bars of clicks come before recording starts (off, 1, 2 or 4; it always clicks).
+
+**The track**
+
+- The **Layer** squares 1 to 9 are the track's [layers](#layers).
+- **Loop** makes the track play round and round, and next to it is the loop's length in bars (see [Looping](#looping)).
+- **Quantize** makes the track's notes start on the nearest 1/4, 1/8, 1/16 or 1/32 note when it plays. What you played is kept, so you can change it any time.
+
+### Layers
+
+A track has 9 layers, all played on the same synth, so you can build a part up one take at a time: a bass line in layer 1, then chords over it in layer 2, then a melody in layer 3. Click a layer to pick it; the next recording goes there and replaces only that layer.
+
+| Square | Means |
+|---|---|
+| Outline only | Empty |
+| Filled teal | Has notes |
+| Accent colour | Selected: Record goes here |
+| Amber, number struck through | Muted |
+| Bright ring around it | Soloed |
+
+Right-click a layer for **Solo** (only that layer plays; soloing another layer moves the solo there), **Mute** and **Clear Layer...** (asks first, and can't be undone). Mute and solo are saved with the track.
+
+### Looping
+
+Turn on **Loop** to use the track as a looper:
+
+1. With an empty track, press **Record** and play. When you're done, press the button again (it says **Set Loop**): the loop's length becomes what you played, rounded up to the bar, and it carries on playing. You can also set the length first, by dragging the bars field. If you clear or undo everything, a length the first take set goes too (it shows **- bars**), so the next take sets it again; a length you set yourself stays.
+2. Pick another layer and press **Record** while the loop plays. It waits for the loop to come round (it says **Waiting**), records one pass into that layer, and stops recording by itself; the loop plays on with the new part in it.
+3. Do it again for each part. Recording into a layer that has notes replaces them, so a part you didn't like is easy to try again.
+
+With a length set, **Record** from the stopped state counts in, records one pass and leaves the loop playing. While a loop plays, the position shows where in the loop it is, and the strip next to the length fills up as it goes round: the tall marks are bars, the short ones beats. It turns red while a pass is being recorded. Press **Stop** (or Space) to stop everything.
+
+The tempo, time signature, metronome and count-in are remembered. While the song is stopped, the Tempo node keeps its own clock running, so tempo-synced sounds keep moving while you play.
+
+The **Track** menu saves the track as a `.mst` file and opens it again (*New Track*, *Open Track...*, *Save Track*, *Save Track As...*). A track refers to the synth it was played on, so save the synth first; opening a track opens its synth too. *Undo Recording* brings back the layer you last recorded into, as it was before.
 
 ## Keyboard (app only)
 
@@ -108,7 +163,7 @@ A keyboard you play like a stylus keyboard, covering a piano's full range (A0 to
 - **With the computer keyboard**: the keys cover about two and a half octaves, shown by the bar above the keys, with each key's letter on its contact. Z plays C3 and Q middle C, and the keys go by where they are, so any keyboard layout (AZERTY, QWERTZ) keeps the piano shape. Choose where they start with **Computer keys** above the keyboard: the arrows move them an octave down or up, and **key** picks the note Z plays (so you can play in any key without learning a new fingering). See [Keyboard and mouse](../reference/shortcuts.md) for the layout. While you hold keys, the mouse can bend and work the mod wheel (see [below](#bending-and-modulating-while-you-play)).
 - **With a MIDI keyboard or controller**: plug it in and play. The **MIDI** menu above the keys picks which devices play the synth: all of them (the default, remembered), one, or none. Devices plugged in later show up by themselves. Notes play at the velocity you play them, and pitch bend, the mod wheel, the sustain pedal and other controllers work (see the [MIDI Controls](../nodes/io.md#midi-controls) node).
 
-Left of the keys are two wheels, as on a hardware keyboard: **pitch bend** (drag up or down; it springs back to the middle) and the **mod wheel** (it stays where you leave it; drag it or scroll over it). In the default patch the mod wheel adds vibrato; in your own patches it does whatever you wire a [MIDI Controls](../nodes/io.md#midi-controls) node's Mod Wheel output to. The **BPM** field sets the tempo for the [Tempo](../nodes/modulators.md#tempo) node; drag it, or double-click to type.
+Left of the keys are two wheels, as on a hardware keyboard: **pitch bend** (drag up or down; it springs back to the middle) and the **mod wheel** (it stays where you leave it; drag it or scroll over it). In the default patch the mod wheel adds vibrato; in your own patches it does whatever you wire a [MIDI Controls](../nodes/io.md#midi-controls) node's Mod Wheel output to.
 
 Every note that's playing lights up, whether from the mouse, the computer keyboard or a MIDI device.
 

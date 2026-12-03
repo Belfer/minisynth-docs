@@ -60,7 +60,7 @@ Connect **Voice Input / Gate** to the LFO's **Reset**. Every note then starts it
 
 ## Tempo-synced rates
 
-Use a **Tempo** node: its Rate goes to an LFO's Rate and its Time to a Delay's Time, at the note length you pick (1/4, 1/8 dotted, 1/16 triplet...). In a DAW it follows the project's tempo; in the app, the BPM field in the Keyboard window. To set rates by hand instead:
+Use a **Tempo** node: its Rate goes to an LFO's Rate and its Time to a Delay's Time, at the note length you pick (1/4, 1/8 dotted, 1/16 triplet...). In a DAW it follows the project's tempo; in the app, the tempo in the transport bar. To set rates by hand instead:
 
 | At BPM b | LFO Rate (Hz) | Delay Time (s) |
 |---|---|---|

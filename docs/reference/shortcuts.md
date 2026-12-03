@@ -16,6 +16,7 @@
 | Ctrl+D | Duplicate the selected nodes (Node Editor focused) |
 | Delete | Delete the selected nodes (Node Editor focused) |
 | Esc | Close a dialog or message; in the app, quit (asks about unsaved changes) |
+| Space | In the app: play from bar 1, or stop (not while typing in a text field) |
 
 On macOS, use Cmd instead of Ctrl for these shortcuts (Cmd+Z, Cmd+Shift+Z and so on).
 

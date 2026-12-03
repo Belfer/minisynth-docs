@@ -55,7 +55,7 @@ variable 2 name="Waveform" type=choice widget=dropdown value=1 default=1 choices
 | `step` | Optional, numbers only: snap to multiples of this. |
 | `log=1` | Logarithmic control, for frequencies and times (needs min > 0). |
 | `unit` | Optional, shown after the value, e.g. `"Hz"`, `"s"`, `"dB"`. |
-| `group` | Optional section on the Controls tab, e.g. `"Filter"`. |
+| `group` | Optional section in the Controls drawer, e.g. `"Filter"`. |
 | `choices` | Choice only: option labels separated by `|`. |
 | `values` | Choice only: what each option sends, separated by `|`, same order as `choices`. To drive a choice input (like Waveform), use that input's option positions. |
 | `automatable` | `1` to make it a DAW parameter, `0` not to. |
@@ -255,7 +255,7 @@ If a patch has no Master Output, Voice Mix goes straight to the output. Per-voic
 
 #### Variable (type 56415247)
 
-Outputs the value of one of the synth's variables: its controls on the Controls tab and in the DAW.
+Outputs the value of one of the synth's variables: its controls in the Controls drawer and in the DAW.
 
 Outputs:
 
@@ -631,7 +631,7 @@ Outputs:
 - 3 **Beat Phase** (Control): A ramp from 0 to 1 over each Division, in step with the song's position: 0 on each beat (or bar) of the timeline. It stays still while the DAW is stopped.
 - 4 **Playing** (Gate): 1 while the DAW is playing. In the app it's always 1.
 
-In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo with the BPM field in the Keyboard window; there, Beat Phase counts from when the app started.
+In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo in the transport bar, above the Keyboard window. While the song plays, Beat Phase follows its position from bar 1; while it's stopped, Beat Phase keeps counting (from bar 1 again after Stop), so tempo-synced sounds keep moving while you play.
 
 An LFO driven by Rate follows the tempo but starts with each note (or freely, without a Reset). To lock an LFO to the song's beat instead, connect Beat Phase to the LFO's Phase and a Constant of 0 to its Rate, so the LFO doesn't move by itself (the Rate knob stops at 0.01 Hz, which would slowly drift off the beat). The `trance_gate_pad` sample gates a pad this way.
 

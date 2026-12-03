@@ -2,8 +2,8 @@
 
 A synth has two kinds of values you can set:
 
-- **Variables**: the synth's controls. They appear on the **Controls** tab as knobs, sliders, drop-downs and so on, and the automatable ones are the parameters your DAW sees. You decide which values are variables.
-- **Input values**: every other unconnected input, set in the Inspector. They're part of the sound design and saved with the project, but not shown on the Controls tab or to the DAW.
+- **Variables**: the synth's controls. They appear in the **Controls** drawer (left of the graph) as knobs, sliders, drop-downs and so on, and the automatable ones are the parameters your DAW sees. You decide which values are variables.
+- **Input values**: every other unconnected input, set in the Inspector. They're part of the sound design and saved with the project, but not shown in the Controls drawer or to the DAW.
 
 Changing either is instant and never recompiles. Most nodes smooth their inputs over a few milliseconds, so turning a knob or automating it doesn't click or "zipper".
 
@@ -15,12 +15,12 @@ A variable is like a variable in Unreal's Blueprints: a named value with setting
 |---|---|
 | Name | Shown on its control and in the DAW. Names are unique within a synth. |
 | Type | *Number*, *Whole number*, *On/off* or *Choice* (a list of named options, see below). |
-| Widget | How it looks on the Controls tab: *Knob*, *Slider* or *Number field* for numbers, *Toggle* for on/off, *Dropdown* (or a knob or slider) for choices. |
+| Widget | How it looks in the Controls drawer: *Knob*, *Slider* or *Number field* for numbers, *Toggle* for on/off, *Dropdown* (or a knob or slider) for choices. |
 | Min, Max | The range of its control and of automation. |
 | Step | Numbers only: snap to multiples of this from Min (0 = continuous). |
 | Logarithmic | Numbers only: equal movement per octave, for frequencies and times. Needs Min above 0. |
 | Unit | Shown after the value, for example *Hz* or *s*. |
-| Group | A section on the Controls tab. Variables with the same group sit together. |
+| Group | A section in the Controls drawer. Variables with the same group sit together. |
 | Automatable | Whether the DAW sees it as a parameter (see below). |
 | Default | What its reset button sets it back to (also right-click > *Reset*, or double-clicking a knob). *Use current value as default* copies the current value. |
 | Options | Choice only: the list of options (see below). |
@@ -49,7 +49,7 @@ In a DAW, a choice steps through the options in your order, with your labels.
 
 One variable can feed any number of Variable nodes and inputs, in the voice section, the global section or both: one *Brightness* knob can open two filters and raise an FM index at once. Use **Scale Offset** between the Variable node and an input to give each destination its own amount.
 
-Select a variable in the Variables panel (or a Variable node) to edit its settings in the Inspector. Right-click a variable in the panel to place it in the graph, move it up or down (the Controls tab follows the panel's order) or delete it. Deleting a variable also deletes its Variable nodes.
+Select a variable in the Variables panel (or a Variable node) to edit its settings in the Inspector. Right-click a variable in the panel to place it in the graph, move it up or down (the Controls drawer follows the panel's order) or delete it. Deleting a variable also deletes its Variable nodes.
 
 ## In a DAW
 
