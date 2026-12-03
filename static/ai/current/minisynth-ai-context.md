@@ -91,6 +91,10 @@ The user can check a file before opening it: `MiniSynth --check synth.msy` print
 
 **Velocity**: Voice Input Velocity (output 2) -> Multiply with the envelope, so harder notes are louder.
 
+**Mod wheel vibrato**: MIDI Controls Mod Wheel (output 1) -> the LFO's Depth in the vibrato pattern, so the player adds vibrato with the wheel. Pitch bend needs nothing: Voice Input's Pitch already follows the wheel (Bend Range, input 0, in semitones).
+
+**Tempo sync**: Tempo (Division 1/8, for example) Rate (output 0) -> LFO Rate, or Time (output 1) -> Delay Time. It follows the DAW's tempo.
+
 **Shared effects**: Voice Mix -> Utility Gain -> Chorus -> Reverb -> Limiter -> Master Output, connecting Left and Right at each stereo node.
 
 ## A complete example
@@ -107,63 +111,86 @@ variable 4 name="Attack" type=number widget=knob value=0.00999999978 default=0.0
 variable 5 name="Release" type=number widget=knob value=0.300000012 default=0.300000012 min=0.000500000024 max=20 log=1 unit="s" group="Envelope" automatable=1 slot=4
 variable 6 name="Volume" type=number widget=slider value=0.25 default=0.25 min=0 max=1 group="Output" automatable=1 slot=5
 node 1 56494E50 20 160  # Voice Input
-node 6 4F534320 260 40  # Oscillator
-value 6 0 440  # Frequency
-value 6 1 1  # Waveform
-value 6 2 0.5  # Pulse Width
-node 11 41445352 480 300  # ADSR
-value 11 0 0  # Gate
-value 11 1 0.00999999978  # Attack
-value 11 2 0.25  # Decay
-value 11 3 0.699999988  # Sustain
-value 11 4 0.300000012  # Release
-value 11 5 0  # Mode
-value 11 6 0  # Retrigger
-value 11 7 0  # Attack Curve
-value 11 8 0  # Decay/Release Shape
-node 22 53564620 480 40  # Filter
-value 22 0 0  # In
-value 22 1 2000  # Cutoff
-value 22 2 0.200000003  # Resonance
-node 29 4D554C20 700 160  # Multiply
-value 29 0 1  # A
-value 29 1 1  # B
-node 33 564F5554 900 160  # Voice Output
-value 33 0 0  # Left
-value 33 1 0  # Right
-node 42 564D4958 480 560  # Voice Mix
-node 45 4D554C20 700 560  # Multiply
-value 45 0 1  # A
-value 45 1 1  # B
-node 49 4D4F5554 900 560  # Master Output
-value 49 0 0  # Left
-value 49 1 0  # Right
-node 54 56415247 20 40  # Variable
-bind 54 1
-node 57 56415247 260 180  # Variable
-bind 57 2
-node 60 56415247 260 250  # Variable
-bind 60 3
-node 63 56415247 260 330  # Variable
-bind 63 4
-node 66 56415247 260 400  # Variable
-bind 66 5
-node 69 56415247 480 640  # Variable
-bind 69 6
-link 1 0 6 0
-link 1 1 11 0
-link 6 0 22 0
-link 22 0 29 0
-link 11 0 29 1
-link 29 0 33 0
-link 42 0 45 0
-link 45 0 49 0
-link 54 0 6 1
-link 57 0 22 1
-link 60 0 22 2
-link 63 0 11 1
-link 66 0 11 4
-link 69 0 45 1
+value 1 0 2  # Bend Range
+node 7 4D554C20 260 160  # Multiply
+value 7 0 1  # A
+value 7 1 1  # B
+node 11 4F534320 480 40  # Oscillator
+value 11 0 440  # Frequency
+value 11 1 1  # Waveform
+value 11 2 0.5  # Pulse Width
+node 16 41445352 700 300  # ADSR
+value 16 0 0  # Gate
+value 16 1 0.00999999978  # Attack
+value 16 2 0.25  # Decay
+value 16 3 0.699999988  # Sustain
+value 16 4 0.300000012  # Release
+value 16 5 0  # Mode
+value 16 6 0  # Retrigger
+value 16 7 0  # Attack Curve
+value 16 8 0  # Decay/Release Shape
+node 27 53564620 700 40  # Filter
+value 27 0 0  # In
+value 27 1 2000  # Cutoff
+value 27 2 0.200000003  # Resonance
+node 34 4D554C20 920 160  # Multiply
+value 34 0 1  # A
+value 34 1 1  # B
+node 38 564F5554 1120 160  # Voice Output
+value 38 0 0  # Left
+value 38 1 0  # Right
+node 48 4D494449 20 330  # MIDI Controls
+value 48 0 74  # CC
+value 48 1 0.00999999978  # Smooth
+node 57 4C464F20 260 430  # LFO
+value 57 0 5.5  # Rate
+value 57 1 1  # Depth
+value 57 2 0  # Phase
+value 57 3 0  # Waveform
+value 57 4 0  # Reset
+value 57 5 0  # Polarity
+value 57 6 0  # Seed
+node 67 53434F46 260 290  # Scale Offset
+value 67 0 0  # In
+value 67 1 0.0120000001  # Scale
+value 67 2 1  # Offset
+node 75 564D4958 700 660  # Voice Mix
+node 78 4D554C20 920 660  # Multiply
+value 78 0 1  # A
+value 78 1 1  # B
+node 82 4D4F5554 1120 660  # Master Output
+value 82 0 0  # Left
+value 82 1 0  # Right
+node 87 56415247 260 40  # Variable
+bind 87 1
+node 90 56415247 480 180  # Variable
+bind 90 2
+node 93 56415247 480 250  # Variable
+bind 93 3
+node 96 56415247 480 330  # Variable
+bind 96 4
+node 99 56415247 480 400  # Variable
+bind 99 5
+node 102 56415247 700 740  # Variable
+bind 102 6
+link 1 0 7 0
+link 7 0 11 0
+link 1 1 16 0
+link 11 0 27 0
+link 27 0 34 0
+link 16 0 34 1
+link 34 0 38 0
+link 48 1 57 1
+link 57 0 67 0
+link 67 0 7 1
+link 75 0 78 0
+link 78 0 82 0
+link 87 0 11 1
+link 90 0 27 1
+link 93 0 27 2
+link 96 0 16 1
+link 99 0 16 4
+link 102 0 78 1
 ```
 
 ## Every node
@@ -178,14 +205,20 @@ The boundary nodes that connect a patch to the notes you play and to the speaker
 
 The start of the per-voice section: what the note being played is.
 
+Inputs:
+
+- 0 **Bend Range** (Control, 0 to 24, default 2): How far the pitch bend wheel bends Pitch, in semitones up and down (2 is the MIDI standard; 12 bends an octave). Set it here or wire a Variable to it; it can't be modulated per voice.
+
 Outputs:
 
-- 0 **Pitch** (Pitch): The note's frequency in Hz (A4 = 440 Hz, equal temperament). Connect to oscillator frequencies. Pitch bend isn't supported yet.
+- 0 **Pitch** (Pitch): The note's frequency in Hz (A4 = 440 Hz, equal temperament), bent by the pitch bend wheel. Connect to oscillator frequencies.
 - 1 **Gate** (Gate): 1 while the key is held, 0 after release. Connect to envelope gates; also useful for an LFO's Reset or a Sample Player's Trigger, so they restart with each note.
 - 2 **Velocity** (Control): How hard the key was hit, 0 to 1. Multiply it into levels or envelope amounts for touch sensitivity.
 - 3 **Note** (Control): The MIDI note number (60 = middle C). Useful for key tracking with Scale Offset or Note To Freq.
 
 Every node that a Voice Output depends on runs once per playing voice, so each note has its own oscillators, envelopes and filters. Only one Voice Input is needed; connect its outputs to as many nodes as you like.
+
+Pitch bend glides smoothly, so moving the wheel never steps. Note keeps the note number as played (unbent). With several Voice Inputs, the first one's Bend Range counts.
 
 #### Voice Output (type 564F5554)
 
@@ -229,6 +262,28 @@ Outputs:
 - 0 **Value** (Control): The variable's current value, a constant that changes when you turn its control or the DAW automates it.
 
 Create one by dragging a variable from the Variables panel onto the graph, from the canvas menu's *Variables* submenu, or with *Var* next to an input in the Inspector (which promotes that input to a variable and wires it up). One variable can feed any number of Variable nodes, in the voice section, the global section or both. The node title shows the variable's name; select the node to pick a different variable or edit the variable's settings. Variable nodes cost nothing to run.
+
+#### MIDI Controls (type 4D494449)
+
+What the MIDI controller's wheels, pedal and knobs are doing: pitch bend, mod wheel, aftertouch, expression, sustain and any controller number.
+
+Inputs:
+
+- 0 **CC** (Control, 0 to 127 whole, default 74): The controller number the CC output follows (0 to 127). 74 is often a "brightness" or cutoff knob; check your controller's manual for what its knobs send.
+- 1 **Smooth** (Control, 0 to 1, default 0.01): Seconds to glide to a new value. MIDI controllers move in 128 steps, which can be heard on a filter cutoff or volume; a little smoothing hides them. 0 follows exactly.
+
+Outputs:
+
+- 0 **Pitch Bend** (Control): The pitch bend wheel, -1 (down) to 1 (up), 0 in the middle. Voice Input's Pitch is already bent; use this to bend something else, such as a filter.
+- 1 **Mod Wheel** (Control): The mod wheel (CC 1), 0 to 1. Classic use: the amount of vibrato (LFO depth) or a filter's cutoff.
+- 2 **Pressure** (Control): Channel pressure (aftertouch): how hard held keys are pressed down, 0 to 1. Not every keyboard sends it.
+- 3 **Expression** (Control): The expression pedal (CC 11), 0 to 1. 1 until a controller sends it, so a patch that multiplies its volume by it isn't silent.
+- 4 **Sustain** (Gate): 1 while the sustain pedal (CC 64) is down. The pedal already holds notes; this is for anything else.
+- 5 **CC** (Control): The controller chosen by CC, 0 to 1.
+
+Works in both sections: per voice and after Voice Mix. Every MIDI channel counts. In the standalone app, the Keyboard window has an on-screen pitch bend and mod wheel, and MIDI controllers connected to the computer play the synth. In a DAW, the plugin receives what the track sends.
+
+The sustain pedal holds notes without this node: released keys keep sounding until the pedal goes up.
 
 ### Generators
 
@@ -477,7 +532,7 @@ Low-frequency oscillator for modulation, with seven shapes, reset and a cycle tr
 
 Inputs:
 
-- 0 **Rate** (Control, 0.01 to 2000 log, default 2): Cycles per second. Goes up to audio rate; for tempo sync use BPM / 60 per beat (2.33 Hz at 140 BPM), doubled for eighth notes.
+- 0 **Rate** (Control, 0.01 to 2000 log, default 2): Cycles per second. Goes up to audio rate. For tempo sync, connect a Tempo node's Rate.
 - 1 **Depth** (Control, 0 to 1, default 1): Output amount.
 - 2 **Phase** (Control, 0 to 1, default 0): Phase offset, 0 to 1 of a cycle. Also where a reset starts.
 - 3 **Waveform** (Control, choice: 0=Sine, 1=Triangle, 2=Saw, 3=Reverse Saw, 4=Square, 5=Sample & Hold, 6=Random Smooth; default 0): Sine, Triangle, Saw (rising), Reverse Saw (falling), Square, Sample & Hold (a new random step each cycle) or Random Smooth (glides between random values).
@@ -559,6 +614,26 @@ Outputs:
 - 0 **Out** (Control): The level, 0 and up.
 
 Use it for auto-wah (level into a filter cutoff), ducking (inverted level into a gain), or to make one sound's dynamics drive another.
+
+#### Tempo (type 544D504F)
+
+The tempo as a rate or a time at a note length, for tempo-synced LFOs and delays.
+
+Inputs:
+
+- 0 **Division** (Control, choice: 0=4 bars, 1=2 bars, 2=1 bar, 3=1/2, 4=1/2 dotted, 5=1/2 triplet, 6=1/4, 7=1/4 dotted, 8=1/4 triplet, 9=1/8, 10=1/8 dotted, 11=1/8 triplet, 12=1/16, 13=1/16 dotted, 14=1/16 triplet, 15=1/32; default 6): The note length: from 4 bars to 1/32, with dotted (1.5 times as long) and triplet (2/3 as long) lengths. Bars are 4 beats.
+
+Outputs:
+
+- 0 **Rate** (Control): One cycle per Division, in Hz. Connect to an LFO's Rate (1/4 at 140 BPM is 2.333 Hz).
+- 1 **Time** (Control): The Division's length in seconds. Connect to a Delay's Time (1/8 dotted at 120 BPM is 0.375 s).
+- 2 **BPM** (Control): The tempo in beats per minute.
+- 3 **Beat Phase** (Control): A ramp from 0 to 1 over each Division, in step with the song's position: 0 on each beat (or bar) of the timeline. It stays still while the DAW is stopped.
+- 4 **Playing** (Gate): 1 while the DAW is playing. In the app it's always 1.
+
+In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo with the BPM field in the Keyboard window; there, Beat Phase counts from when the app started.
+
+An LFO driven by Rate follows the tempo but starts with each note (or freely, without a Reset). To lock an LFO to the song's beat instead, connect Beat Phase to the LFO's Phase and set its Rate to 0.
 
 ### Filters
 
@@ -839,7 +914,7 @@ Echo with feedback, damping and smooth, modulatable delay time.
 Inputs:
 
 - 0 **In** (Audio, signal): The signal to delay.
-- 1 **Time** (Control, 0.001 to 4 log, default 0.35): Delay time in seconds. For tempo sync: 60 / BPM is one beat (0.428 s at 140 BPM), times 0.75 for a dotted eighth.
+- 1 **Time** (Control, 0.001 to 4 log, default 0.35): Delay time in seconds. For tempo sync, connect a Tempo node's Time.
 - 2 **Feedback** (Control, -0.98 to 0.98, default 0.4): How much of each echo feeds back. Negative values flip the polarity of alternate echoes.
 - 3 **Mix** (Control, 0 to 1, default 0.35): Dry/wet balance.
 - 4 **Damping** (Control, 0 to 1, default 0.3): Lowpass in the feedback path, so each repeat is darker than the last.

@@ -51,7 +51,7 @@ MiniSynth keeps its own files in one folder in your user account, shared by the 
 | macOS | `~/Library/Application Support/MiniSynth` |
 | Linux | `~/.config/MiniSynth` (or `$XDG_CONFIG_HOME/MiniSynth`) |
 
-- `settings.ini`: your settings, such as the theme. Plain `key=value` lines.
+- `settings.ini`: your settings (File > Settings), such as the theme, and when the app last checked for a new version. Plain `key=value` lines.
 - `imgui.ini`: the standalone app's window layout. Delete it (or use **View > Reset Layout**) to get the default layout back.
 - `logs/`: logs you turn on, such as the [VST2 host log](../getting-started/plugins.md#debugging-a-host).
 

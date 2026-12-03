@@ -24,7 +24,7 @@ Play the same patch in both and compare the Diagnostics:
 
 - **Noisy or crackly, with late blocks or a high peak load**: the host can't get the audio in time. Check that the plugin is a *Release build*, raise the host's buffer size, and use a lighter patch (fewer oversampled distortion stages, fewer unison voices, effects in the global section).
 - **Parameter changes keep rising while nothing is automated**: the host is sending parameter values. If they differ from the patch's values, the instrument sounds different. *Last* shows which parameter and value; compare it with the Inspector.
-- **Node blow-ups**: a node becomes unstable at the host's sample rate or with the host's parameter values. Note which patch it is and report it.
+- **Node blow-ups**: a node becomes unstable at the host's sample rate or with the host's parameter values. Note which patch it is and [report it](#reporting-a-bug).
 - **A different sample rate** from the app (often 44.1 kHz in a DAW, 48 kHz in the app) shouldn't change the sound; every node and sample is tested at 44.1, 48 and 96 kHz.
 
 For a full record of what a host does, set the environment variable `MINISYNTH_VST2_LOG` to `1` (or a file path) before starting the host (see [Debugging a host](../getting-started/plugins.md#debugging-a-host)): the VST2 plugins then log every host call, parameter change, MIDI event and block.
@@ -92,6 +92,17 @@ Only variables marked *Automatable* are DAW parameters. Promote the input to a v
 
 - No undo, copy/paste or duplicate yet: save often.
 - No feedback loops between nodes.
-- No pitch bend, portamento (glide between notes), MIDI input devices in the app, or host tempo sync yet.
+- No portamento (glide between notes) yet.
 - The plugins don't report their latency to the host.
-- The plugin windows on macOS and Linux are new: they build and pass the automated tests, but have had less testing in DAWs than on Windows. Please report problems.
+- The plugin windows on macOS and Linux are new: they build and pass the automated tests, but have had less testing in DAWs than on Windows. Please [report problems](#reporting-a-bug).
+
+## Reporting a bug
+
+Found a bug, or something that doesn't work as these pages say? Report it on the [MiniSynth issues page](https://github.com/Belfer/minisynth-docs/issues) on GitHub (you need a free GitHub account). It helps to include:
+
+- The MiniSynth version (the release you downloaded, or run `MiniSynth --version`), your operating system and, for the plugins, the DAW and its version.
+- What you did, what you expected and what happened instead.
+- The `.msy` file of the synth, if it's about a patch (attach it, or paste its text in a code block).
+- For a plugin problem, the log from [Debugging a host](../getting-started/plugins.md#debugging-a-host), if you can.
+
+Check the open issues first: someone may have reported it already.

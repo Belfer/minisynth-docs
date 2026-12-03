@@ -2,7 +2,15 @@
 import releases from '@site/src/data/releases.json';
 
 export const PLATFORMS = [
-  { id: 'windows', label: 'Windows', detail: 'Windows 10 or 11, 64-bit', match: /-windows-[^.]+\.zip$/ },
+  // Windows: the installer, or the zip for releases before it (1.2.0); the zip is also
+  // offered as the portable download.
+  {
+    id: 'windows',
+    label: 'Windows',
+    detail: 'Windows 10 or 11, 64-bit',
+    match: [/-windows-[^.]+-setup\.exe$/, /-windows-[^.]+\.zip$/],
+    portable: /-windows-[^.]+\.zip$/,
+  },
   { id: 'macos', label: 'macOS', detail: 'macOS 11 or later, Apple Silicon and Intel', match: /-macos-[^.]+\.zip$/ },
   { id: 'linux', label: 'Linux', detail: 'x86-64, X11', match: /-linux-[^.]+\.tar\.gz$/ },
 ];
@@ -18,7 +26,20 @@ export const latestPrerelease = (() => {
 
 export function assetFor(release, platformId) {
   const p = PLATFORMS.find((x) => x.id === platformId);
-  return (release && p && release.assets.find((a) => p.match.test(a.name))) || null;
+  if (!release || !p) return null;
+  for (const m of [].concat(p.match)) {
+    const asset = release.assets.find((a) => m.test(a.name));
+    if (asset) return asset;
+  }
+  return null;
+}
+
+// The portable download (no installer) when the main one is an installer, or null.
+export function portableFor(release, platformId) {
+  const p = PLATFORMS.find((x) => x.id === platformId);
+  const main = assetFor(release, platformId);
+  if (!p || !p.portable || !main || p.portable.test(main.name)) return null;
+  return release.assets.find((a) => p.portable.test(a.name)) || null;
 }
 
 export function checksums(release) {

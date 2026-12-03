@@ -3,7 +3,7 @@
 
 Every node in MiniSynth, by category. Each node's page lists its pins with their [types](../concepts/signals.md), defaults and ranges.
 
-**72 nodes.** Inputs marked *(signal)* are silent when nothing is connected; every other unconnected input takes the value you set in the Inspector. Promote one to a [variable](../concepts/parameters.md) to put it on the Controls tab and automate it from your DAW.
+**74 nodes.** Inputs marked *(signal)* are silent when nothing is connected; every other unconnected input takes the value you set in the Inspector. Promote one to a [variable](../concepts/parameters.md) to put it on the Controls tab and automate it from your DAW.
 
 ## Inputs and outputs
 
@@ -16,6 +16,7 @@ The boundary nodes that connect a patch to the notes you play and to the speaker
 | [Voice Mix](io.md#voice-mix) | `VMIX` | The start of the global section: the sum of all voices. |
 | [Master Output](io.md#master-output) | `MOUT` | The instrument's final output. |
 | [Variable](io.md#variable) | `VARG` | Outputs the value of one of the synth's variables: its controls on the Controls tab and in the DAW. |
+| [MIDI Controls](io.md#midi-controls) | `MIDI` | What the MIDI controller's wheels, pedal and knobs are doing: pitch bend, mod wheel, aftertouch, expression, sustain and any controller number. |
 
 ## Generators
 
@@ -47,6 +48,7 @@ Signals that move other parameters over time: envelopes, LFOs, random sources an
 | [Random Generator](modulators.md#random-generator) | `RNDG` | Random values at a set rate within a range, stepped or smoothly gliding. |
 | [Slew Limiter](modulators.md#slew-limiter) | `SLEW` | Limits how fast a signal can change: glide, smoothing, and shaped envelopes. |
 | [Envelope Follower](modulators.md#envelope-follower) | `ENVF` | Turns an audio signal's loudness into a control signal. |
+| [Tempo](modulators.md#tempo) | `TMPO` | The tempo as a rate or a time at a note length, for tempo-synced LFOs and delays. |
 
 ## Filters
 

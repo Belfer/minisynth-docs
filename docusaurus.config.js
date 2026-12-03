@@ -45,6 +45,27 @@ module.exports = {
   // Fades between the light and dark themes when the toggle is used.
   clientModules: ['./src/clientModules/themeFade.js'],
 
+  plugins: [
+    // /latest.json: the latest full release, which the app checks once a day for a newer
+    // version (src/runtime/update_check.cpp). Written from the same release list as the
+    // download page, so it changes when the site redeploys after a release. With no
+    // release yet, it has no version and the app reports nothing.
+    function latestJson() {
+      return {
+        name: 'latest-json',
+        async postBuild({ outDir }) {
+          const file = path.join(__dirname, 'src', 'data', 'releases.json');
+          const list = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
+          const latest = list.find((r) => !r.prerelease);
+          const body = latest
+            ? { version: latest.version, date: latest.date, url: 'https://belfer.github.io/minisynth-docs/download', notes: latest.url }
+            : { version: null };
+          fs.writeFileSync(path.join(outDir, 'latest.json'), JSON.stringify(body, null, 2) + '\n');
+        },
+      };
+    },
+  ],
+
   staticDirectories: ['static', ...(fs.existsSync(path.join(__dirname, 'versioned_static')) ? ['versioned_static'] : [])],
 
   presets: [
@@ -121,11 +142,17 @@ module.exports = {
             items: [
               { label: 'All releases', href: `${repo}/releases` },
               { label: 'Release checksums', href: `${repo}/releases/latest` },
+              { label: 'Report a bug', href: `${repo}/issues` },
               { label: 'Licence', to: '/license' },
             ],
           },
         ],
-        copyright: `Copyright © 2026 Conor Damery. MiniSynth is free to use and provided as is, without warranty. VST is a registered trademark of Steinberg Media Technologies GmbH.`,
+        // HTML: one statement per line (styled in custom.css).
+        copyright: [
+          'Copyright © 2026 Conor Damery',
+          'MiniSynth is free to use and provided as is, without warranty.',
+          'VST is a registered trademark of Steinberg Media Technologies GmbH.',
+        ].map((line) => `<span class="footer__copyright-line">${line}</span>`).join(''),
       },
       prism: { theme: themes.github, darkTheme: themes.oneDark },
     }),

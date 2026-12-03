@@ -9,6 +9,7 @@ Signals that move other parameters over time: envelopes, LFOs, random sources an
 - [Random Generator](modulators.md#random-generator)
 - [Slew Limiter](modulators.md#slew-limiter)
 - [Envelope Follower](modulators.md#envelope-follower)
+- [Tempo](modulators.md#tempo)
 
 ## ADSR
 
@@ -44,7 +45,7 @@ Low-frequency oscillator for modulation, with seven shapes, reset and a cycle tr
 
 | Input | Type | Default | Range | Description |
 |---|---|---|---|---|
-| Rate | Control | 2 | 0.01 to 2000, log | Cycles per second. Goes up to audio rate; for tempo sync use BPM / 60 per beat (2.33 Hz at 140 BPM), doubled for eighth notes. |
+| Rate | Control | 2 | 0.01 to 2000, log | Cycles per second. Goes up to audio rate. For tempo sync, connect a Tempo node's Rate. |
 | Depth | Control | 1 | 0 to 1 | Output amount. |
 | Phase | Control | 0 | 0 to 1 | Phase offset, 0 to 1 of a cycle. Also where a reset starts. |
 | Waveform | Control (choice) | Sine | Sine, Triangle, Saw, Reverse Saw, Square, Sample & Hold, Random Smooth | Sine, Triangle, Saw (rising), Reverse Saw (falling), Square, Sample & Hold (a new random step each cycle) or Random Smooth (glides between random values). |
@@ -134,3 +135,25 @@ Turns an audio signal's loudness into a control signal.
 | Out | Control | The level, 0 and up. |
 
 Use it for auto-wah (level into a filter cutoff), ducking (inverted level into a gain), or to make one sound's dynamics drive another.
+
+## Tempo
+
+*Id* `TMPO`
+
+The tempo as a rate or a time at a note length, for tempo-synced LFOs and delays.
+
+| Input | Type | Default | Range | Description |
+|---|---|---|---|---|
+| Division | Control (choice) | 1/4 | 4 bars, 2 bars, 1 bar, 1/2, 1/2 dotted, 1/2 triplet, 1/4, 1/4 dotted, 1/4 triplet, 1/8, 1/8 dotted, 1/8 triplet, 1/16, 1/16 dotted, 1/16 triplet, 1/32 | The note length: from 4 bars to 1/32, with dotted (1.5 times as long) and triplet (2/3 as long) lengths. Bars are 4 beats. |
+
+| Output | Type | Description |
+|---|---|---|
+| Rate | Control | One cycle per Division, in Hz. Connect to an LFO's Rate (1/4 at 140 BPM is 2.333 Hz). |
+| Time | Control | The Division's length in seconds. Connect to a Delay's Time (1/8 dotted at 120 BPM is 0.375 s). |
+| BPM | Control | The tempo in beats per minute. |
+| Beat Phase | Control | A ramp from 0 to 1 over each Division, in step with the song's position: 0 on each beat (or bar) of the timeline. It stays still while the DAW is stopped. |
+| Playing | Gate | 1 while the DAW is playing. In the app it's always 1. |
+
+In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo with the BPM field in the Keyboard window; there, Beat Phase counts from when the app started.
+
+An LFO driven by Rate follows the tempo but starts with each note (or freely, without a Reset). To lock an LFO to the song's beat instead, connect Beat Phase to the LFO's Phase and set its Rate to 0.

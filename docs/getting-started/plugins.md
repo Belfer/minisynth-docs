@@ -4,6 +4,7 @@ MiniSynth is one plugin, available as VST3 and VST2. It's an instrument: send it
 
 | | |
 |---|---|
+| In the DAW's plugin list | **MiniSynth**, by **Conor Damery** (the vendor), under instruments or synths |
 | Window | The synth's controls, or the full editor (960 x 600, minimum 640 x 400) |
 | Starts with | The default patch |
 | Saved in the DAW project | The synth (its `.msy` text, audio files included) and the parameter values |
@@ -29,7 +30,9 @@ The saved state is versioned: a newer MiniSynth always opens projects saved by a
 
 ## MIDI
 
-Note on and note off are applied on their exact sample, with the host's velocity. The VST2 plugin also responds to All Notes Off and All Sound Off (CC 123 and 120). Pitch bend and other controllers aren't used yet; to control a sound from a MIDI controller, map the controller to a parameter slot in your DAW.
+Note on and note off are applied on their exact sample, with the host's velocity. Pitch bend bends every voice (by Voice Input's Bend Range, 2 semitones unless the synth sets it), the sustain pedal (CC 64) holds notes, and All Notes Off and All Sound Off (CC 123 and 120) stop them. The **MIDI Controls** node reads the mod wheel, channel pressure (aftertouch), expression and any other controller, so a synth can use them directly; you can also map a controller to a parameter slot in your DAW.
+
+The **Tempo** node follows the project's tempo and position, for tempo-synced LFOs and delays.
 
 ## Resizing
 

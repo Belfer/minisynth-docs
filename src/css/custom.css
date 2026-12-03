@@ -204,3 +204,11 @@ html.theme-fading *::after {
   transition: background-color var(--ms-theme-fade) var(--ms-theme-ease), color var(--ms-theme-fade) var(--ms-theme-ease), border-color var(--ms-theme-fade) var(--ms-theme-ease),
     fill var(--ms-theme-fade) var(--ms-theme-ease), stroke var(--ms-theme-fade) var(--ms-theme-ease), box-shadow var(--ms-theme-fade) var(--ms-theme-ease) !important;
 }
+
+/* Footer: the copyright statements on their own lines, a little apart. */
+.footer__copyright-line {
+  display: block;
+}
+.footer__copyright-line + .footer__copyright-line {
+  margin-top: 0.35rem;
+}

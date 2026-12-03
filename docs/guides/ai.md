@@ -30,11 +30,15 @@ Copy the file into a text editor and save it with the `.msy` extension. Then che
 MiniSynth --check my_synth.msy
 ```
 
+On Windows, in PowerShell, add `| Out-Host` (`MiniSynth.exe --check my_synth.msy | Out-Host`) so it waits for the result: the app is a windowed program, so PowerShell doesn't wait for it otherwise.
+
 It prints `OK` and a summary, or each problem (with its line number when the file itself is malformed). Paste the problems back to the AI and ask it to fix them.
 
 ## 4. Open and play it
 
-**File > Open Project** in the app or the plugin opens it. Play it, turn its controls on the **Controls** tab, and switch to the **Node Editor** to see how it's built. If something sounds wrong, fix it in the graph, or describe the problem to the AI ("the notes never stop", "it's too quiet") with the file.
+You can skip saving: copy the AI's answer and use **File > Open from Clipboard** (Ctrl+Shift+V), or **Paste Synth** in the plugin's controls view. If the synth is in a code block, only the code block is read. Save it from MiniSynth once you like it.
+
+**File > Open Project** in the app or the plugin opens a saved file. Play it, turn its controls on the **Controls** tab, and switch to the **Node Editor** to see how it's built. If something sounds wrong, fix it in the graph, or describe the problem to the AI ("the notes never stop", "it's too quiet") with the file.
 
 ## Tips
 

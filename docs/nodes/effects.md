@@ -21,7 +21,7 @@ Echo with feedback, damping and smooth, modulatable delay time.
 | Input | Type | Default | Range | Description |
 |---|---|---|---|---|
 | In | Audio (signal) | silence | - | The signal to delay. |
-| Time | Control | 0.35 | 0.001 to 4, log | Delay time in seconds. For tempo sync: 60 / BPM is one beat (0.428 s at 140 BPM), times 0.75 for a dotted eighth. |
+| Time | Control | 0.35 | 0.001 to 4, log | Delay time in seconds. For tempo sync, connect a Tempo node's Time. |
 | Feedback | Control | 0.4 | -0.98 to 0.98 | How much of each echo feeds back. Negative values flip the polarity of alternate echoes. |
 | Mix | Control | 0.35 | 0 to 1 | Dry/wet balance. |
 | Damping | Control | 0.3 | 0 to 1 | Lowpass in the feedback path, so each repeat is darker than the last. |

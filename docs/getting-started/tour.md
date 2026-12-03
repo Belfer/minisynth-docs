@@ -105,9 +105,27 @@ The compiler's view of your patch. The graph is recompiled automatically after e
 A keyboard you play like a stylus keyboard, covering a piano's full range (A0 to C8, 88 notes), with the sharps as short contacts between the naturals. Notes play at velocity 0.8.
 
 - **With the mouse**: the pointer is the stylus. Press on a contact to play it, and keep the button held to sweep across the keyboard: each contact you cross plays its note and ends the last, so it plays one note at a time. Lift the button, or move off the keyboard, to stop.
-- **With the computer keyboard**: the keys cover about two and a half octaves, shown by the bar above the keys, with each key's letter on its contact. Choose where they start with **Computer keys** above the keyboard: the arrows move them an octave down or up, and **key** picks the note Z plays (so you can play in any key without learning a new fingering). See [Keyboard and mouse](../reference/shortcuts.md) for the layout.
+- **With the computer keyboard**: the keys cover about two and a half octaves, shown by the bar above the keys, with each key's letter on its contact. Z plays C3 and Q middle C, and the keys go by where they are, so any keyboard layout (AZERTY, QWERTZ) keeps the piano shape. Choose where they start with **Computer keys** above the keyboard: the arrows move them an octave down or up, and **key** picks the note Z plays (so you can play in any key without learning a new fingering). See [Keyboard and mouse](../reference/shortcuts.md) for the layout. While you hold keys, the mouse can bend and work the mod wheel (see [below](#bending-and-modulating-while-you-play)).
+- **With a MIDI keyboard or controller**: plug it in and play. The **MIDI** menu above the keys picks which devices play the synth: all of them (the default, remembered), one, or none. Devices plugged in later show up by themselves. Notes play at the velocity you play them, and pitch bend, the mod wheel, the sustain pedal and other controllers work (see the [MIDI Controls](../nodes/io.md#midi-controls) node).
 
-Every note that's playing lights up, whether from the mouse or the computer keyboard.
+Left of the keys are two wheels, as on a hardware keyboard: **pitch bend** (drag up or down; it springs back to the middle) and the **mod wheel** (it stays where you leave it; drag it or scroll over it). In the default patch the mod wheel adds vibrato; in your own patches it does whatever you wire a [MIDI Controls](../nodes/io.md#midi-controls) node's Mod Wheel output to. The **BPM** field sets the tempo for the [Tempo](../nodes/modulators.md#tempo) node; drag it, or double-click to type.
+
+Every note that's playing lights up, whether from the mouse, the computer keyboard or a MIDI device.
+
+### Bending and modulating while you play
+
+While you hold notes on the computer keyboard, the mouse can work the two wheels, so you don't have to reach for them:
+
+| While you hold computer keys | What it does |
+|---|---|
+| Scroll | Moves the mod wheel (5% a notch, unless you change it in Settings) |
+| Right-click | Starts bending: the cursor hides, and moving the mouse up bends the notes up, down bends them down |
+| Right-click again | Gives the mouse back. The bend stays where it is. |
+| Let go of every key | Gives the mouse back too. The notes ring out at the pitch they reached. |
+
+Until you right-click, the mouse works as usual, so you can turn knobs while notes play. While it bends, the cursor stays hidden in place, as in a first-person game, so the mouse never runs into the edge of the screen; it comes back where it was. A right-click picks up from where the bend is, so the pitch never jumps, and the next note you play after letting go of every key starts unbent. With no computer keys held, a right-click is an ordinary right-click and the scroll wheel scrolls.
+
+In **File > Settings** you can swap the two (the scroll wheel bends, and after a right-click the mouse moves the mod wheel), set how far the mouse moves for a full bend and how much a scroll notch does, or turn all of this off.
 
 ## Menus
 
@@ -117,9 +135,13 @@ Every note that's playing lights up, whether from the mouse or the computer keyb
 |---|---|---|
 | New Project | Ctrl+N | Starts again from the default patch |
 | Open Project... | Ctrl+O | Opens a `.msy` |
+| Open from Clipboard | Ctrl+Shift+V | Opens a synth's text from the clipboard, such as one an AI wrote (a code block around it is fine). It opens as an unsaved project. |
 | Save Project | Ctrl+S | Saves the synth as a `.msy` |
 | Save Project As... | Ctrl+Shift+S | |
+| Settings... | | App only: [bending and modulating with the mouse](#bending-and-modulating-while-you-play) (on or off, which of the mouse and the scroll wheel bends, and how far each goes), the MIDI input, the theme, and the [update check](install.md#updates) (on or off, and *Check now*). Saved in `settings.ini` in MiniSynth's [settings folder](../reference/files.md#other-files). |
 | Exit | | App only |
+
+The file browser lists the folders you used recently and your usual folders (Desktop, Documents, Music and so on, plus the samples next to the app) on the left. The path at the top can be edited: type or paste a folder, or a whole file path, and press Enter.
 
 You're asked before unsaved changes are lost (*Save*, *Don't Save*, *Cancel*). The window title shows the project name, with `*` when there are unsaved changes.
 
@@ -129,8 +151,13 @@ You're asked before unsaved changes are lost (*Save*, *Don't Save*, *Cancel*). T
 |---|---|---|
 | Undo | Ctrl+Z | Takes back the last change |
 | Redo | Ctrl+Y or Ctrl+Shift+Z | Puts back what you undid |
+| Cut, Copy | Ctrl+X, Ctrl+C | The selected nodes, with their values and the links between them |
+| Paste | Ctrl+V | Pastes the copied nodes (where the mouse is, with the shortcut). They can go into another synth, or another instance of the plugin. |
+| Duplicate | Ctrl+D | Copies the selected nodes next to themselves |
 
 Everything you change in the synth can be undone: adding, deleting and moving nodes, links, input values, variables and their settings, knob moves and loaded audio files. A whole drag (a knob turned or a node moved) is one step. Scrolling and zooming the canvas aren't. The last 200 steps are kept, until you open or start another project. Undoing back to what you last saved clears the `*` from the title.
+
+Select several nodes with Ctrl+click, or by dragging a rectangle on an empty part of the canvas. Copied nodes are plain `.msy` text, so you can paste them into a chat too. Pasted Variable nodes keep their variable within the same synth; in another synth the variable is added. A synth has one Voice Output and one Master Output, so those aren't pasted when it already has them.
 
 **Graph**: *Load Default Patch* rebuilds the starting patch; *Clear Graph* removes every node.
 

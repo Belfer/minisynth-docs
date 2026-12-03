@@ -11,6 +11,7 @@ import {
   latestRelease,
   latestPrerelease,
   assetFor,
+  portableFor,
   checksums,
   detectPlatform,
   formatSize,
@@ -23,6 +24,7 @@ function PlatformCards({ release, highlight }) {
     <div className={styles.cards}>
       {PLATFORMS.map((p) => {
         const asset = assetFor(release, p.id);
+        const portable = portableFor(release, p.id);
         return (
           <div key={p.id} className={clsx(styles.card, highlight === p.id && styles.mine)}>
             <h3>{p.label}</h3>
@@ -35,6 +37,12 @@ function PlatformCards({ release, highlight }) {
                 <p className={styles.file}>
                   {asset.name} &middot; {formatSize(asset.size)}
                 </p>
+                {portable && (
+                  <p className={styles.file}>
+                    Or the <a href={portable.url}>portable zip</a> ({formatSize(portable.size)}): no installer, run it
+                    from any folder.
+                  </p>
+                )}
               </>
             ) : (
               <p className={styles.file}>Not available in this release.</p>
@@ -85,8 +93,11 @@ export default function Download() {
             </p>
             <PlatformCards release={latestRelease} highlight={platform} />
             <p className={styles.note}>
-              Each download has the standalone app, the VST3 and VST2 plugins and the sample instruments. To install
-              the plugins, see <Link to="/docs/getting-started/install">Installing</Link>.
+              Each download has the standalone app, the VST3 and VST2 plugins and the sample instruments.{' '}
+              {portableFor(latestRelease, 'windows')
+                ? 'On Windows, the installer adds a Start menu shortcut and puts the plugins in your VST folders. Otherwise, see '
+                : 'To install the plugins, see '}
+              <Link to="/docs/getting-started/install">Installing</Link>.
               {sums && (
                 <>
                   {' '}
