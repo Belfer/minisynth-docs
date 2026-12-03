@@ -4,8 +4,9 @@ The editor is the same in the standalone app and in the plugin. It has a menu ba
 
 ```text
 ┌───────────────────────────────────────────┬──────────────┐
-│ Controls │ Node Editor                    │  Variables   │
-│ (drawer) │                                ├──────────────┤
+│ Controls │ Node Editor                    │ [Variables]  │
+│ (drawer) │                                │ [Synths]     │
+│          │                                ├──────────────┤
 │          │                                │ [Inspector]  │
 │                                           │ [Engine]     │
 │                                           │ (two tabs)   │
@@ -16,7 +17,7 @@ The editor is the same in the standalone app and in the plugin. It has a menu ba
 └──────────────────────────────────────────────────────────┘
 ```
 
-The main area is the **Node Editor**, where you build the synth (its tab is hidden to leave more room; the small triangle in its top-left corner shows it), with the **Controls** drawer on its left: the synth's front end, so you can play with its knobs while you build. On the right, the **Inspector** and **Engine** share a space as two tabs, with the Inspector in front.
+The main area is the **Node Editor**, where you build the synth (its tab is hidden to leave more room; the small triangle in its top-left corner shows it), with the **Controls** drawer on its left: the synth's front end, so you can play with its knobs while you build. On the right, **Variables** and **Synths** share the top as two tabs, and the **Inspector** and **Engine** share a space as two tabs, with the Inspector in front.
 
 ## Node Editor
 
@@ -82,6 +83,12 @@ Changes are heard immediately. In the plugin, they're reported to the DAW for au
 
 The list of the synth's variables. Click one to edit its settings in the Inspector; *[DAW n]* shows the DAW parameter it owns. **+ Variable** adds one. Drag a variable onto the Node Editor to place a Variable node. Right-click one to place it, move it up or down, or delete it.
 
+## Synths
+
+The synths you've opened or saved lately, newest first, behind the Variables tab. Click one to switch to it (you're asked about unsaved changes first); the open one is in bold. Right-click one to remove it from the list. A synth whose file is gone is greyed out.
+
+The list belongs to your work, not to the editor: in the app it's saved in the track, and in the plugin in the DAW project, so each project brings back its own synths. In the plugin's controls view, the **Recent** button next to **Open Synth...** shows the same list.
+
 ## Inspector
 
 Shows the selected variable's settings (see [Variables and automation](../concepts/parameters.md#variables)), or the selected node: its name and id (for example *Oscillator 2*), then every input. For a Variable node, it shows which variable it outputs (change it with the drop-down) and that variable's settings.
@@ -97,7 +104,9 @@ Nodes that use audio files (Wavetable Oscillator, Sample Player, Granular Oscill
 
 The compiler's view of your patch, in a tab behind the Inspector.
 
-A small box in the Node Editor's bottom-right corner keeps the essentials in view while you play: **CPU** (the DSP load; green, then amber above 70% and red above 100%), **Voices** playing, and, only when they happen, **Late** blocks, audio **Overruns** (app only) and **Clipping** (while the output clips, and for 3 seconds after). It also shows **Graph error** or a warning count when the patch has problems. Click the box to bring up the Engine tab, with all of it in full. The graph is recompiled automatically after every change to its structure (adding, removing or connecting nodes).
+The essentials stay in view while you play: **CPU** (the DSP load; green, then amber above 70% and red above 100%), **Voices** playing, and, only when they happen, **Late** blocks and audio **Overruns** (app only). In the app they're at the right end of the transport bar, next to a small **scope** of the output; when the window is too narrow for them there, they move to a box in the Node Editor's bottom-right corner, and come back when there's room. The window can't get narrower than the transport bar up to the layers, or shorter than that width in the screen's shape (9/16 of it on a 16:9 screen); below the width the whole bar needs, the bar grows a second line for Loop and Quantize. The scope turns red while the waveform it shows goes past full scale, and **Clipping** shows over it while the output clips and for 3 seconds after. In the plugin they're in a small box in the Node Editor's bottom-right corner, with **Clipping** in the same line. Click them to bring up the Engine tab, with all of it in full.
+
+The Node Editor's corner box also shows **Graph error** or a warning count when the patch has problems. The graph is recompiled automatically after every change to its structure (adding, removing or connecting nodes).
 
 - **Graph compiles.** (green): it's playing.
 - **Error:** lines (red): the patch can't compile. *The last program that compiled keeps playing*, so you can fix the error without silence. See [Troubleshooting](../reference/troubleshooting.md) for each message.
@@ -129,7 +138,7 @@ The bar above the Keyboard window, always in view, in three parts.
 
 ### Layers
 
-A track has 9 layers, all played on the same synth, so you can build a part up one take at a time: a bass line in layer 1, then chords over it in layer 2, then a melody in layer 3. Click a layer to pick it; the next recording goes there and replaces only that layer.
+A track has 9 layers, all played on the same synth, so you can build a part up one take at a time: a bass line in layer 1, then chords over it in layer 2, then a melody in layer 3. Click a layer to pick it; the next recording goes there and replaces only what you record in that layer: its notes if you play some, and the moves of each knob you turn (see [Knob moves](#knob-moves-automation)).
 
 | Square | Means |
 |---|---|
@@ -147,17 +156,25 @@ Turn on **Loop** to use the track as a looper:
 
 1. With an empty track, press **Record** and play. When you're done, press the button again (it says **Set Loop**): the loop's length becomes what you played, rounded up to the bar, and it carries on playing. You can also set the length first, by dragging the bars field. If you clear or undo everything, a length the first take set goes too (it shows **- bars**), so the next take sets it again; a length you set yourself stays.
 2. Pick another layer and press **Record** while the loop plays. It waits for the loop to come round (it says **Waiting**), records one pass into that layer, and stops recording by itself; the loop plays on with the new part in it.
-3. Do it again for each part. Recording into a layer that has notes replaces them, so a part you didn't like is easy to try again.
+3. Do it again for each part. Playing into a layer that has notes replaces them, so a part you didn't like is easy to try again. A pass where you only turn a knob keeps the notes (they play on while you turn it), so you can add knob moves one knob at a time.
 
 With a length set, **Record** from the stopped state counts in, records one pass and leaves the loop playing. While a loop plays, the position shows where in the loop it is, and the strip next to the length fills up as it goes round: the tall marks are bars, the short ones beats. It turns red while a pass is being recorded. Press **Stop** (or Space) to stop everything.
 
+### Knob moves (automation)
+
+Turning a control while you record (in the Controls drawer, the controls view or the Inspector) records its moves into the layer too, with the notes. A take replaces only what's in it: the moves of the knobs you turned, and the layer's notes only if you played some. With one mouse, record one knob per pass: the notes and the knobs from earlier passes stay. When the track plays, the control moves by itself, and its value plays with it. A small dot in a control's corner shows that the track is moving it. Grab the control to take over: your hand wins while you hold it, and the track takes it back when you let go. When the song stops, the control goes back to the value you set.
+
+Moves are kept by the control's name, so a track keeps working on another synth with a control of the same name. **Track > Automation...** lists them (a *lane* per control) with the control each one moves. Pick another control there to move that one instead (for example when the other synth names it differently), *(none)* to silence a lane, or **Delete** to remove its moves. A lane whose control this synth doesn't have stays in the track, greyed out, and plays again on a synth that has it.
+
 The tempo, time signature, metronome and count-in are remembered. While the song is stopped, the Tempo node keeps its own clock running, so tempo-synced sounds keep moving while you play.
 
-The **Track** menu saves the track as a `.mst` file and opens it again (*New Track*, *Open Track...*, *Save Track*, *Save Track As...*). A track refers to the synth it was played on, so save the synth first; opening a track opens its synth too. *Undo Recording* brings back the layer you last recorded into, as it was before.
+The **Track** menu saves the track as a `.mst` file and opens it again (*New Track*, *Open Track...*, *Save Track*, *Save Track As...*). A track plays on whichever synth is open, so you can try it on another one from the **Synths** tab. It remembers the synth it was recorded with (saved when you save the track, if the synth is saved), and opening it asks whether to open that synth or keep the one you have. The Synths tab's list is saved in the track too. *Undo Recording* brings back the layer you last recorded into, as it was before.
 
 ## Keyboard (app only)
 
 A keyboard you play like a stylus keyboard, covering a piano's full range (A0 to C8, 88 notes), with the sharps as short contacts between the naturals. Notes play at velocity 0.8.
+
+When the app's window gets too short for the keyboard and a usable graph, the keyboard hides to give the graph the room, and comes back at its old height when the window is taller again. The transport bar always stays. The computer keys and MIDI still play while it's hidden.
 
 - **With the mouse**: the pointer is the stylus. Press on a contact to play it, and keep the button held to sweep across the keyboard: each contact you cross plays its note and ends the last, so it plays one note at a time. Lift the button, or move off the keyboard, to stop.
 - **With the computer keyboard**: the keys cover about two and a half octaves, shown by the bar above the keys, with each key's letter on its contact. Z plays C3 and Q middle C, and the keys go by where they are, so any keyboard layout (AZERTY, QWERTZ) keeps the piano shape. Choose where they start with **Computer keys** above the keyboard: the arrows move them an octave down or up, and **key** picks the note Z plays (so you can play in any key without learning a new fingering). See [Keyboard and mouse](../reference/shortcuts.md) for the layout. While you hold keys, the mouse can bend and work the mod wheel (see [below](#bending-and-modulating-while-you-play)).
