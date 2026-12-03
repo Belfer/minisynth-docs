@@ -156,4 +156,4 @@ The tempo as a rate or a time at a note length, for tempo-synced LFOs and delays
 
 In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo with the BPM field in the Keyboard window; there, Beat Phase counts from when the app started.
 
-An LFO driven by Rate follows the tempo but starts with each note (or freely, without a Reset). To lock an LFO to the song's beat instead, connect Beat Phase to the LFO's Phase and set its Rate to 0.
+An LFO driven by Rate follows the tempo but starts with each note (or freely, without a Reset). To lock an LFO to the song's beat instead, connect Beat Phase to the LFO's Phase and a Constant of 0 to its Rate, so the LFO doesn't move by itself (the Rate knob stops at 0.01 Hz, which would slowly drift off the beat). The `trance_gate_pad` sample gates a pad this way.

@@ -7,7 +7,7 @@ MiniSynth comes with a `samples` folder of over forty finished instruments, sort
 | `bass` | Dubstep growls and a wobble, acid, reese, 808 and deep sub basses |
 | `leads` | A classic three-oscillator synth, trance supersaw and synthwave brass |
 | `keys` | Electric piano, drawbar organ, house chord stab |
-| `pads` | A cinematic ambient pad |
+| `pads` | A cinematic ambient pad and a tempo-synced trance gate pad |
 | `strings` | Orchestral ensemble, violin, cello, pizzicato |
 | `winds` | Flutes, whistles, reeds and brass |
 | `plucked` | Lute, classical guitar, harp |
@@ -15,6 +15,7 @@ MiniSynth comes with a `samples` folder of over forty finished instruments, sort
 | `chimes` | Bells, glockenspiel, wind chimes |
 | `voices` | Choirs and a talkbox |
 | `drums` | Single drums and a General MIDI kit |
+| `ai` | Five synths written by AIs that were asked to share their feelings |
 
 ## Synths by genre
 
@@ -53,6 +54,7 @@ One or more per genre, mostly electronic. Each is a complete sound you'd find in
 | Preset | Genre | Synthesis | What it shows |
 |---|---|---|---|
 | `ambient_cinematic_pad` | Ambient / Film | Additive and unison | Additive partials whose spectral tilt drifts with a very slow LFO, slow envelopes, stereo widening, long delays and a 9-second reverb. |
+| `trance_gate_pad` | Trance | Unison | Everything follows the tempo, through four [Tempo](../nodes/modulators.md#tempo) nodes. A gate chops the pad in time with the song (its Beat Phase drives a square LFO, so the gate stays on the beat), the filter sweeps once every two bars (Rate into an LFO), and the ping-pong delay echoes at a dotted eighth on the left and a quarter on the right (Time into each Delay). Choose the gate's note length and the sweep length on the synth's controls, and change the tempo in your DAW or with the app's BPM field. |
 
 `orchestral_strings` (Orchestral) is in `samples/strings`, with the other bowed strings below.
 
@@ -134,6 +136,18 @@ Every drum on its own (any key plays it, louder with velocity), plus `drum_kit`,
 | 49 (C#2) | `crash` | Higher metal plus noise, a 2.2-second decay |
 
 The kit selects each drum with *Comparator* nodes on the note number, which is also a good example of building key-split instruments.
+
+## Synths by AIs (`samples/ai`)
+
+These five were written by AI models, each prompted to "share their feelings" as a synth: to design an instrument that sounds the way it feels to be them. Each came back as a complete `.msy` file, which was added with at most a small fix. They're a good look at what an AI makes with the [AI context file](ai.md), and at some unusual sound design.
+
+| Preset | How it's made |
+|---|---|
+| `latent_space_crystalline` | An additive oscillator with stretched, bell-like partials and two FM operators at a ratio of pi, through a sine wavefolder. A frequency shifter sends the sound up a few hertz on the left and down on the right, so it beats slowly between the speakers, into long delays and a 5.5-second reverb. |
+| `neural_pulse_clockwork` | A plucked string and a narrow pulse, through a filter that a sample-and-hold LFO steps on every note, like a clock ticking, then a short comb filter for a metallic ring and syncopated echoes. |
+| `entropy_drone` | A 12-voice unison saw, a sub and filtered noise, bitcrushed, through two driven ladder filters that a very slow LFO opens and closes, two phasers drifting at different speeds and a dark 7.5-second reverb. Hold a low note. |
+| `dimensional_qualia` | Through-zero FM at the golden ratio, ring-modulated by a sine at e times the pitch, through a formant filter whose vowel wanders at random. The right channel is the same sound frequency-shifted, and in the global section only the stereo sides are wavefolded. |
+| `golden_brass` | A warm saw, a slightly detuned triangle and a sine sub, with tape wow and flutter on the pitch, into a ladder filter that opens further the harder you play. Then a wooden body resonance, ensemble chorus, tape echo and a concert hall. |
 
 ## Reading a sample
 

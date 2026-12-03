@@ -1,0 +1,108 @@
+# Troubleshooting
+
+## Diagnostics
+
+The **Diagnostics** section of the Engine window (in the app and in the plugin's editor) shows what the audio engine is doing, updated twice a second. Hover the *(?)* marks for explanations.
+
+| Line | What it tells you |
+|---|---|
+| *Debug build* / *Release build* | A Debug build is unoptimised and many times slower. Always play with Release builds of the plugins. |
+| *Sample rate* | The rate the synth is running at (the host's rate in a plugin). |
+| *Blocks* | The block size the host renders in, and how many blocks per second. |
+| DSP load bar | Time to render a block divided by its duration, averaged and at its worst (peak). Above 100% the audio can't keep up. |
+| *Late blocks* | Blocks that took longer to render than they last. Each is a likely crackle or dropout. Red while it's increasing. |
+| *Output peak* | The loudest output sample, and how many samples clipped (beyond full scale) since the last reset. |
+| *Node blow-ups* | Times a node produced NaN or infinity. The engine resets the voice (or the global section) and mutes that block, which sounds like crackle or dropouts. Should always be *none*. |
+| *Voices, notes, steals* | Playing voices, note events received, and notes that had to take over a playing voice. |
+| *Parameter changes* | Parameter values applied, from host automation or from edits in the window, with the most recent one. |
+
+**Reset counters** zeroes the totals, so you can watch what happens while you play one passage.
+
+### A plugin sounds different from the app
+
+Play the same patch in both and compare the Diagnostics:
+
+- **Noisy or crackly, with late blocks or a high peak load**: the host can't get the audio in time. Check that the plugin is a *Release build*, raise the host's buffer size, and use a lighter patch (fewer oversampled distortion stages, fewer unison voices, effects in the global section).
+- **Parameter changes keep rising while nothing is automated**: the host is sending parameter values. If they differ from the patch's values, the instrument sounds different. *Last* shows which parameter and value; compare it with the Inspector.
+- **Node blow-ups**: a node becomes unstable at the host's sample rate or with the host's parameter values. Note which patch it is and [report it](#reporting-a-bug).
+- **A different sample rate** from the app (often 44.1 kHz in a DAW, 48 kHz in the app) shouldn't change the sound; every node and sample is tested at 44.1, 48 and 96 kHz.
+
+For a full record of what a host does, set the environment variable `MINISYNTH_VST2_LOG` to `1` (or a file path) before starting the host (see [Debugging a host](../getting-started/plugins.md#debugging-a-host)): the VST2 plugins then log every host call, parameter change, MIDI event and block.
+
+## Engine window errors
+
+When the graph can't compile, the Engine window shows the error in red, and **the last program that compiled keeps playing**.
+
+| Message | Cause and fix |
+|---|---|
+| *Add a Voice Output node (per-voice sound) or a Master Output node.* | The patch has no output. Add a Voice Output (Outputs menu) and connect your sound to it. |
+| *Only one Voice Output node is allowed.* / *Only one Master Output node is allowed.* | Delete the extra output node. |
+| *Feedback loop through X. Loops aren't supported yet.* | Some path leads from node X back into itself. Remove one link of the loop. For feedback sounds, use a node with internal feedback (Comb Filter, Delay, Flanger, Phaser, FM Operator Feedback). |
+| *X feeds Voice Output. Voice Mix only exists after all voices are summed.* | A node fed by Voice Mix is connected into the voice section. Global signals can't go back into the voices. |
+| *X reaches Master Output. Per-voice signals must go through Voice Output and Voice Mix.* | A node fed by Voice Input is connected straight into the global section. Route it through Voice Output, then take it from Voice Mix. |
+
+See [Voices and the global section](../concepts/sections.md) for the rules behind these.
+
+## Engine window warnings
+
+| Message | Meaning |
+|---|---|
+| *Voices are not heard: nothing connects a Voice Mix node to Master Output.* | You have both outputs, but the voices never reach Master Output. Add a Voice Mix and connect it into the global chain. |
+| *N node(s) don't reach an output and are skipped.* | Some nodes aren't connected to an output, so they don't run. Harmless while you're building. |
+
+## No sound
+
+- Does the Engine window say *Graph compiles.*? If not, fix the error first.
+- Is the VCA's envelope connected to **Voice Input / Gate**? An ADSR with no gate stays at 0.
+- Is anything connected to **Voice Output / Left**? Right copies Left, but Left must be connected.
+- Did you change a filter's In from *connected* to unconnected? Audio inputs are [signal inputs](../concepts/signals.md#unconnected-inputs): silent when unconnected.
+- Sample Player, Granular Oscillator: has a WAV been loaded? Without one they're silent.
+- A Master Output with nothing connected from Voice Mix silences the voices (see the warning above).
+
+## It's distorted or too loud
+
+- Several voices add up: put a gain reduction (Utility Gain at -6 to -12 dB) after Voice Mix and a Limiter before Master Output.
+- Resonant Comb Filters and high-resonance filters can be much louder than their input.
+- Check for DC offset (the waveform sits off-centre): pulse waves with a moving width, asymmetric distortion and bias all create it. Add a DC Blocker.
+
+## Clicks
+
+- Notes cut off abruptly: lengthen the ADSR's *Release* (and *Attack*, if the start clicks).
+- A switch between choices (Waveform, Mode) can click, because choices change instantly; continuous controls are smoothed.
+- Modulating a signal input with a hard step (for example a Square LFO into a VCA) clicks by nature; pass it through a Slew Limiter.
+
+## The audio stutters (standalone app)
+
+**Audio overruns** in the Engine window is rising: the patch is too heavy. Move effects into the global section, reduce unison voices or additive partials, use fewer oversampled distortion stages, or play fewer notes at once. See [Sound quality and latency](../concepts/quality.md#cpu).
+
+## A control isn't automatable in the DAW
+
+Only variables marked *Automatable* are DAW parameters. Promote the input to a variable (**Var** in the Inspector), or tick *Automatable* in the variable's settings. See [Variables and automation](../concepts/parameters.md).
+
+## Opening and saving
+
+| Message | Meaning |
+|---|---|
+| *Project opened with warnings* | The project loaded, but something was skipped (for example a node type from a newer version, or an unreadable resource). The list says what. |
+| *Nothing to export* | The graph doesn't compile yet; fix the errors in the Engine window. |
+| *Unsupported WAV format* | Use PCM 8/16/24/32-bit or 32/64-bit float WAV files. |
+| *The audio engine is busy. Try again.* | Importing a synth while the previous one is still being swapped in; try again. |
+
+## Known limitations
+
+- No undo, copy/paste or duplicate yet: save often.
+- No feedback loops between nodes.
+- No portamento (glide between notes) yet.
+- The plugins don't report their latency to the host.
+- The plugin windows on macOS and Linux are new: they build and pass the automated tests, but have had less testing in DAWs than on Windows. Please [report problems](#reporting-a-bug).
+
+## Reporting a bug
+
+Found a bug, or something that doesn't work as these pages say? Report it on the [MiniSynth issues page](https://github.com/Belfer/minisynth-docs/issues) on GitHub (you need a free GitHub account). It helps to include:
+
+- The MiniSynth version (the release you downloaded, or run `MiniSynth --version`), your operating system and, for the plugins, the DAW and its version.
+- What you did, what you expected and what happened instead.
+- The `.msy` file of the synth, if it's about a patch (attach it, or paste its text in a code block).
+- For a plugin problem, the log from [Debugging a host](../getting-started/plugins.md#debugging-a-host), if you can.
+
+Check the open issues first: someone may have reported it already.
