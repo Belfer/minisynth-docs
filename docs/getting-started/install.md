@@ -2,7 +2,7 @@
 
 MiniSynth comes as:
 
-- **MiniSynth**, the standalone app: the editor plus a playable keyboard, using your default sound card.
+- **MiniSynth**, the standalone app: the editor plus a playable keyboard and a transport to record and loop tracks, using your default sound card.
 - **MiniSynth** as a VST3 and a VST2 plugin: the synth's controls, with the whole editor inside. See [Using the plugin in a DAW](plugins.md).
 - The **sample projects**: over forty finished instruments to open and take apart. See [The sample projects](../guides/samples.md).
 

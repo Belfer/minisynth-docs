@@ -64,7 +64,7 @@ Press on a pin, drag, and release on another pin. You can start from either end;
 
 Zoomed out, text shrinks more slowly than the nodes so it stays readable, but never spills out of a node. Below 45% zoom (or where text would be too small to read), names and labels become bars as wide as the text, thinner the further out, and the pins get larger, so you can still see and make connections across a big patch.
 
-There is no undo, copy/paste or duplicate yet, so save often. The zoom and scroll position are saved with the project.
+Undo, copy, paste and duplicate are in the [Edit menu](#menus) (Ctrl+Z, Ctrl+C, Ctrl+V, Ctrl+D). The zoom and scroll position are saved with the project.
 
 **Variable nodes** (teal, titled with the variable's name) output a [variable](../concepts/parameters.md)'s value. Drag a variable from the Variables panel onto the canvas to place one, or use the canvas menu's **Variables** submenu.
 

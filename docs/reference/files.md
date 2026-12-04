@@ -3,6 +3,7 @@
 | File | What it is | Made by | Opened by |
 |---|---|---|---|
 | `.msy` | A synth: its graph, variables and audio files | File > Save Project | File > Open Project (app and plugin) |
+| `.mst` | A track: what you recorded, in layers, with its loop and knob moves (app only) | Track > Save Track | Track > Open Track... |
 | `.wav` | Audio for wavetables, samples and curves | Your audio tools | *Load WAV...* in the Inspector |
 
 ## Synths (`.msy`)
@@ -37,9 +38,33 @@ The first line gives the format version. A newer MiniSynth always opens files sa
 
 Projects from before 1.0 (`.msynproj`, first line `minisynth-project`) hold the same entries and still open; save them again to get a `.msy`.
 
+## Tracks (`.mst`, app only)
+
+A `.mst` file is a [recorded track](../getting-started/tour.md#transport-app-only): events, not audio, so it plays through whichever synth is open and sounds like whatever that synth does now. It's readable text like a synth file, and holds:
+
+- the synth it was recorded with, and the synths in the Synths tab (paths relative to the track; all optional);
+- its length in bars, time signature, Loop, Quantize, and which layers are muted or soloed;
+- the events, each at a time in beats: notes with their length and velocity, pitch bend, controllers (mod wheel, sustain pedal and other CCs), pressure, and knob moves by the control's name;
+- the Automation window's lane maps.
+
+```text
+minitrack 1
+synth path="bass.msy"
+recent path="pads/warm.msy"
+track bars=4 time=4/4 loop=1 quantize=16 muted=3
+map lane="Cutoff" to="Brightness"
+note beat=0 length=0.5 key=60 velocity=0.8 layer=2
+bend beat=0.25 value=-0.5
+cc beat=0.5 number=1 value=0.25
+pressure beat=1 value=0.75
+param beat=1.5 lane="Cutoff" value=0.42
+```
+
+`layer=` is the event's layer (1 to 9; 1 when left out). `beat=` counts quarter notes from the start of bar 1. Bend values go from -1 to 1; controller, pressure and knob-move values from 0 to 1 (a knob move across its control's range, as a DAW sees it). `map` sends a lane's moves to another control (`to=""` silences it). Tracks follow the same [version](#versions) rules as synths, with `minitrack` and a version number on the first line.
+
 ## Plugin state
 
-The plugin saves its state inside your DAW project: the synth's name, its `.msy` text and all 128 parameter slot values, behind a version number. Opening the project compiles the text again. No external files are needed, and newer versions of the plugin always open states saved by older ones.
+The plugin saves its state inside your DAW project: the synth's name, its `.msy` text and all 128 parameter slot values, behind a version number, and (from 1.3) the list in the editor's Synths tab. Opening the project compiles the text again. No external files are needed, and newer versions of the plugin always open states saved by older ones.
 
 ## Other files
 

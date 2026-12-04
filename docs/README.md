@@ -5,6 +5,7 @@ MiniSynth is a modular, polyphonic synthesizer. You build an instrument by conne
 - **Modular**: 70 node types, from classic subtractive building blocks to wavetable, FM, additive, sample and granular synthesis, anti-aliased distortion, and studio effects.
 - **Any output to any input**: every connection carries a signal, so an LFO, an envelope, an audio oscillator or a math expression can drive any parameter, at audio rate.
 - **Polyphonic**: the part of the graph before *Voice Output* runs once per note (16 voices), and the part after *Voice Mix* runs once for everything, where shared effects belong.
+- **Records and loops** (in the app): record what you play into a track with 9 layers, loop it, and record knob moves along with the notes.
 - **Plays in your DAW**: the plugin opens on your synth's controls, with the whole editor one click away. Promote any input to a variable to put it on the synth's front end, as a knob or slider your DAW can automate.
 
 ## Where to start

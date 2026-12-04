@@ -17,6 +17,7 @@
 | Delete | Delete the selected nodes (Node Editor focused) |
 | Esc | Close a dialog or message; in the app, quit (asks about unsaved changes) |
 | Space | In the app: play from bar 1, or stop (not while typing in a text field) |
+| Home | Recenter: fit the whole graph in view (Node Editor focused) |
 
 On macOS, use Cmd instead of Ctrl for these shortcuts (Cmd+Z, Cmd+Shift+Z and so on).
 
@@ -29,6 +30,7 @@ Shortcuts are ignored while a dialog or menu is open. While you're typing in a t
 | Right-click on empty canvas | Add node menu |
 | Right-drag on empty canvas | Pan |
 | Wheel | Zoom (25% to 200%) around the cursor |
+| **Recenter** button (top-right) | Fit the whole graph in view (or press Home) |
 | Click a node | Select it (the Inspector shows it) |
 | Ctrl+click a node | Add it to or remove it from the selection |
 | Drag on empty canvas | Select with a rectangle (Ctrl keeps the current selection) |
