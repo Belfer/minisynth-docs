@@ -11,9 +11,8 @@ The editor is the same in the standalone app and in the plugin. It has a menu ba
 │                                           │ [Engine]     │
 │                                           │ (two tabs)   │
 ├───────────────────────────────────────────┴──────────────┤
-│  Transport (app only)                                    │
-├──────────────────────────────────────────────────────────┤
-│  Keyboard (app only)                                     │
+│  Bottom panel (app only): the transport bar,             │
+│  and the piano under it (or the drum kit beside it)      │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -70,7 +69,7 @@ Undo, copy, paste and duplicate are in the [Edit menu](#menus) (Ctrl+Z, Ctrl+C, 
 
 ## Controls drawer
 
-The synth's front end: every [variable](../concepts/parameters.md) as its widget (a knob, slider, number field, toggle or drop-down), in sections by group and in the Variables panel's order. Knobs flow in rows.
+The synth's front end: every [variable](../concepts/parameters.md) as its widget (a knob, slider, number field, toggle or drop-down), in sections by group and in the Variables panel's order. Knobs flow in rows. Sections go side by side when they fit across, like words on a line, each kept whole; a line of them shares out the width left over. A section too wide for the drawer gets the whole width and its knobs wrap.
 
 The drawer sits on the left of the Node Editor. The thin strip with an arrow at its edge hides it or shows it again when you click it, and resizes it when you drag it; it stays the way you leave it. When the window is too narrow for both, the drawer hides by itself and comes back when there's room; clicking the strip then slides it out over the graph, until you click in the graph. In the plugin, the controls view (what the plugin opens on) shows the same controls filling the window.
 
@@ -105,7 +104,7 @@ Nodes that use audio files (Wavetable Oscillator, Sample Player, Granular Oscill
 
 The compiler's view of your patch, in a tab behind the Inspector.
 
-The essentials stay in view while you play: **CPU** (the DSP load; green, then amber above 70% and red above 100%), **Voices** playing, and, only when they happen, **Late** blocks and audio **Overruns** (app only). In the app they're at the right end of the transport bar, next to a small **scope** of the output; when the window is too narrow for them there, they move to a box in the Node Editor's bottom-right corner, and come back when there's room. The window can't get narrower than the transport bar up to the layers, or shorter than that width in the screen's shape (9/16 of it on a 16:9 screen); below the width the whole bar needs, the bar grows a second line for Loop and Quantize. The scope turns red while the waveform it shows goes past full scale, and **Clipping** shows over it while the output clips and for 3 seconds after. In the plugin they're in a small box in the Node Editor's bottom-right corner, with **Clipping** in the same line. Click them to bring up the Engine tab, with all of it in full.
+The essentials stay in view while you play: **CPU** (the DSP load; green, then amber above 70% and red above 100%), **Voices** playing, and, only when they happen, **Late** blocks and audio **Overruns** (app only). They're in a small box in the Node Editor's bottom-right corner. In the app the box also has a small **scope** of the output, which turns red while the waveform it shows goes past full scale, with **Clipping** over it while the output clips and for 3 seconds after; in the plugin **Clipping** shows in the same line. The app's window can't get narrower than the transport bar up to the layers, or shorter than that width in the screen's shape (9/16 of it on a 16:9 screen); below the width the whole bar needs, the bar wraps onto more lines. Click them to bring up the Engine tab, with all of it in full.
 
 The Node Editor's corner box also shows **Graph error** or a warning count when the patch has problems. The graph is recompiled automatically after every change to its structure (adding, removing or connecting nodes).
 
@@ -118,7 +117,7 @@ The Node Editor's corner box also shows **Graph error** or a warning count when 
 
 ## Transport (app only)
 
-The bar above the Keyboard window, always in view, in three parts.
+The bar along the top of the [bottom panel](#bottom-panel-app-only), always in view and always whole, in these parts (they wrap onto more lines when it's narrow): playing and recording, tempo and the click, the track's layers to Quantize, and what the panel shows.
 
 **Playing and recording**
 
@@ -135,8 +134,8 @@ The transport buttons are icons; hover one for its name and what it does.
 
 **The track**
 
-- The **Layer** squares 1 to 9 are the track's [layers](#layers).
-- **Loop** (two arrows going round) makes the track play round and round, and next to it is the loop's length in bars (see [Looping](#looping)).
+- The **Layer** squares 1 to 9 are the track's [layers](#layers) (when they start a line of the bar, without the word "Layer").
+- **Loop** (two arrows going round) makes the track play round and round, and next to it is the loop's length in bars (see [Looping](#looping)). With Loop off, the track's length in bars is there instead, with a timeline of the whole track that fills as it plays: you see how long it is and where you are. It turns red while you record, and grows as you record past the end.
 - **Quantize** makes the track's notes start on the nearest 1/4, 1/8, 1/16 or 1/32 note when it plays. What you played is kept, so you can change it any time.
 
 ### Layers
@@ -171,13 +170,19 @@ Moves are kept by the control's name, so a track keeps working on another synth 
 
 The tempo, time signature, metronome and count-in are remembered. While the song is stopped, the Tempo node keeps its own clock running, so tempo-synced sounds keep moving while you play.
 
-The **Track** menu saves the track as a `.mst` file and opens it again (*New Track*, *Open Track...*, *Save Track*, *Save Track As...*). A track plays on whichever synth is open, so you can try it on another one from the **Synths** tab. It remembers the synth it was recorded with (saved when you save the track, if the synth is saved), and opening it asks whether to open that synth or keep the one you have. The Synths tab's list is saved in the track too. *Undo Recording* brings back the layer you last recorded into, as it was before.
+The **Track** menu saves the track as a `.mst` file and opens it again (*New Track*, *Open Track...*, *Save Track*, *Save Track As...*). A track plays on whichever synth is open, so you can try it on another one from the **Synths** tab. It remembers the synth it was recorded with (saved when you save the track, if the synth is saved), and opening it asks whether to open that synth or keep the one you have. The Synths tab's list is saved in the track too. *Undo Recording* brings back the layer you last recorded into, as it was before; after an edit on the [step grid](#steps) it's *Undo Step Edit*. Each undo goes one more back (up to 64).
 
-## Keyboard (app only)
+## Bottom panel (app only)
+
+Along the bottom of the app: the [transport bar](#transport-app-only) and how you play the synth on screen. The drop-down at the end of the bar, after Quantize, picks what the panel shows: **Piano** or **Drum Kit** (more are planned). The app remembers your choice. The **MIDI** menu at the top of each works the same for both.
+
+The piano needs width, so it goes under the bar. The drum kit needs height, so the bar gets a column on the left, with the kit's [step grid](#steps) under it, and the kit gets the rest; drag the line between them to change the column's width.
+
+The strip along the panel's top edge is a handle, like a drawer's: drag it to make the panel taller or shorter (each layout remembers its own height), or click it to close the piano or kit and leave the bar alone; click or drag it again to open them. It stops where the graph would get too short, and never makes the bar too small for its controls. When the app's window is too short or too narrow for the piano or kit, the panel is just the bar, and they come back when there's room. The computer keys and MIDI still play while they're closed. **View > Reset Layout** brings back the default sizes.
+
+### Piano
 
 A keyboard you play like a stylus keyboard, covering a piano's full range (A0 to C8, 88 notes), with the sharps as short contacts between the naturals. Notes play at velocity 0.8.
-
-When the app's window gets too short for the keyboard and a usable graph, the keyboard hides to give the graph the room, and comes back at its old height when the window is taller again. The transport bar always stays. The computer keys and MIDI still play while it's hidden.
 
 - **With the mouse**: the pointer is the stylus. Press on a contact to play it, and keep the button held to sweep across the keyboard: each contact you cross plays its note and ends the last, so it plays one note at a time. Lift the button, or move off the keyboard, to stop.
 - **With the computer keyboard**: the keys cover about two and a half octaves, shown by the bar above the keys, with each key's letter on its contact. Z plays C3 and Q middle C, and the keys go by where they are, so any keyboard layout (AZERTY, QWERTZ) keeps the piano shape. Choose where they start with **Computer keys** above the keyboard: the arrows move them an octave down or up, and **key** picks the note Z plays (so you can play in any key without learning a new fingering). See [Keyboard and mouse](../reference/shortcuts.md) for the layout. While you hold keys, the mouse can bend and work the mod wheel (see [below](#bending-and-modulating-while-you-play)).
@@ -185,7 +190,42 @@ When the app's window gets too short for the keyboard and a usable graph, the ke
 
 Left of the keys are two wheels, as on a hardware keyboard: **pitch bend** (drag up or down; it springs back to the middle) and the **mod wheel** (it stays where you leave it; drag it or scroll over it). In the default patch the mod wheel adds vibrato; in your own patches it does whatever you wire a [MIDI Controls](../nodes/io.md#midi-controls) node's Mod Wheel output to.
 
-Every note that's playing lights up, whether from the mouse, the computer keyboard or a MIDI device.
+Every note that's playing lights up, whether from the mouse, the computer keyboard, a MIDI device or the track playing back.
+
+### Drum kit
+
+A drum kit seen from above, drawn rather than labelled, its pieces overlapping as on a real kit: drums are skins in a rim with tension lugs, cymbals are brass with grooves and a bell, the hi-hat is two plates and the clap is two hands. It fills the window's height and spreads across its width; pieces may run past the edges, and only the part you can see plays. Where pieces overlap, the one in front plays. It's set up as for a right-handed drummer: the hi-hat on the left under the crash, the floor tom on the right under the ride. Like the snare's rim, the ride has zones that sound different: the bell in the middle, the bow, and the edge round the outside. The hi-hat is one pair of plates: its middle plays it closed (the one you play most, so the bigger target), its outer ring open, and the plates spread apart on screen while it's open.
+
+The kit is on the right of the bottom panel, with the transport bar in a column on its left (see [Bottom panel](#bottom-panel-app-only)). Hover a piece for its name. The notes are the General MIDI drum notes. They play the [drum kit sample](../guides/samples.md) (`samples/drums/drum_kit.msy`) and any synth that puts its drums there:
+
+| Piece (note) | Where | Key |
+|---|---|---|
+| Crash (49) | Top left | Q |
+| High Tom (48) | Over the left kick | W |
+| Clap (39) | Top middle, between the toms | E |
+| Mid Tom (45) | Over the right kick | R |
+| Ride (51) | Top right: the bow, between the bell and the edge | T |
+| Ride Bell (53) | The ride's middle | Y |
+| Ride Edge (59) | The ride's outer ring | U |
+| Open Hi-hat (46) | The hi-hat's outer ring | A |
+| Hi-hat (42, closed) | Left, under the crash: the hi-hat's middle | S |
+| Kick (36) | Bottom, left of the snare | D |
+| Snare (38) | The middle | F |
+| Kick 2 (35) | Bottom, right of the snare: a double pedal | G |
+| Floor Tom (41) | Right, under the ride | H |
+| Rimshot (37) | The snare's outer ring | V |
+
+Click a piece to hit it, or hold the button and sweep across the kit like a stylophone: each piece you move onto is hit, and the last one let go. The higher on a drum, the harder the hit (from a soft 0.25 at the bottom to 1 at the top). The keys go by where they are, so any keyboard layout works, and each piece shows its key. Keys and MIDI play at the velocity they send (0.8 for the keys). A piece lights while its note is held, from the mouse, the keys, MIDI or the track playing back. The drum kit sample plays every piece (the second kick sounds like the first); a synth with no sound on a note is silent there.
+
+#### Steps
+
+Under the transport bar, left of the kit, is a step grid like a drum machine's: a row per piece and a column per step, with each beat's steps shaded in turn and a line at each bar. It shows the selected [layer](#layers) of the track, and edits it while the loop plays: what you change is heard on the next pass, and the step playing now is highlighted.
+
+- **Click** an empty step to add a hit there (velocity 0.8; while stopped you hear it), or a lit one to remove it. **Drag** to go on adding or removing along the way. **Right-click** removes.
+- **Scroll** on a lit step to make it louder or softer (brighter is louder); on an empty one, scroll to move along a track too long to fit.
+- The steps are the [Quantize](#transport-app-only) notes (1/16: 16 a bar in 4/4), so the grid needs **Loop** on, a length, and Quantize on; it says which is missing. While recording it waits for the take.
+- A recorded hit shows on the step it plays on, and keeps its own timing: with Quantize off it plays as you played it. Hits added on the grid are exactly on their step.
+- *Undo Step Edit* in the **Track** menu takes back the last click or drag (or scroll on one step).
 
 ### Bending and modulating while you play
 

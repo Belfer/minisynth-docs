@@ -281,7 +281,7 @@ Outputs:
 - 4 **Sustain** (Gate): 1 while the sustain pedal (CC 64) is down. The pedal already holds notes; this is for anything else.
 - 5 **CC** (Control): The controller chosen by CC, 0 to 1.
 
-Works in both sections: per voice and after Voice Mix. Every MIDI channel counts. In the standalone app, the Keyboard window has an on-screen pitch bend and mod wheel, and MIDI controllers connected to the computer play the synth. In a DAW, the plugin receives what the track sends.
+Works in both sections: per voice and after Voice Mix. Every MIDI channel counts. In the standalone app, the bottom panel's piano has an on-screen pitch bend and mod wheel, and MIDI controllers connected to the computer play the synth. In a DAW, the plugin receives what the track sends.
 
 The sustain pedal holds notes without this node: released keys keep sounding until the pedal goes up.
 
@@ -631,7 +631,7 @@ Outputs:
 - 3 **Beat Phase** (Control): A ramp from 0 to 1 over each Division, in step with the song's position: 0 on each beat (or bar) of the timeline. It stays still while the DAW is stopped.
 - 4 **Playing** (Gate): 1 while the DAW is playing. In the app it's always 1.
 
-In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo in the transport bar, above the Keyboard window. While the song plays, Beat Phase follows its position from bar 1; while it's stopped, Beat Phase keeps counting (from bar 1 again after Stop), so tempo-synced sounds keep moving while you play.
+In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo in the transport bar, along the bottom of the window. While the song plays, Beat Phase follows its position from bar 1; while it's stopped, Beat Phase keeps counting (from bar 1 again after Stop), so tempo-synced sounds keep moving while you play.
 
 An LFO driven by Rate follows the tempo but starts with each note (or freely, without a Reset). To lock an LFO to the song's beat instead, connect Beat Phase to the LFO's Phase and a Constant of 0 to its Rate, so the LFO doesn't move by itself (the Rate knob stops at 0.01 Hz, which would slowly drift off the beat). The `trance_gate_pad` sample gates a pad this way.
 

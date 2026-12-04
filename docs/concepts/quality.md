@@ -44,4 +44,5 @@ The plugins don't report latency to the host yet, so DAW delay compensation does
 - **Oversampled nodes cost more** than simple ones; a voice with many distortion stages is the heaviest kind of patch.
 - **Unison voices and additive partials add up**: 16 unison voices or 64 partials per note are expensive in big chords.
 - Voices that have finished their release stop running.
+- **A branch only costs while it can be heard.** Anything that ends in a multiply by an envelope (or a mixer of such branches) is left out of a voice while that envelope is silent, so one graph can hold many sounds and pick one per note (like the drum kit) for little more than the sound that plays.
 - Watch **Audio overruns** in the Engine window (app). If it keeps increasing, the patch is too heavy: simplify it, or reduce polyphony by playing fewer notes.

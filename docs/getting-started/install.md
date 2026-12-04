@@ -59,4 +59,4 @@ The check fetches one small file from the MiniSynth site (`latest.json`); nothin
 
 ## Audio in the standalone app
 
-The app opens your system's default output device in stereo, asking for 48 kHz with a 256-sample buffer. There are no audio settings in the app yet; change the default device in your operating system. It plays 16 voices. MIDI keyboards and controllers connected to the computer play it too (all of them by default; pick one with the **MIDI** menu in the Keyboard window). On Windows, a MIDI device can only be used by one app at a time, so close other apps (or the DAW) that have it open.
+The app opens your system's default output device in stereo, asking for 48 kHz with a 256-sample buffer. There are no audio settings in the app yet; change the default device in your operating system. It plays 16 voices. MIDI keyboards and controllers connected to the computer play it too (all of them by default; pick one with the **MIDI** menu in the bottom panel). On Windows, a MIDI device can only be used by one app at a time, so close other apps (or the DAW) that have it open.

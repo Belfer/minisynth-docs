@@ -122,11 +122,11 @@ The strings play per voice, but the pedal, amp and cabinet are in the global sec
 
 ### Drums (`samples/drums`)
 
-Every drum on its own (any key plays it, louder with velocity), plus `drum_kit`, which has them all on the General MIDI notes:
+Every drum on its own (any key plays it, louder with velocity), plus `drum_kit`, which has them all on the General MIDI notes. In the app, pick **Drum Kit** on the [transport bar](../getting-started/tour.md#drum-kit) to play it on a kit:
 
 | Note | Drum | How it's made |
 |---|---|---|
-| 36 (C1) | `kick` | A sine falling from 168 Hz to 48 Hz in 45 ms, a click, light saturation |
+| 35, 36 (C1) | `kick` | A sine falling from 168 Hz to 48 Hz in 45 ms, a click, light saturation (35 is the second kick of the Drum Kit's double pedal) |
 | 37 | `rimshot` | A short 1.7 kHz tone and a click |
 | 38 (D1) | `snare` | Two pitched tones (185 and 330 Hz) and high-passed noise for the wires |
 | 39 | `clap` | Band-passed noise in three quick bursts, then a tail |
@@ -134,8 +134,28 @@ Every drum on its own (any key plays it, louder with velocity), plus `drum_kit`,
 | 42 (F#1) | `closed_hihat` | Six square waves at inharmonic frequencies (the classic analog drum machine metal), band- and high-passed, 50 ms |
 | 46 (A#1) | `open_hihat` | The same metal, 450 ms |
 | 49 (C#2) | `crash` | Higher metal plus noise, a 2.2-second decay |
+| 51, 53, 59 | ride | Three zones (only in the kit): the bow (51), the bell (53) and the edge (59) |
+
+In `drum_kit`, the cymbals (the hi-hats, the crash and the ride's three zones) are built from measurements of real ones: recordings from the [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html) (a 21" ride struck on the bow, the bell and the shoulder, an 18" crash, and hi-hats). Each has three parts:
+
+- **Its partials**: the strongest frequencies in the recording, as sines at their measured levels, in two groups: those that ring on, and those that die first (on the ride bow, the high ping over a low cluster that rings for seconds).
+- **The wash**: metal (two clusters of square waves, ring-modulated) and noise, through a lowpass that closes as it decays, so it gets darker over time at the rate the recording does, and a highpass.
+- **The stick**: a short burst of high noise.
+
+Each one's decay and brightness over time were tuned against its recording. The hi-hats are almost all noise above 5 kHz, the crash darkens from about 6 kHz to 1.5 kHz over two seconds, the ride's bell is a tonal cluster around 3 kHz, and its edge swells for half a second before it decays. Velocity sets their level. The single `closed_hihat`, `open_hihat` and `crash` above are the simpler originals.
 
 The kit selects each drum with *Comparator* nodes on the note number, which is also a good example of building key-split instruments.
+
+## Drum loops (`samples/tracks`)
+
+[Tracks](../getting-started/tour.md#transport-app-only) to open with **Track > Open Track...** in the app. Each is a 2-bar loop on one layer, recorded on `drum_kit` (the app offers to open it), so it shows on the [step grid](../getting-started/tour.md#steps) for you to change. A track doesn't keep a tempo, so set it on the transport bar.
+
+| Track | What it is | Tempo |
+|---|---|---|
+| `half_time` | Kick, hi-hats on the eighths, and the snare and clap on beat 3 (Quantize 1/8) | 80-100 |
+| `drum_and_bass` | A two-step: the kick on 1 and the "and" of 3, the snare on 2 and 4, ghost snares and busy hats | 170-175 |
+| `drum_roll` | Snare 16ths swelling over two bars into a tom fill, landing on the crash as it comes round | Any |
+| `suspicious_drumloop` | A slow, laid-back groove that sounds oddly familiar. Any resemblance is purely coincidental | About 90 |
 
 ## Synths by AIs (`samples/ai`)
 
@@ -160,4 +180,4 @@ The samples are laid out in rows: modulation sources on the top row, the main si
 
 ## Playing range
 
-The basses are tuned for one note at a time around F1-F2 (MIDI 29-41); chords are squashed by their limiters. The pads, keys and strings are made for chords. In the standalone app, the computer keyboard starts at C3 (MIDI 48), so the basses sound an octave or two higher than intended; move it down with **Computer keys** in the Keyboard window, play them on the on-screen keyboard, or play from a DAW.
+The basses are tuned for one note at a time around F1-F2 (MIDI 29-41); chords are squashed by their limiters. The pads, keys and strings are made for chords. In the standalone app, the computer keyboard starts at C3 (MIDI 48), so the basses sound an octave or two higher than intended; move it down with **Computer keys** in the bottom panel's piano, play them on the on-screen keyboard, or play from a DAW.

@@ -43,7 +43,7 @@ In the Inspector, Ctrl+click a slider to type an exact value.
 
 ## Computer keyboard (standalone app)
 
-Two rows of keys play about two and a half octaves, laid out like a piano: the letter rows are the white keys and the row above them the black keys. It's the layout FL Studio and trackers use. Z plays C3, so the Q row starts on middle C. The keys go by where they are on the keyboard, not by what they type, so on an AZERTY or QWERTZ keyboard the shape is the same (the keyboard on screen shows your own letters). The layout below is the default; move it with **Computer keys** in the [Keyboard window](../getting-started/tour.md#keyboard-app-only) (an octave at a time, or to start on any key). The keyboard on screen marks the notes the keys play with a bar above them.
+Two rows of keys play about two and a half octaves, laid out like a piano: the letter rows are the white keys and the row above them the black keys. It's the layout FL Studio and trackers use. Z plays C3, so the Q row starts on middle C. The keys go by where they are on the keyboard, not by what they type, so on an AZERTY or QWERTZ keyboard the shape is the same (the keyboard on screen shows your own letters). The layout below is the default; move it with **Computer keys** in the [bottom panel's piano](../getting-started/tour.md#piano) (an octave at a time, or to start on any key). The keyboard on screen marks the notes the keys play with a bar above them.
 
 ```text
  Black:   S   D       G   H   J          2   3       5   6   7       9   0       =
@@ -66,4 +66,16 @@ Two rows of keys play about two and a half octaves, laid out like a piano: the l
 
 Note names here use the convention where MIDI 60 is C4; some DAWs (Ableton Live, Logic, Cubase) call it C3, and FL Studio calls it C5.
 
-The on-screen **Keyboard** window has all 88 piano notes: press and sweep across it with the mouse (see [Keyboard](../getting-started/tour.md#keyboard-app-only)).
+The **Instrument** window's piano has all 88 piano notes: press and sweep across it with the mouse (see [Piano](../getting-started/tour.md#piano)).
+
+## Computer keyboard: drum kit
+
+With the bottom panel on **Drum Kit**, the keys play the kit by position:
+
+| Keys | Pieces |
+|---|---|
+| Q W E R T Y U | Crash (49), High Tom (48), Clap (39), Mid Tom (45), and the ride's bow (51), bell (53) and edge (59) |
+| A S D F G H | Open Hi-hat (46), Hi-hat (42), Kick (36), Snare (38), Kick 2 (35), Floor Tom (41) |
+| V | Rimshot (37), the snare's rim |
+
+They play at velocity 0.8; click a drum higher up to hit it harder. See [Drum kit](../getting-started/tour.md#drum-kit).

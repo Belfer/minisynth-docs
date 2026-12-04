@@ -102,6 +102,6 @@ What the MIDI controller's wheels, pedal and knobs are doing: pitch bend, mod wh
 | Sustain | Gate | 1 while the sustain pedal (CC 64) is down. The pedal already holds notes; this is for anything else. |
 | CC | Control | The controller chosen by CC, 0 to 1. |
 
-Works in both sections: per voice and after Voice Mix. Every MIDI channel counts. In the standalone app, the Keyboard window has an on-screen pitch bend and mod wheel, and MIDI controllers connected to the computer play the synth. In a DAW, the plugin receives what the track sends.
+Works in both sections: per voice and after Voice Mix. Every MIDI channel counts. In the standalone app, the bottom panel's piano has an on-screen pitch bend and mod wheel, and MIDI controllers connected to the computer play the synth. In a DAW, the plugin receives what the track sends.
 
 The sustain pedal holds notes without this node: released keys keep sounding until the pedal goes up.
