@@ -60,8 +60,9 @@ Press on a pin, drag, and release on another pin. You can start from either end;
 | Delete a link | Hover it (it turns yellow) and Shift+click |
 | Pan | Right-drag on empty canvas |
 | Zoom | Mouse wheel (25% to 200%) |
+| Recenter (fit the whole graph) | The **Recenter** button (crosshairs) in the graph's top-right corner, or Home |
 
-Zoomed out, text shrinks more slowly than the nodes so it stays readable, but never spills out of a node. Below 45% zoom, nodes show only their colour and larger pins, so you can still see and make connections across a big patch.
+Zoomed out, text shrinks more slowly than the nodes so it stays readable, but never spills out of a node. Below 45% zoom (or where text would be too small to read), names and labels become bars as wide as the text, thinner the further out, and the pins get larger, so you can still see and make connections across a big patch.
 
 There is no undo, copy/paste or duplicate yet, so save often. The zoom and scroll position are saved with the project.
 
@@ -121,19 +122,21 @@ The bar above the Keyboard window, always in view, in three parts.
 
 **Playing and recording**
 
-- **Play** plays the track from bar 1, and **Stop** goes back there. The Space bar does the same.
-- **Record** counts in, then records what you play from bar 1 until you press **Stop** (or Space): the notes and how hard you played them, pitch bend, the mod wheel, the sustain pedal and other controllers, from the computer keys, the on-screen keyboard and wheels, and MIDI. It records into the selected [layer](#layers), replacing what was in it, while the other layers play along. The track plays back through the synth, so it sounds like whatever the synth does now. A note played just before bar 1 counts as starting on it.
+The transport buttons are icons; hover one for its name and what it does.
+
+- **Play** (a triangle) plays the track from bar 1, and **Stop** (a square, on the same button while it plays) goes back there. The Space bar does the same.
+- **Record** (the red circle) counts in, then records what you play from bar 1 until you press **Stop** (or Space): the notes and how hard you played them, pitch bend, the mod wheel, the sustain pedal and other controllers, from the computer keys, the on-screen keyboard and wheels, and MIDI. It records into the selected [layer](#layers), replacing what was in it, while the other layers play along. The track plays back through the synth, so it sounds like whatever the synth does now. A note played just before bar 1 counts as starting on it.
 - The **position** shows the bar and beat (during the count-in, bars 0 and below).
 
 **Tempo**
 
 - **BPM** sets the tempo, for the song and the [Tempo](../nodes/modulators.md#tempo) node; drag it, or double-click to type. Next to it is the **time signature**: beats in a bar, and the note that gets a beat.
-- **Click** turns the metronome on and off; it's lit while it's on. The **metronome** clicks on every beat while the song plays, higher on the first beat of a bar. Right-click Click to set the **count-in**: how many bars of clicks come before recording starts (off, 1, 2 or 4; it always clicks).
+- **Click** (the metronome) turns the metronome on and off; it's lit while it's on. The **metronome** clicks on every beat while the song plays, higher on the first beat of a bar. Right-click Click to set the **count-in**: how many bars of clicks come before recording starts (off, 1, 2 or 4; it always clicks).
 
 **The track**
 
 - The **Layer** squares 1 to 9 are the track's [layers](#layers).
-- **Loop** makes the track play round and round, and next to it is the loop's length in bars (see [Looping](#looping)).
+- **Loop** (two arrows going round) makes the track play round and round, and next to it is the loop's length in bars (see [Looping](#looping)).
 - **Quantize** makes the track's notes start on the nearest 1/4, 1/8, 1/16 or 1/32 note when it plays. What you played is kept, so you can change it any time.
 
 ### Layers
@@ -154,8 +157,8 @@ Right-click a layer for **Solo** (only that layer plays; soloing another layer m
 
 Turn on **Loop** to use the track as a looper:
 
-1. With an empty track, press **Record** and play. When you're done, press the button again (it says **Set Loop**): the loop's length becomes what you played, rounded up to the bar, and it carries on playing. You can also set the length first, by dragging the bars field. If you clear or undo everything, a length the first take set goes too (it shows **- bars**), so the next take sets it again; a length you set yourself stays.
-2. Pick another layer and press **Record** while the loop plays. It waits for the loop to come round (it says **Waiting**), records one pass into that layer, and stops recording by itself; the loop plays on with the new part in it.
+1. With an empty track, press **Record** and play. When you're done, press **Record** again (its tooltip says it sets the loop): the loop's length becomes what you played, rounded up to the bar, and it carries on playing. You can also set the length first, by dragging the bars field. If you clear or undo everything, a length the first take set goes too (it shows **- bars**), so the next take sets it again; a length you set yourself stays.
+2. Pick another layer and press **Record** while the loop plays. It waits for the loop to come round (the button is dimmed red), records one pass into that layer, and stops recording by itself; the loop plays on with the new part in it.
 3. Do it again for each part. Playing into a layer that has notes replaces them, so a part you didn't like is easy to try again. A pass where you only turn a knob keeps the notes (they play on while you turn it), so you can add knob moves one knob at a time.
 
 With a length set, **Record** from the stopped state counts in, records one pass and leaves the loop playing. While a loop plays, the position shows where in the loop it is, and the strip next to the length fills up as it goes round: the tall marks are bars, the short ones beats. It turns red while a pass is being recorded. Press **Stop** (or Space) to stop everything.
