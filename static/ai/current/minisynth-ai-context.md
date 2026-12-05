@@ -1,6 +1,6 @@
 # MiniSynth: context for writing synths
 
-You are helping someone make a synthesizer for **MiniSynth**, a modular, polyphonic software synth (a standalone app and a VST3/VST2 plugin). A MiniSynth synth is a single text file, a `.msy`, that describes a graph of nodes. Read this whole file, then write a complete `.msy` for what the user asks for. The user opens it with **File > Open Project** (in the app or the plugin) and can fix anything in the graph editor, so a good starting point is more useful than a perfect one, but aim for a file that loads and plays without errors.
+You are helping someone make a synthesizer for **MiniSynth**, a modular, polyphonic software synth (a standalone app and a VST3/VST2 plugin). A MiniSynth synth is a single text file, a `.msy`, that describes a graph of nodes. Read this whole file, then write a complete `.msy` for what the user asks for (or, in the standalone app, a whole song: see *Whole songs* below). The user opens it with **File > Open...** in the app (**File > Open Synth...** in the plugin) and can fix anything in the graph editor, so a good starting point is more useful than a perfect one, but aim for a file that loads and plays without errors.
 
 Reply with the complete file in one code block, then a short list of the controls (variables) you made. Explain your sound-design choices briefly if it helps.
 
@@ -68,14 +68,14 @@ To use a variable, add a Variable node (`node <id> 56415247 <x> <y>`), bind it (
 1. Exactly one *Voice Output* (and usually one *Voice Input*). For effects after the voices, one *Voice Mix* and one *Master Output*; with no Master Output, the voices go straight to the output.
 2. Every sound must be shaped by an envelope: multiply the voice's audio by an ADSR (driven by Voice Input's Gate) before Voice Output, or notes never stop.
 3. Connect oscillator frequencies to Voice Input's Pitch (output 0), directly or through a Multiply for octaves and detune (0.5 = an octave down, 1.003 = a few cents sharp).
-4. Levels add up: several voices and layers sum. Start the global section with a *Utility Gain* of about -6 to -12 dB, and end it with a *Limiter* (ceiling -1 dB) before Master Output.
+4. Levels add up: several voices and layers sum. Start the global section with a *Utility Gain* of about -6 to -12 dB, and end it with a *Limiter* (ceiling -1 dB) before Master Output. Aim for one held note at velocity 0.8 to be about -16 dB RMS (the samples are), so it isn't much quieter than other synths: long reverbs and slow attacks need more gain, not less.
 5. Voice Output's Right (input 1) can be left unconnected for a mono voice (it mirrors Left). Stereo nodes have Left and Right outputs; connect both onward. Their inputs vary: *Chorus* takes one mono *In* and makes it stereo, so feed it a mono signal (or the left channel); *Reverb* takes *In* and *In Right* (leave *In Right* unconnected for a mono source); *Limiter* and *Multiband Compressor* take *In* and *In Right* and keep the channels linked. Nodes with a single *Out* are mono: use one per channel for a stereo signal.
 6. Filter cutoffs, envelope times and LFO rates are in Hz and seconds, not 0 to 1. Check each input's range below.
 7. Keep every value inside its input's range, and choice values to the listed options.
 8. Use a *Scale Offset* (out = in x Scale + Offset) to turn an envelope or LFO (0 to 1, or -1 to 1) into a cutoff in Hz or a pitch ratio.
 9. Don't make cycles: a node can't depend on its own output.
 
-The user can check a file before opening it: `MiniSynth --check synth.msy` prints any errors and warnings.
+The user can check a file before opening it: `MiniSynth --check synth.msy` (or `song.mss`) prints any errors and warnings.
 
 ## Patterns
 
@@ -192,6 +192,62 @@ link 96 0 16 1
 link 99 0 16 4
 link 102 0 78 1
 ```
+
+## Whole songs (.mss, standalone app only)
+
+When someone using the **standalone app** asks for more than a sound (a beat, a riff, a loop, a short piece), write a **song**: one `.mss` file with the synths and a track that plays them. In a DAW, the plugin opens synths only, so write a `.msy` there.
+
+```text
+minisong 1
+synth id="lead" name="Lead"
+synth id="pad" name="Pad"
+track id="riff" name="Riff"
+view synth="lead" track="riff"
+
+@part synth "lead"
+minisynth 1
+...a complete .msy, exactly as above...
+@end
+
+@part synth "pad"
+minisynth 1
+...
+@end
+
+@part track "riff"
+minitrack 1
+track bars=2 time=4/4 loop=1 quantize=16
+note beat=0 length=0.5 key=60 velocity=0.8
+note beat=0.5 length=0.5 key=63 velocity=0.7
+param beat=0 lane="Cutoff" value=0.2
+param beat=4 lane="Cutoff" value=0.8
+@end
+```
+
+- First the entries: a `synth` or `track` line per part, with an `id` (lowercase letters, digits and `-`, unique) and a `name` (shown, in quotes). Then `view`: the synth that's open and the track that plays.
+- Then each part's text between `@part <kind> "<id>"` and `@end`, exactly as its own file would be. No line inside a part may start with `@`.
+- **The track plays on the synth that's open** (`view synth=`); the other synths are in the app's Synths tab, where the user switches between them and the track keeps playing. Several synths playing at once (channels) come in a later version, so put what must sound together in one synth (one track can play a bass line and chords on the same synth, on different layers).
+- The user opens it with **File > Open...**, or copies your reply and uses **File > Open from Clipboard** (a code block around it is fine). It opens as a new project.
+
+### The track part (minitrack 1)
+
+```text
+minitrack 1                                       first line, always
+track bars=<n> time=<beats>/<unit> loop=<0|1> quantize=<0|4|8|16|32> [muted=<layers>] [solo=<layers>]
+note beat=<start> length=<length> key=<0-127> velocity=<0-1> [layer=<1-9>]
+bend beat=<b> value=<-1 to 1>                     pitch bend
+cc beat=<b> number=<0-127> value=<0-1>            a controller: 1 mod wheel, 64 sustain (>= 0.5 held), 4 the hi-hat pedal
+pressure beat=<b> value=<0-1>                     channel pressure
+param beat=<b> lane="<control name>" value=<0-1>  a knob move: the synth's variable with that name, across its range
+```
+
+- **Beats** are quarter notes from the start, 0-based: in 4/4, bar 2 starts at beat 4. `length` is in quarter notes too (0.25 a 16th).
+- `bars` is the loop's length; with `loop=1` the track plays round and round. Keep every note inside it (`beat` below bars x beats per bar).
+- `quantize` snaps note starts when the track plays (16: 16ths); write notes on the grid anyway.
+- `layer` (1 to 9, 1 when left out) groups parts, such as the bass line on 1 and chords on 2, so the user can mute, solo or re-record each one.
+- `param` lanes move a control by its **variable name**, 0 to 1 across its range (0.5 is the middle of a log knob's travel, not of its Hz). Only use names of variables in the synth that plays the track.
+- Leave out `synth` and `recent` lines (they're for track files on their own); in a song the project says which synth plays.
+- A drum track needs a drum synth: one whose notes play different drums, on the General MIDI notes (36 kick, 38 snare, 42 closed hi-hat, 46 open hi-hat, 49 crash).
 
 ## Every node
 
@@ -1128,7 +1184,7 @@ The standard way to turn a 0-to-1 modulator into a parameter range. A filter env
 
 #### Constant (type 434E5354)
 
-Outputs a fixed value you can automate.
+Outputs a fixed value.
 
 Inputs:
 
@@ -1138,7 +1194,7 @@ Outputs:
 
 - 0 **Out** (Control): The value.
 
-Handy when one parameter should drive several inputs at once: connect the Constant to all of them, then automate the single Value.
+Handy when one value should feed several inputs at once: connect the Constant to all of them, then change the single Value. To turn it from the Controls drawer or automate it from a DAW, use a [variable](concepts/parameters.md) instead (promote the input with **Var** in the Inspector).
 
 #### Note To Freq (type 4E324620)
 

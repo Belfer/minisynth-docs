@@ -18,7 +18,7 @@ Supported files: PCM 8, 16, 24 or 32-bit, or 32/64-bit float WAV, at any sample 
 
 ## Wavetables
 
-- Each frame is a single cycle. If the file comes from Serum (or another tool that writes a `clm` chunk), the frame size is read from the file. Otherwise frames are 2048 samples; a shorter file is treated as one cycle and resampled.
+- Each frame is a single cycle. If the file comes from Serum (or another tool that writes a `clm` chunk), the frame size is read from the file. Otherwise a file whose length is a multiple of 2048 samples is split into 2048-sample frames, and any other file is one cycle (resampled to 2048, unless it's a power of two from 64 to 4096 samples long).
 - Up to 256 frames are kept; larger tables are thinned evenly.
 - Stereo files are mixed to mono.
 - *Position* 0 is the first frame and 1 the last; positions in between crossfade the two nearest frames.

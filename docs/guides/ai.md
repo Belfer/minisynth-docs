@@ -22,9 +22,11 @@ The AI answers with the file in a code block. Good things to ask for:
 - **Playing range**: a bass played around C1-C2, a lead, chords.
 - **Character**: "darker", "more aggressive", "wider in stereo". You can keep asking for changes to the same file.
 
+In the app you can ask for more than a sound: *"a 2-bar acid riff in A minor at 128 BPM, with the cutoff opening over the second bar"*. The AI then writes a **song** (`.mss`): the synth and a track that plays it, in one file. Open it the same way as a synth; it opens as a new project, with the riff ready to play on the transport bar. A song doesn't keep a tempo: set it on the transport bar. If the AI wrote more than one synth, the others are in the **Synths** tab; the track plays on the one that's open.
+
 ## 3. Save it and check it
 
-Copy the file into a text editor and save it with the `.msy` extension. Then check it from a terminal:
+Copy the file into a text editor and save it with the `.msy` extension (`.mss` for a song). Then check it from a terminal:
 
 ```sh
 MiniSynth --check my_synth.msy
@@ -38,7 +40,7 @@ It prints `OK` and a summary, or each problem (with its line number when the fil
 
 You can skip saving: copy the AI's answer and use **File > Open from Clipboard** (Ctrl+Shift+V), or **Paste Synth** in the plugin's controls view. If the synth is in a code block, only the code block is read. Save it from MiniSynth once you like it.
 
-**File > Open Project** in the app or the plugin opens a saved file. Play it, turn its controls in the **Controls** drawer, and look at the graph next to it to see how it's built. If something sounds wrong, fix it in the graph, or describe the problem to the AI ("the notes never stop", "it's too quiet") with the file.
+**File > Open...** in the app or **File > Open Synth...** in the plugin opens a saved file. Play it, turn its controls in the **Controls** drawer, and look at the graph next to it to see how it's built. If something sounds wrong, fix it in the graph, or describe the problem to the AI ("the notes never stop", "it's too quiet") with the file.
 
 ## Tips
 

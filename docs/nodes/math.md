@@ -75,7 +75,7 @@ The standard way to turn a 0-to-1 modulator into a parameter range. A filter env
 
 *Id* `CNST`
 
-Outputs a fixed value you can automate.
+Outputs a fixed value.
 
 | Input | Type | Default | Range | Description |
 |---|---|---|---|---|
@@ -85,7 +85,7 @@ Outputs a fixed value you can automate.
 |---|---|---|
 | Out | Control | The value. |
 
-Handy when one parameter should drive several inputs at once: connect the Constant to all of them, then automate the single Value.
+Handy when one value should feed several inputs at once: connect the Constant to all of them, then change the single Value. To turn it from the Controls drawer or automate it from a DAW, use a [variable](../concepts/parameters.md) instead (promote the input with **Var** in the Inspector).
 
 ## Note To Freq
 

@@ -11,7 +11,7 @@ A digital signal can't contain frequencies above half the sample rate (the *Nyqu
 | Oscillator, Unison, Sub (square) | PolyBLEP band-limiting of the steps in saw and square waves |
 | Wavetable Oscillator | Per-octave band-limited tables, rendered at 2x the sample rate |
 | Additive Oscillator | Partials fade out before Nyquist |
-| Distortion nodes (except Bitcrusher), Soft Clipper | 2x oversampling plus antiderivative anti-aliasing (ADAA) |
+| Distortion nodes (except Bitcrusher and Frequency Shifter), Soft Clipper | 2x oversampling plus antiderivative anti-aliasing (ADAA) |
 | Ring Modulator | 2x oversampling |
 
 **Oversampling** runs the node at twice the sample rate, then removes everything above the original Nyquist with a steep filter before returning to the normal rate. **ADAA** makes each distortion curve output the average of the curve between two samples instead of one point on it, which removes most of the remaining fold-back. Together they keep a hard-clipped 5 kHz sine about 68 dB clean.
@@ -45,4 +45,5 @@ The plugins don't report latency to the host yet, so DAW delay compensation does
 - **Unison voices and additive partials add up**: 16 unison voices or 64 partials per note are expensive in big chords.
 - Voices that have finished their release stop running.
 - **A branch only costs while it can be heard.** Anything that ends in a multiply by an envelope (or a mixer of such branches) is left out of a voice while that envelope is silent, so one graph can hold many sounds and pick one per note (like the drum kit) for little more than the sound that plays.
+- **Controls cost nothing per voice.** Math that depends only on Variable nodes and typed-in values (a dB level turned into a gain by Multiply or Scale Offset, a Note To Freq tuned by a control) is worked out once per block for every voice, so converting a control's units in the voice section is free.
 - Watch **Audio overruns** in the Engine window (app). If it keeps increasing, the patch is too heavy: simplify it, or reduce polyphony by playing fewer notes.

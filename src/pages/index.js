@@ -13,7 +13,7 @@ const FEATURES = [
     text: 'Every connection carries a signal. An LFO, an envelope, an oscillator or a math expression can drive any input, at audio rate.',
   },
   {
-    title: '70 node types',
+    title: '74 node types',
     text: 'Subtractive basics, wavetable, FM, additive, sample and granular synthesis, anti-aliased distortion, filters and studio effects.',
   },
   {
@@ -29,10 +29,56 @@ const FEATURES = [
     text: 'Promote any input to a variable and it becomes a knob, slider or switch on the synth’s controls, automatable from your DAW.',
   },
   {
-    title: 'Over forty instruments',
+    title: 'Over fifty instruments',
     text: 'Basses, leads, keys, pads, strings, winds, drums and more, ready to play and to take apart. Or have an AI write one for you.',
   },
 ];
+
+// The quick-start video (tools/make_video.py): it plays muted, round and round, with its
+// captions; the button plays it from the start with the sound.
+function QuickStart() {
+  const video = React.useRef(null);
+  const [sound, setSound] = React.useState(false);
+  const webm = useBaseUrl('/video/quick-start.webm');
+  const mp4 = useBaseUrl('/video/quick-start.mp4');
+  const poster = useBaseUrl('/video/quick-start.jpg');
+  const playWithSound = () => {
+    const v = video.current;
+    if (!v) return;
+    v.currentTime = 0;
+    v.muted = false;
+    v.loop = false;
+    v.play();
+    setSound(true);
+  };
+  return (
+    <section className={styles.video}>
+      <div className={styles.videoFrame}>
+        <video
+          ref={video}
+          poster={poster}
+          width="1920"
+          height="1080"
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls={sound}
+          preload="metadata"
+          aria-label="A quick start: playing MiniSynth, turning its controls, adding a reverb, recording a loop, a sample synth and the drum kit"
+        >
+          <source src={webm} type="video/webm" />
+          <source src={mp4} type="video/mp4" />
+        </video>
+        {!sound && (
+          <button type="button" className={styles.unmute} onClick={playWithSound}>
+            &#9654; Watch with sound
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
 
 const PATCH = ['Voice Input', 'Oscillator', 'Filter', 'ADSR', 'Voice Output', 'Reverb', 'Master Output'];
 
@@ -70,12 +116,14 @@ export default function Home() {
       </header>
 
       <main>
+        <QuickStart />
+
         <section className={styles.shot}>
           <ThemedImage
             sources={shot}
             alt="The MiniSynth app: a patch in the node editor, the variables, the inspector and the on-screen keyboard"
-            width="1382"
-            height="750"
+            width="1600"
+            height="900"
             loading="lazy"
           />
         </section>

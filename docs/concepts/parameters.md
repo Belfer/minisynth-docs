@@ -53,9 +53,13 @@ Select a variable in the Variables panel (or a Variable node) to edit its settin
 
 ## In a DAW
 
-The plugins show the DAW **only automatable variables**, up to 128. Each one gets a **parameter slot** when it's created (shown as *[DAW n]* in the Variables panel) and keeps it for life: adding, removing, reordering or rewiring nodes and variables never moves it, so automation stays on the right control. A slot freed by deleting a variable is given to the next new one.
+The plugins show the DAW **only automatable variables**, up to 128. Each one gets a **parameter slot** when it's created (shown as *[DAW n]* in the Variables panel) and keeps it for life: adding, removing, reordering or rewiring nodes and variables never moves it, so automation stays on the right control. A slot freed by deleting a variable is given to the next new one. Turning *Automatable* off gives up the slot too; turning it back on takes the first free one, which may be a different one.
 
 Editing a variable's control in the plugin window is reported to the DAW, so it can be recorded, and DAW automation moves the control. Input values in the Inspector are never automated; promote an input to a variable to automate it.
+
+## In the app's tracks
+
+In the standalone app, turning a control while you record puts its moves in the track (see [Knob moves](../getting-started/tour.md#knob-moves-automation)), for every variable, automatable or not. The moves are kept by the variable's **name**, so renaming a variable leaves its moves without a control; **Track > Automation...** plays a lane on another variable.
 
 ## Variables versus modulation
 

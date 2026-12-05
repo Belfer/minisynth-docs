@@ -18,6 +18,19 @@ The **Diagnostics** section of the Engine window (in the app and in the plugin's
 
 **Reset counters** zeroes the totals, so you can watch what happens while you play one passage.
 
+### Frame rate
+
+The **Frame rate** section, under Diagnostics, is about the window, not the audio: a slow window never makes the audio crackle, but it makes knobs and the graph feel sluggish. Over the last 5 seconds:
+
+| Line | What it tells you |
+|---|---|
+| *fps, ms a frame* | How often the window redraws, on average. It's held to the screen's refresh rate (vsync), so 60 on a 60 Hz screen is as fast as it goes. |
+| *1% low, slowest frame* | The frame rate of the slowest 1% of frames, and the longest frame: stutters show here before they show in the average. |
+| *Drawing* (app only) | How long the app takes to draw a frame, without waiting for the screen, on average and at most. When it nears the frame time, the frame rate drops. |
+| Graphs | Each frame's time (a line), and in the app each frame's drawing time (bars) under it. |
+
+The small box over the Node Editor shows the average as **FPS**; hover it for the rest.
+
 ### A plugin sounds different from the app
 
 Play the same patch in both and compare the Diagnostics:
@@ -48,7 +61,10 @@ See [Voices and the global section](../concepts/sections.md) for the rules behin
 | Message | Meaning |
 |---|---|
 | *Voices are not heard: nothing connects a Voice Mix node to Master Output.* | You have both outputs, but the voices never reach Master Output. Add a Voice Mix and connect it into the global chain. |
-| *N node(s) don't reach an output and are skipped.* | Some nodes aren't connected to an output, so they don't run. Harmless while you're building. |
+| *N node(s) don't reach an output and are skipped: ...* | Some nodes aren't connected to an output, so they don't run (the first few are named, with their numbers). Harmless while you're building. |
+| *N Variable node(s) have no variable and output 0.* | A Variable node with no variable chosen. Pick one in the Inspector, or delete the node. |
+| *Voice Input's Bend Range takes a value or a Variable node; the bend range is 2 semitones.* | Something other than a value or a Variable node is connected to Bend Range, which can't change per voice. |
+| *Ignored a link with invalid pins.* | A hand-edited or damaged file links to a pin that doesn't exist; that link was dropped. |
 
 ## No sound
 
@@ -83,14 +99,18 @@ Only variables marked *Automatable* are DAW parameters. Promote the input to a v
 
 | Message | Meaning |
 |---|---|
-| *Project opened with warnings* | The project loaded, but something was skipped (for example a node type from a newer version, or an unreadable resource). The list says what. |
-| *Nothing to export* | The graph doesn't compile yet; fix the errors in the Engine window. |
+| *Synth opened with warnings* | The synth loaded, but something was skipped (for example a node type from a newer version, or an unreadable resource). The list says what. |
+| *Opened, with some notes* | A project's linked file is missing, or was changed elsewhere since the project was saved. Each note says which version is used. |
+| *Couldn't open the project* (or song, synth, track) | The file isn't one MiniSynth can read; the message says why. A file *saved by a newer version of MiniSynth* needs that version: update the app. |
+| *Couldn't open the file* | MiniSynth opens projects (`.msp`), songs (`.mss`), synths (`.msy`) and tracks (`.mst`). |
+| *Nothing to open* | **Open from Clipboard** found no synth, project or song in the clipboard. |
+| *Song exported, without some parts* | A part had nothing to put in the song, such as a linked file that's missing with no copy in the project. Locate it (right-click it in the Synths tab, or **File > Track File**), then export again. |
 | *Unsupported WAV format* | Use PCM 8/16/24/32-bit or 32/64-bit float WAV files. |
-| *The audio engine is busy. Try again.* | Importing a synth while the previous one is still being swapped in; try again. |
+
+To check a file without opening the app, run `MiniSynth --check <file>` in a terminal: it prints the errors and warnings of a synth, track, project or song (each of its synths compiled).
 
 ## Known limitations
 
-- No undo, copy/paste or duplicate yet: save often.
 - No feedback loops between nodes.
 - No portamento (glide between notes) yet.
 - The plugins don't report their latency to the host.

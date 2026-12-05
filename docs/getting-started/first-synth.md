@@ -4,7 +4,7 @@ This walk-through turns the default patch into a warm, detuned analog-style lead
 
 ## 1. The default patch
 
-**File > New Project** (Ctrl+N) loads the starting patch:
+**File > New Project** (Ctrl+N) loads the starting patch (**File > New Synth** in the plugin):
 
 ```text
 Voice Input ─Pitch─▶ Oscillator ─▶ Filter ─Low─▶ Multiply (A) ─▶ Voice Output
@@ -13,7 +13,7 @@ Voice Input ─Pitch─▶ Oscillator ─▶ Filter ─Low─▶ Multiply (A) �
 Voice Mix ─▶ Multiply (Volume) ─▶ Master Output
 ```
 
-Teal **Variable** nodes feed the oscillator's waveform, the filter's cutoff and resonance, the envelope's attack and release, and the volume. They are the synth's controls, shown on the **Controls** tab.
+Teal **Variable** nodes feed the oscillator's waveform, the filter's cutoff and resonance, the envelope's attack and release, and the volume. They are the synth's controls, shown in the **Controls** drawer on the left of the graph.
 
 - **Voice Input** provides each note's pitch and gate.
 - **Oscillator** makes a saw wave at that pitch.
@@ -30,7 +30,7 @@ Look at the **Controls** drawer on the left of the graph. Change *Waveform* from
 
 Turn *Cutoff* down to about 800 Hz and *Resonance* up to 0.5. The sound gets darker, with a peak at the cutoff.
 
-These controls are [variables](../concepts/parameters.md): they're saved with the project and can be automated from a DAW. Go back to the **Node Editor** tab to keep building; values on nodes that aren't variables are set in the Inspector.
+These controls are [variables](../concepts/parameters.md): they're saved with the project and can be automated from a DAW. Values on nodes that aren't variables are set in the Inspector.
 
 ## 3. Add a filter envelope
 
@@ -73,10 +73,10 @@ The Reverb runs once, however many notes play, and the Limiter guarantees the ou
 
 ## 7. Save and export
 
-- **File > Save Project** (Ctrl+S) saves the synth as a `.msy` file. Open it in the app or in the plugin (see [Using the plugin in a DAW](plugins.md)).
+- **File > Save Project** (Ctrl+S) saves your work as a project (`.msp`); **File > Export > Synth...** saves the synth as a `.msy` file of its own, which the project then keeps up to date (in the plugin, **File > Save Synth** saves the `.msy`). Open a `.msy` in the app or in the plugin (see [Using the plugin in a DAW](plugins.md)).
 
 ## Where next
 
 - [Patching recipes](../guides/recipes.md): velocity, key tracking, stereo, layering and more.
-- [The sample projects](../guides/samples.md): over forty finished instruments to open and take apart.
+- [The sample projects](../guides/samples.md): over fifty finished instruments to open and take apart.
 - [Node reference](../nodes/README.md): every node and pin.

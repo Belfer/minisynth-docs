@@ -91,7 +91,7 @@ A **Mixer 4** joins the mids (panned left and right), body and sub, and one ADSR
 ## 7. Global: headroom and room
 
 ```text
-Voice Mix ─▶ Gain (-8 dB) ─┬──────────────────────────────────────────▶ Mixer 4 ─▶ Limiter (-1 dB)
+Voice Mix ─▶ Gain (Volume) ┬──────────────────────────────────────────▶ Mixer 4 ─▶ Limiter (-1 dB)
                            └─▶ high-pass 300 Hz ─▶ Reverb (small, 100% wet) ─▶ (level 0.12) ─┘
 ```
 

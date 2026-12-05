@@ -1,6 +1,6 @@
 # The sample projects
 
-MiniSynth comes with a `samples` folder of over forty finished instruments, sorted into folders by what they are: basses, leads, keys, pads, strings, winds and so on. Open one with **File > Open Project** and take it apart: each shows a different way to build a synth from nodes. They're all polyphonic, with per-note sound design before *Voice Output* and shared effects after *Voice Mix*.
+MiniSynth comes with a `samples` folder of over fifty finished instruments, sorted into folders by what they are: basses, leads, keys, pads, strings, winds and so on. Open one with **File > Open...** (**File > Open Synth...** in the plugin), or add it to the project you have open with **File > Import > Synth...** (it joins the **Synths** tab), and take it apart: each shows a different way to build a synth from nodes. They're all polyphonic, with per-note sound design before *Voice Output* and shared effects after *Voice Mix*.
 
 | Folder | What's in it |
 |---|---|
@@ -16,6 +16,8 @@ MiniSynth comes with a `samples` folder of over forty finished instruments, sort
 | `voices` | Choirs and a talkbox |
 | `drums` | Single drums and a General MIDI kit |
 | `ai` | Five synths written by AIs that were asked to share their feelings |
+
+They're all about as loud as each other (a single note at velocity 0.8 is about -16 dB), so you can switch between them without touching the volume; each has a **Volume** control (**Master Vol** in `ai`) under *Output* (*General* in `drum_kit`). All of them except the drawbar organ and `entropy_drone` play louder the harder you play, and sound at their set level at velocity 0.8: plucked, struck and keyboard sounds by about 9 dB from soft to hard, the rest more gently. The **mod wheel** adds vibrato to the leads, the bowed strings and the winds.
 
 ## Synths by genre
 
@@ -107,7 +109,7 @@ These use the [Plucked String](../nodes/generators.md#plucked-string) node, a ph
 
 | Preset | How it's made |
 |---|---|
-| `male_choir` | A small unison ensemble through the Formant Filter on "A", with breath and vibrato. Automate *Vowel Position* to make it sing other vowels. |
+| `male_choir` | A small unison ensemble through the Formant Filter on "A", with breath and vibrato. Turn or automate its **Vowel** control (0 A, 1 E, 2 I, 3 O, 4 U) to make it sing other vowels. |
 | `female_choir` | The same with formants shifted up 4 semitones and an "O" vowel. |
 | `talkbox_lead` | A synth lead "spoken" through the vowel filter: every note says "wah" (U opening to A). |
 
@@ -117,7 +119,7 @@ The strings play per voice, but the pedal, amp and cabinet are in the global sec
 
 | Preset | How it's made |
 |---|---|
-| `rock_crunch_guitar` | Plucked String with a bridge pickup peak, into a mid-boost pedal (asymmetric clipping), a tanh amp, and a cabinet (low and high cuts, a 2.2 kHz presence peak). |
+| `rock_crunch_guitar` | Plucked String with a bridge pickup peak, into a mid-boost pedal (asymmetric clipping), a tanh amp, and a cabinet (low and high cuts, a 2.2 kHz presence peak). Playing harder drives the amp harder; Volume is after the amp, so it doesn't change the distortion (Drive does). |
 | `metal_high_gain_guitar` | More gain, a tighter low cut before the pedal, scooped mids. Release mutes each note quickly, for palm-muted riffs. |
 
 ### Drums (`samples/drums`)
@@ -126,15 +128,20 @@ Every drum on its own (any key plays it, louder with velocity), plus `drum_kit`,
 
 | Note | Drum | How it's made |
 |---|---|---|
-| 35, 36 (C1) | `kick` | A sine falling from 168 Hz to 48 Hz in 45 ms, a click, light saturation (35 is the second kick of the Drum Kit's double pedal) |
-| 37 | `rimshot` | A short 1.7 kHz tone and a click |
+| 35, 36 (C1) | `kick` | A sine falling from 168 Hz to 48 Hz in 45 ms, a click, light saturation |
+| 37 | `rimshot` | A short 1.7 kHz tone and a click. In `drum_kit`, 37 is the side stick (as in General MIDI): a woody knock, tones from 480 Hz to 3.9 kHz over a 210 Hz body, and a click |
+| 40 | rimshot | Only in the kit, where e-drum kits and drum libraries put the snare's rimshot: the snare hit hard (its body and wires), the rim's crack, and the hoop ringing (930 Hz to 3.7 kHz), through harder saturation |
 | 38 (D1) | `snare` | Two pitched tones (185 and 330 Hz) and high-passed noise for the wires |
 | 39 | `clap` | Band-passed noise in three quick bursts, then a tail |
-| 41, 45, 48 | `low_tom`, `mid_tom`, `high_tom` | Sines with a pitch drop, at 95, 135 and 185 Hz |
+| 41, 45, 48 | `low_tom`, `mid_tom`, `high_tom` | Sines with a pitch drop, at 95, 135 and 185 Hz. In `drum_kit`, the mid and high toms (45, 48) are built from recordings of real ones (see below) |
+| 43 | high floor tom | Only in the kit: a second floor tom at 112 Hz, built as the mid and high toms are |
 | 42 (F#1) | `closed_hihat` | Six square waves at inharmonic frequencies (the classic analog drum machine metal), band- and high-passed, 50 ms |
+| 44 | pedal hi-hat | Only in the kit: the plates closing under the foot, a soft chick with no stick |
 | 46 (A#1) | `open_hihat` | The same metal, 450 ms |
 | 49 (C#2) | `crash` | Higher metal plus noise, a 2.2-second decay |
 | 51, 53, 59 | ride | Three zones (only in the kit): the bow (51), the bell (53) and the edge (59) |
+| 56 | cowbell | Only in the kit, from a [recording of a real one](https://commons.wikimedia.org/wiki/File:Cowbell.ogg): its main tone, a close pair of partials (630 and 683 Hz) beating against each other (the nasal clank), dies within about 0.15 s; two higher ones (1266 and 1740 Hz) ring a little longer; partials from 2 to 6 kHz flash with the hit, brighter the harder it is; and the stick's click |
+| 88, 89, 90 | ride 2 | Only in the kit: a second, bigger and darker ride, with its bow (88), bell (89) and edge (90). General MIDI has no notes for it, so they're past General MIDI 2's last drum (87) |
 
 In `drum_kit`, the cymbals (the hi-hats, the crash and the ride's three zones) are built from measurements of real ones: recordings from the [University of Iowa Musical Instrument Samples](https://theremin.music.uiowa.edu/MIS.html) (a 21" ride struck on the bow, the bell and the shoulder, an 18" crash, and hi-hats). Each has three parts:
 
@@ -142,13 +149,38 @@ In `drum_kit`, the cymbals (the hi-hats, the crash and the ride's three zones) a
 - **The wash**: metal (two clusters of square waves, ring-modulated) and noise, through a lowpass that closes as it decays, so it gets darker over time at the rate the recording does, and a highpass.
 - **The stick**: a short burst of high noise.
 
-Each one's decay and brightness over time were tuned against its recording. The hi-hats are almost all noise above 5 kHz, the crash darkens from about 6 kHz to 1.5 kHz over two seconds, the ride's bell is a tonal cluster around 3 kHz, and its edge swells for half a second before it decays. Velocity sets their level. The single `closed_hihat`, `open_hihat` and `crash` above are the simpler originals.
+Each one's decay and brightness over time were tuned against its recording. The hi-hats are almost all noise above 5 kHz, the crash darkens from about 6 kHz to 1.5 kHz over two seconds, the ride's bell is a tonal cluster around 3 kHz, and its edge swells for half a second before it decays. Two were then tuned by ear: the open hi-hat is brighter than its recording (a foot splash), as one struck with the stick is, and the ride's bow has the crash's wash over its own low partials, which ring on for seconds after. Velocity sets their level.
+
+The mid, high and high floor toms (45, 48 and 43) are built the same way, from recordings of rack toms on Wikimedia Commons ([8"](https://commons.wikimedia.org/wiki/File:Tom_drum_8_inch.ogg), [12"](https://commons.wikimedia.org/wiki/File:Tom_12_inch.ogg), [mid](https://commons.wikimedia.org/wiki/File:Tom_Medio.ogg) and [high](https://commons.wikimedia.org/wiki/File:Tom_Agudo.ogg)). What makes a tom sound like a drum rather than a tone is its head: a struck skin rings at several frequencies that aren't harmonics. Each tom has:
+
+- **Its partials**: the fundamental; a strong pair at about 1.5 and 1.7 times it, 10 dB below; and seven weaker ones up to 6 times it. Each group fades at its measured rate, the higher ones faster, so a hit starts bright and ends round.
+- **The pitch drop**: about 7% (the recordings drop 5-9%), sinking over half a second, not the quick sweep of a drum machine's tom.
+- **The impact**: as the stick hits, the head's pitch jumps to about 1.7 times and falls back within 10-15 ms, as in the recordings. It's a kick's sweep, but so short that it's heard as the thump of the hit rather than as a pitch.
+- **The stick**: a short burst of noise around 1.5 kHz.
+
+Velocity sets how far the pitch drops (both drops) and how bright a hit is, as well as its level, so soft hits are rounder as on a real tom. On the floor tom (41), velocity sets how far the pitch drops too.
+
+The hi-hat is one instrument with a pedal, **CC 4** (the foot controller, as e-drum kits and drum libraries send it: 0 open, 127 closed), read by a [MIDI Controls](../nodes/io.md#midi-controls) node. The pedal sets how long the open hi-hat (46) rings, live: all of it when it's up (or when nothing sends CC 4), shorter as it closes, choked when it's down. So pressing it while the hi-hat rings closes it, as a foot would. The closed hi-hat (42) and the pedal (44) are short either way. The single `closed_hihat`, `open_hihat` and `crash` above are the simpler originals.
+
+The second ride is the first one made bigger: its partials about two semitones lower, and its wash darker, ringing a fifth longer.
+
+The kit's controls are in five groups, each starting at the sound described above:
+
+| Group | Controls |
+|---|---|
+| General | Volume, Reverb |
+| Kick | Kick Tune, Kick Decay (how long its boom lasts), Kick Drive (its saturation), Kick Level |
+| Snares | Snare Tune, Snare Decay (how long the wires rattle), Snare Level, Rim Level (the rimshot and the side stick), Clap Rate (the speed of its bursts), Clap Level, Cowbell Tune, Cowbell Level |
+| Toms | A tune for each of the four toms, Tom Decay, Tom Level |
+| Cymbals | Hi-hat Level, Hi-hat Open (how long an open hi-hat rings), Crash Level, Crash Decay, Ride Level, Ride 2 Level, Ride Decay (both rides), Cymbal Brightness (the wash darker or brighter, 1.5 octaves either way) |
+
+Tunes are in semitones (±12) and move the whole drum, its pitch drops included; decays go from 25% to 400% of the sound's own; levels are in dB. All of them are automatable in a DAW.
 
 The kit selects each drum with *Comparator* nodes on the note number, which is also a good example of building key-split instruments.
 
 ## Drum loops (`samples/tracks`)
 
-[Tracks](../getting-started/tour.md#transport-app-only) to open with **Track > Open Track...** in the app. Each is a 2-bar loop on one layer, recorded on `drum_kit` (the app offers to open it), so it shows on the [step grid](../getting-started/tour.md#steps) for you to change. A track doesn't keep a tempo, so set it on the transport bar.
+[Tracks](../getting-started/tour.md#transport-app-only) to open with **File > Open...** in the app. Each is a 2-bar loop on one layer, recorded on `drum_kit`, which opens with it, so it shows on the [step grid](../getting-started/tour.md#steps) for you to change while it plays (`half_time` on 1/8 steps, the others on 1/16). A track doesn't keep a tempo, so set it on the transport bar. Mute or solo single drums with the grid's **M** and **S**, or build on a loop in another [layer](../getting-started/tour.md#layers); **File > Import > Track...** puts one in the project you have open.
 
 | Track | What it is | Tempo |
 |---|---|---|

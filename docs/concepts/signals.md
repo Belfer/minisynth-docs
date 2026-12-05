@@ -36,7 +36,7 @@ What an input does when nothing is connected depends on the input:
 
 The range shown for an input (in the Inspector and the node reference) is the range of its Inspector control and its automation. **A connected signal is never clamped to that range**; nodes only limit values where they must, for example a filter keeps its cutoff below about 45% of the sample rate. This means you can drive a parameter beyond its knob range by connecting a signal, which is sometimes useful and sometimes loud.
 
-Some inputs are **choices** (a drop-down, like *Waveform*). When connected, the signal's value is rounded to the nearest option: 0 is the first option, 1 the second, and so on. Choice inputs are read once per block (128 samples or fewer), not per sample.
+Some inputs are **choices** (a drop-down, like *Waveform*). When connected, the signal's value is rounded to the nearest option: 0 is the first option, 1 the second, and so on. Most choice inputs are read once per block (128 samples or fewer), not per sample; the Oscillator's *Waveform* switches per sample.
 
 ## Units used in these docs
 

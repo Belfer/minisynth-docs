@@ -205,6 +205,12 @@ html.theme-fading *::after {
     fill var(--ms-theme-fade) var(--ms-theme-ease), stroke var(--ms-theme-fade) var(--ms-theme-ease), box-shadow var(--ms-theme-fade) var(--ms-theme-ease) !important;
 }
 
+/* Pictures in the docs that come in both themes (see tools/publish_docs.py). */
+[data-theme='dark'] .only-light,
+[data-theme='light'] .only-dark {
+  display: none;
+}
+
 /* Footer: the copyright statements on their own lines, a little apart. */
 .footer__copyright-line {
   display: block;

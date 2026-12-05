@@ -41,6 +41,7 @@ Pitch is in Hz, so intervals are ratios: **multiply** the pitch.
 
 - **Detuned layer**: *Voice Input / Pitch → Multiply (B = 1.006) → second oscillator*.
 - **Vibrato**: *LFO (Depth 0.005) → Scale Offset (Scale 1, Offset 1) → Multiply* with the pitch.
+- **Vibrato on the mod wheel**: *LFO (Rate 5.5) × [MIDI Controls](../nodes/io.md#midi-controls) / Mod Wheel → Scale Offset (Scale 0.0145, Offset 1) → Multiply* with the pitch: no vibrato with the wheel down, about 25 cents either way with it up. The sample leads, bowed strings and winds do this. MIDI Controls also has the pitch bend, expression, sustain pedal and any CC, to move anything else.
 - **Transposition in semitones**: **Note To Freq** from *Voice Input / Note* with *Semitones* set.
 - **Pitch envelope** (808s, drum toms, "yoi" basses): *ADSR (short Decay, Sustain 0) → Scale Offset (Scale 1, Offset 1) → Multiply* with the pitch. The pitch starts an octave up and drops to the note.
 
@@ -97,7 +98,7 @@ For loud, dense sounds, put a **Soft Clipper** before the Limiter so peaks are r
 
 ## One knob for several inputs
 
-Connect a **Constant** to every input that should move together; its *Value* becomes the single parameter. Through **Scale Offset** nodes, one Constant can move several things by different amounts: a macro.
+Promote one input to a **variable** (click **Var** in the Inspector), then connect its Variable node to every input that should move together: one control in the Controls drawer, automatable from a DAW. Through **Scale Offset** nodes, one variable can move several things by different amounts: a macro.
 
 ## Random variation per note
 

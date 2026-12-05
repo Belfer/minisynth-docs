@@ -4,11 +4,11 @@
 
 | Keys | Action |
 |---|---|
-| Ctrl+N | New project |
-| Ctrl+O | Open project (also in the plugin's controls view) |
-| Ctrl+Shift+V | Open a synth from the clipboard (also in the plugin's controls view) |
-| Ctrl+S | Save project |
-| Ctrl+Shift+S | Save project as |
+| Ctrl+N | New project (plugin: new synth) |
+| Ctrl+O | Open a project, song, synth or track (plugin: a synth; also in its controls view) |
+| Ctrl+Shift+V | Open a synth, project or song from the clipboard (plugin: a synth; also in its controls view) |
+| Ctrl+S | Save project (plugin: the synth) |
+| Ctrl+Shift+S | Save project as (plugin: the synth) |
 | Ctrl+Z | Undo |
 | Ctrl+Y, Ctrl+Shift+Z | Redo |
 | Ctrl+C, Ctrl+X | Copy or cut the selected nodes (Node Editor focused) |
@@ -28,7 +28,7 @@ Shortcuts are ignored while a dialog or menu is open. While you're typing in a t
 | Mouse | Action |
 |---|---|
 | Right-click on empty canvas | Add node menu |
-| Right-drag on empty canvas | Pan |
+| Right-drag on empty canvas (or over a connection) | Pan |
 | Wheel | Zoom (25% to 200%) around the cursor |
 | **Recenter** button (top-right) | Fit the whole graph in view (or press Home) |
 | Click a node | Select it (the Inspector shows it) |
@@ -37,7 +37,7 @@ Shortcuts are ignored while a dialog or menu is open. While you're typing in a t
 | Drag a node | Move the selected nodes |
 | Drag from a pin to a pin | Connect |
 | Drag from a pin to empty canvas | Add node menu (the new node isn't connected) |
-| Shift+click a link | Delete the link |
+| Shift+click a link | Delete the link (the one lit up, nearest the mouse) |
 
 In the Inspector, Ctrl+click a slider to type an exact value.
 
@@ -60,22 +60,52 @@ Two rows of keys play about two and a half octaves, laid out like a piano: the l
 
 - Velocity is fixed at 0.8.
 - A held key keeps its note if you change the octave or key, and releases it when you let go.
-- Keys don't play while you're typing in a text field or a dialog is open, or while Ctrl or Alt is held.
+- Keys don't play while you're typing in a text field or a dialog is open, or while Ctrl, Alt or Cmd is held.
 - Switching to another window releases all notes.
 - **While you hold keys**, the scroll wheel moves the mod wheel, and a **right-click** lets you bend them with the mouse (move it up or down). Right-click again, or let go of every key, to have the mouse back. See [Bending and modulating while you play](../getting-started/tour.md#bending-and-modulating-while-you-play).
 
 Note names here use the convention where MIDI 60 is C4; some DAWs (Ableton Live, Logic, Cubase) call it C3, and FL Studio calls it C5.
 
-The **Instrument** window's piano has all 88 piano notes: press and sweep across it with the mouse (see [Piano](../getting-started/tour.md#piano)).
+The bottom panel's piano has all 88 piano notes: press and sweep across it with the mouse (see [Piano](../getting-started/tour.md#piano)).
 
 ## Computer keyboard: drum kit
 
-With the bottom panel on **Drum Kit**, the keys play the kit by position:
+With the bottom panel on **Drum Kit**, the keys play the kit by position, laid out as it is on screen: each row of letters plays a row of the kit, left to right.
 
 | Keys | Pieces |
 |---|---|
-| Q W E R T Y U | Crash (49), High Tom (48), Clap (39), Mid Tom (45), and the ride's bow (51), bell (53) and edge (59) |
-| A S D F G H | Open Hi-hat (46), Hi-hat (42), Kick (36), Snare (38), Kick 2 (35), Floor Tom (41) |
-| V | Rimshot (37), the snare's rim |
+| Q W E R T | Crash (49), High Tom (48), Clap (39), Cowbell (56), Mid Tom (45) |
+| Y U I | The ride's bow (51), bell (53) and edge (59) |
+| A S | Open Hi-hat (46), Hi-hat (42) |
+| G H | Snare (38), Rimshot (40) |
+| J K L | The second ride's bow (88), bell (89) and edge (90) |
+| Z C B | Pedal Hi-hat (44), Kick (36), Side Stick (37) |
+| N M | Floor Tom (41), High Floor Tom (43) |
+
+S and Z hold the hi-hat's pedal down (CC 4) while they're held, so they choke an open hi-hat.
 
 They play at velocity 0.8; click a drum higher up to hit it harder. See [Drum kit](../getting-started/tour.md#drum-kit).
+
+## Step grid and layers (app only)
+
+| Mouse | Action |
+|---|---|
+| Click an empty step, and drag | Add steps (heard while stopped) |
+| Click a lit step, and drag; or right-click and drag | Remove steps |
+| Ctrl+scroll on a lit step | Louder or softer (5% a notch) |
+| Scroll | Scroll the drums up or down |
+| Shift+scroll or a sideways swipe | Move a bar at a time (when the track is longer than the grid) |
+| Click a drum's **M** or **S** | Mute it, or solo it (soloing another moves the solo there) |
+| Ctrl+click **S** | Add the drum to those soloed |
+| Click a layer square | Pick the layer to record into |
+| Right-click a layer square | *Solo*, *Mute*, *Clear Layer...* (Ctrl+click *Solo* adds it to those soloed) |
+
+See [Steps](../getting-started/tour.md#steps) and [Layers](../getting-started/tour.md#layers).
+
+## Controls
+
+| Mouse | Action |
+|---|---|
+| Drag a knob up or down | Turn it (Shift: fine) |
+| Double-click a knob | Back to its default |
+| Right-click a control | *Reset to* its default |

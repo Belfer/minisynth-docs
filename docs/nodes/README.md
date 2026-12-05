@@ -102,7 +102,7 @@ Arithmetic, mapping and logic for building modulation. Every pin carries a plain
 | [Add](math.md#add) | `ADD ` | Adds two signals: A + B. |
 | [Multiply](math.md#multiply) | `MUL ` | Multiplies two signals: A x B. |
 | [Scale Offset](math.md#scale-offset) | `SCOF` | In x Scale + Offset: maps a signal into a new range. |
-| [Constant](math.md#constant) | `CNST` | Outputs a fixed value you can automate. |
+| [Constant](math.md#constant) | `CNST` | Outputs a fixed value. |
 | [Note To Freq](math.md#note-to-freq) | `N2F ` | Converts a MIDI note number (plus a semitone offset) to a frequency in Hz. |
 | [Attenuverter](math.md#attenuverter) | `ATNV` | In x Amount + Offset, with Amount from -1 to 1: scale, invert and offset a modulator. |
 | [Min / Max](math.md#min--max) | `MNMX` | The smaller and the larger of two signals. |
