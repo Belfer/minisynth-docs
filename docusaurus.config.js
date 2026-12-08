@@ -17,6 +17,8 @@ const versions = fs.existsSync(versionsFile) ? JSON.parse(fs.readFileSync(versio
 const released = versions.length > 0;
 
 const repo = 'https://github.com/Belfer/minisynth-docs';
+// Tips: MiniSynth stays free, and people who want to can support it here.
+const sponsor = 'https://github.com/sponsors/Belfer';
 
 /** @type {import('@docusaurus/types').Config} */
 module.exports = {
@@ -40,6 +42,7 @@ module.exports = {
   // The AI context file of the docs the site shows (the latest release's, or the current one).
   customFields: {
     aiContextPath: `ai/${released ? versions[0] : 'current'}/minisynth-ai-context.md`,
+    sponsorUrl: sponsor,
   },
 
   // Fades between the light and dark themes when the toggle is used, and counts page views.
@@ -120,6 +123,7 @@ module.exports = {
           { to: '/download', label: 'Download', position: 'left' },
           { type: 'docsVersionDropdown', position: 'right' },
           { href: `${repo}/releases`, label: 'Releases', position: 'right' },
+          { href: sponsor, label: 'Sponsor', position: 'right' },
         ],
       },
       footer: {
@@ -147,6 +151,8 @@ module.exports = {
               { label: 'Release checksums', href: `${repo}/releases/latest` },
               { label: 'Report a bug', href: `${repo}/issues` },
               { label: 'Licence', to: '/license' },
+              { label: 'Contact', to: '/contact' },
+              { label: 'Sponsor MiniSynth', href: sponsor },
             ],
           },
         ],

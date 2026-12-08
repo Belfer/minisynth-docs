@@ -1,0 +1,31 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+.page h1 {
+  font-weight: 300;
+  font-size: 2.6rem;
+  color: var(--ms-heading);
+}
+.lead {
+  font-size: 1.15rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+.card {
+  border: 1px solid var(--ms-border);
+  border-radius: 6px;
+  padding: 1.4rem 1.4rem 0.4rem;
+  background: var(--ms-background);
+}
+.card h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.3rem;
+  color: var(--ms-heading);
+}

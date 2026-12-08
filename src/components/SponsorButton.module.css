@@ -1,0 +1,22 @@
+/* Outlined, so it never competes with the filled Download buttons. */
+.sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  border: 1px solid var(--ms-accent);
+  border-radius: 2rem;
+  padding: 0.3em 1.3rem;
+  font-weight: 600;
+  color: var(--ms-accent);
+  background: transparent;
+  transition: background 0.15s, color 0.15s;
+}
+.sponsor:hover {
+  background: var(--ms-accent);
+  color: #fff;
+  text-decoration: none;
+}
+.heart {
+  font-size: 1.1em;
+  line-height: 1;
+}

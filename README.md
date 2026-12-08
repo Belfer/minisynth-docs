@@ -4,6 +4,7 @@ MiniSynth is a modular, polyphonic synthesizer for Windows, macOS and Linux: bui
 
 - **Website and docs:** <https://belfer.github.io/minisynth-docs/>
 - **Downloads:** the [download page](https://belfer.github.io/minisynth-docs/download), or [all releases](https://github.com/Belfer/minisynth-docs/releases)
+- **Support it:** MiniSynth is free; if it's useful to you, you can [sponsor it on GitHub](https://github.com/sponsors/Belfer).
 
 ## This repository
 

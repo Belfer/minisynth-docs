@@ -17,6 +17,7 @@ import {
   formatSize,
   formatDate,
 } from '@site/src/lib/releases';
+import SponsorButton from '@site/src/components/SponsorButton';
 import styles from './download.module.css';
 
 function PlatformCards({ release, highlight }) {
@@ -108,6 +109,14 @@ export default function Download() {
             <p className={styles.note}>
               MiniSynth is free to use and provided as is, without warranty. By downloading it, you agree to the{' '}
               <Link to="/license">licence</Link>. To share it, link to this page rather than the files.
+            </p>
+            <p className={styles.note}>
+              If MiniSynth is useful to you, you can support its development by{' '}
+              <a href={siteConfig.customFields.sponsorUrl}>sponsoring it on GitHub</a>. It's optional: MiniSynth
+              stays free either way.
+            </p>
+            <p>
+              <SponsorButton />
             </p>
           </section>
         )}
