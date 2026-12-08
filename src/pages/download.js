@@ -93,7 +93,7 @@ export default function Download() {
             </p>
             <PlatformCards release={latestRelease} highlight={platform} />
             <p className={styles.note}>
-              Each download has the standalone app, the VST3 and VST2 plugins and the sample instruments.{' '}
+              Each download has the standalone app, MiniSynth Player, the VST3 and VST2 plugins and the sample instruments.{' '}
               {portableFor(latestRelease, 'windows')
                 ? 'On Windows, the installer adds a Start menu shortcut and puts the plugins in your VST folders. Otherwise, see '
                 : 'To install the plugins, see '}

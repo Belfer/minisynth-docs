@@ -76,6 +76,7 @@ The synth's front end: every [variable](../concepts/parameters.md) as its widget
 The drawer sits on the left of the Node Editor. The thin strip with an arrow at its edge hides it or shows it again when you click it, and resizes it when you drag it; it stays the way you leave it. When the window is too narrow for both, the drawer hides by itself and comes back when there's room; clicking the strip then slides it out over the graph, until you click in the graph. In the plugin, the controls view (what the plugin opens on) shows the same controls filling the window.
 
 - **Knobs**: drag up or down; hold Shift for fine control. Double-click to reset.
+- **Scroll wheel**: click a control (or drag it) and it's armed, with a ring in the accent colour; then scrolling over it changes it, about 1% of its range a notch (Shift: finer), or one step a notch for whole numbers, choices and toggles. Clicking anywhere else or pressing Escape disarms it, so scrolling elsewhere scrolls as usual. Over the armed control the wheel changes it even while you hold keys (which otherwise sends the wheel to the mod wheel). A run of notches is one undo step, and records as a knob move while the track records.
 - **Reset button**: once a control is changed from its default, a circular arrow appears next to it (top right of a knob). Click it to set the control back.
 - **Any control**: right-clicking also offers *Reset to* its default.
 
@@ -87,7 +88,7 @@ The list of the synth's variables. Click one to edit its settings in the Inspect
 
 ## Synths
 
-Behind the Variables tab. **In the app**, it lists the project's synths: click one to switch to it; the open one is in bold. Each row shows its name and, under it, its file, or that it's kept in the project (*kept as exported* when *Write Back on Save* is off); a link icon marks a synth linked to its file, and the open synth's name gets a `*` while it has unsaved changes. **New Synth** adds one (the default patch) and **Import...** adds a synth file, linked. Right-click one to *Open*, *Rename...* or *Export Synth...* it, turn *Write Back on Save* on or off, *Locate...* a missing file, *Unlink* it or *Remove from Project*. See [projects](../reference/files.md#projects-msp-and-songs-mss-app-only) for what linking does.
+Behind the Variables tab. **In the app**, it lists the project's synths: click one to play the selected layer on it (the track's synth for a layer without its own) and open it; the open one is in bold, and a synth the track plays says where (*Track*, *Layer 2*). Each row shows its name and, under it, its file, or that it's kept in the project (*kept as exported* when *Write Back on Save* is off); a link icon marks a synth linked to its file, and the open synth's name gets a `*` while it has unsaved changes. **New Synth** adds one (the default patch) and **Import...** adds a synth file, linked. Right-click one to *Play the Layer on It*, *Rename...* or *Export Synth...* it, turn *Write Back on Save* on or off, *Locate...* a missing file, *Unlink* it or *Remove from Project* (not while the track or a layer plays on it). See [projects](../reference/files.md#projects-msp-and-songs-mss-app-only) for what linking does.
 
 **In the plugin**, it lists the synths you've opened or saved lately, newest first. Click one to switch to it (you're asked about unsaved changes first). Right-click one to remove it from the list. A synth whose file is gone is greyed out. The list is saved in the DAW project, so each project brings back its own synths. In the controls view, the **Recent** button next to **Open Synth...** shows the same list.
 
@@ -127,7 +128,7 @@ The bar along the top of the [bottom panel](#bottom-panel-app-only), always in v
 The transport buttons are icons; hover one for its name and what it does.
 
 - **Play** (a triangle) plays the track from bar 1, and **Stop** (a square, on the same button while it plays) goes back there. The Space bar does the same.
-- **Record** (the red circle) counts in, then records what you play from bar 1 until you press **Stop** (or Space): the notes and how hard you played them, pitch bend, the mod wheel, the sustain pedal and other controllers, from the computer keys, the on-screen keyboard and wheels, and MIDI. It records into the selected [layer](#layers), replacing what was in it, while the other layers play along. The track plays back through the synth, so it sounds like whatever the synth does now. A note played just before bar 1 counts as starting on it.
+- **Record** (the red circle) counts in, then records what you play from bar 1 until you press **Stop** (or Space): the notes and how hard you played them, pitch bend, the mod wheel, the sustain pedal and other controllers, from the computer keys, the on-screen keyboard and wheels, and MIDI. It records into the selected [layer](#layers), replacing what was in it, while the other layers play along. The track plays back through its synths (each layer's own, or the track's), so it sounds like whatever they do now. A note played just before bar 1 counts as starting on it.
 - The **position** shows the bar and beat (during the count-in, bars 0 and below).
 
 **Tempo**
@@ -140,10 +141,12 @@ The transport buttons are icons; hover one for its name and what it does.
 - The **Layer** squares 1 to 9 are the track's [layers](#layers) (when they start a line of the bar, without the word "Layer").
 - **Loop** (two arrows going round) makes the track play round and round, and next to it is the loop's length in bars (see [Looping](#looping)). With Loop off, the track's length in bars is there instead, with a timeline of the whole track that fills as it plays: you see how long it is and where you are. It turns red while you record, and grows as you record past the end.
 - **Quantize** makes the track's notes start on the nearest 1/4, 1/8, 1/16 or 1/32 note when it plays. What you played is kept, so you can change it any time. A new track starts at 1/16; *Off* plays it as you played it.
+- **Swing**, beside it, plays every other step of the Quantize grid late, for a shuffle: 50% puts it on the triplet, 75% as late as a dotted note. It needs Quantize on, and is saved with the track.
+- Right-click a layer to give it a name (such as *Bass*), shown when you point at it and saved with the track.
 
 ### Layers
 
-A track has 9 layers, all played on the same synth, so you can build a part up one take at a time: a bass line in layer 1, then chords over it in layer 2, then a melody in layer 3. Click a layer to pick it; the next recording goes there and replaces only what you record in that layer: its notes if you play some, and the moves of each knob you turn (see [Knob moves](#knob-moves-automation)).
+A track has 9 layers, so you can build a part up one take at a time: a bass line in layer 1, then chords over it in layer 2, then a melody in layer 3. Click a layer to pick it; the next recording goes there and replaces only what you record in that layer: its notes if you play some, and the moves of each knob you turn (see [Knob moves](#knob-moves-automation)).
 
 | Square | Means |
 |---|---|
@@ -153,7 +156,9 @@ A track has 9 layers, all played on the same synth, so you can build a part up o
 | Amber, number struck through | Muted |
 | Blue ring around it | Soloed |
 
-Right-click a layer for **Solo** (only that layer plays; soloing another layer moves the solo there, and Ctrl+click on Solo adds the layer to those soloed instead), **Mute** and **Clear Layer...** (asks first, and can't be undone). Mute and solo are saved with the track.
+Right-click a layer for **Solo** (only that layer plays; soloing another layer moves the solo there, and Ctrl+click on Solo adds the layer to those soloed instead), **Mute**, **Synth** and **Clear Layer...** (asks first, and can't be undone). Mute and solo are saved with the track.
+
+Every layer plays on the track's synth unless you give it one of its own: right-click it, then **Synth** and pick another of the project's synths (add them in the [Synths](#synths) tab), or *The Track's* to go back. So one track can play a bass on one synth and chords on another, each on its own layer. Selecting a layer opens its synth in the editor, and what you play goes to it, so you hear the part you're about to record. A layer's tooltip says when it has a synth of its own.
 
 ### Looping
 
@@ -173,7 +178,7 @@ Moves are kept by the control's name, so a track keeps working on another synth 
 
 The tempo, time signature, metronome and count-in are remembered. While the song is stopped, the Tempo node keeps its own clock running, so tempo-synced sounds keep moving while you play.
 
-The track is part of the project and saved with it (**File > Save Project**). **File > Export > Track...** saves it as a `.mst` file of its own, and **File > Open...** or **Import > Track...** opens one. The **Track** menu has *New Track* (you're asked first when the track has something in it), *Automation...* and *Undo Recording*. A track plays on whichever synth is open, so you can try it on another one from the **Synths** tab. *Undo Recording* brings back the layer you last recorded into, as it was before; after an edit on the [step grid](#steps) it's *Undo Step Edit*. Each undo goes one more back (up to 64).
+The track is part of the project and saved with it (**File > Save Project**). **File > Export > Track...** saves it as a `.mst` file of its own, and **File > Open...** or **Import > Track...** opens one. The **Track** menu has *New Track* (you're asked first when the track has something in it), *Track Info...* (its name, description and key, who made it, its copyright and license, and a link), *Automation...* and *Undo Recording*. A track remembers the tempo it was made at: it's saved with the project's tempo, opening it on its own sets the tempo bar to it, and importing one made at another tempo asks which tempo to use. A track plays on its synth, and each layer on its own if it has one: clicking another synth in the **Synths** tab plays the selected layer on it instead (the track's synth, for a layer without its own), so you can try a part on another sound. *Undo Recording* brings back the layer you last recorded into, as it was before; after an edit on the [step grid](#steps) it's *Undo Step Edit*. Each undo goes one more back (up to 64).
 
 ## Bottom panel (app only)
 
@@ -273,11 +278,13 @@ In **File > Settings** you can swap the two (the scroll wheel bends, and after a
 | Open from Clipboard | Ctrl+Shift+V | Opens a synth's, project's or song's text from the clipboard, such as one an AI wrote (a code block around it is fine). It opens as an unsaved project. |
 | Save Project | Ctrl+S | Saves the project as a `.msp`, and writes back the linked synths and track that changed (see [projects](../reference/files.md#projects-msp-and-songs-mss-app-only)). After opening a synth or track on its own, saves that file. |
 | Save Project As... | Ctrl+Shift+S | |
-| Export > Song... | | The whole project in one `.mss` file, to share |
+| Song Info... | | The song's title, description, credits (author, copyright, license, link), album, track number, genre and year, saved with the project and in a song. Every field is optional; an empty one uses the track's (**Track > Track Info...**). **Export > Audio** tags the file with it. |
+| Export > Song... | | The whole project in one `.mss` file, to share: compressed (about 4 to 8 times smaller), or readable text if you choose it in **Settings...** |
 | Export > Synth..., Track... | | The open synth, or the track, as a file of its own, which the project then links to |
+| Export > Audio... | Ctrl+R | The track played on its synth (each layer on its own, if it has one), rendered as an audio file (a final mix): choose the **Format** (WAV, FLAC, MP3 or Ogg Vorbis), the passes round a loop, the tempo, and the format's setting: for WAV 16-bit, 24-bit or 32-bit float; for FLAC 16-bit or 24-bit; for MP3 the **Bitrate**, 128 to 320 kbps; for Ogg Vorbis the **Quality**, 3 to 10 (about 112 to 500 kbps); then 44.1, 48 or 96 kHz (MP3: 44.1 or 48) and where to save it. WAV keeps the sound as it is, and so does FLAC, in about half the space; MP3 and Ogg make much smaller files to share, and Ogg sounds better at the same size (MiniSynth's MP3 encoder is a simple one, so use a high bitrate). It renders faster than real time, with a progress bar (then *Encoding* for FLAC, MP3 and Ogg), and goes on after the end until the sound dies away (reverb and releases, at most 10 s). A sound that keeps going without notes (a wind or a drone) would never die away, so the tail also ends, faded out, once its level stays below -60 dB without getting quieter, and says so: to have such a sound fade out with the song, multiply it by a [Tempo](../nodes/modulators.md#tempo) node's Track Playing. It then says how loud it got, and whether anything was cut off at full scale. The file is tagged, so players and file browsers show it, from **File > Song Info...**: the title, description, album, track number, genre and year, and the credits (author, copyright, license and link), each empty one taken from the track's (**Track > Track Info...**), with the track's key and the tempo. The song's author is the album artist, and the contributing artists are the song's author and the track's author, if that's someone else. Most players have no license field, so the comment reads *description · License: ...*; the link is the author's web page (Explorer's *Author URL*; a WAV file, which has none, adds it to the comment). |
 | Import > Synth..., Track... | | Adds a synth file to the project, or makes a track file its track, linked |
 | Track File | | When the track is linked: *Write Back on Save*, *Locate...*, *Unlink* |
-| Settings... | | App only: [bending and modulating with the mouse](#bending-and-modulating-while-you-play) (on or off, which of the mouse and the scroll wheel bends, and how far each goes), the MIDI input, the theme, and the [update check](install.md#updates) (on or off, and *Check now*). Saved in `settings.ini` in MiniSynth's [settings folder](../reference/files.md#other-files). |
+| Settings... | | App only: [bending and modulating with the mouse](#bending-and-modulating-while-you-play) (on or off, which of the mouse and the scroll wheel bends, and how far each goes), the MIDI input, how songs are exported (*Compressed* or *Readable text*), the theme, and the [update check](install.md#updates) (on or off, and *Check now*). Saved in `settings.ini` in MiniSynth's [settings folder](../reference/files.md#other-files). |
 | Exit | | App only |
 
 **File** (in the plugin) has *New Synth* (Ctrl+N), *Open Synth...* (Ctrl+O), *Open Synth from Clipboard* (Ctrl+Shift+V), *Save Synth* (Ctrl+S) and *Save Synth As...* (Ctrl+Shift+S): the plugin works on one synth, saved as a `.msy`.
@@ -302,7 +309,7 @@ Select several nodes with Ctrl+click, or by dragging a rectangle on an empty par
 
 **View**: *Reset Layout* puts every window, panel and size back as on a new install: the windows docked where they start, the Controls drawer open at its usual width, the bottom panel on the piano at its usual height, every drum shown on the step grid, and the Automation window closed. Your settings, theme, tempo and files aren't touched. *Theme* (*Dark* or *Light*) is shared by the app and the plugin, and remembered. In the plugin's controls view, the **Light Theme** / **Dark Theme** button next to **Open Synth...** and **Edit Synth** switches it too.
 
-**Synth**: *New Synth* starts the open synth again from the default patch; *Clear Synth* removes every node and variable. Both can be undone.
+**Synth**: *New Synth* starts the open synth again from the default patch; *Clear Synth* removes every node and variable. Both can be undone. *Synth Info...* sets its name and description, who made it, its copyright and license, and a link, saved in the synth.
 
 **Track** (app only): see [the transport](#transport-app-only).
 
@@ -314,6 +321,6 @@ The menus are in that order: File, Edit, View, Synth, Track (in the app) and Abo
 
 ## Files
 
-In the app, the project (`.msp`) holds its synths and its track, each inline or linked to a file of its own (see [projects](../reference/files.md#projects-msp-and-songs-mss-app-only)). You can also drop a project, song, synth or track on the window to open it, or double-click one (see [Installing](install.md#opening-files-with-a-double-click)).
+In the app, the project (`.msp`) holds its synths and its track, each inline or linked to a file of its own (see [projects](../reference/files.md#projects-msp-and-songs-mss-app-only)). You can also drop a project, song, synth or track on the window to open it, or double-click one (see [Installing](install.md#opening-files-with-a-double-click)); a song double-clicked opens in [MiniSynth Player](../guides/player.md) when it's installed (use **File > Open...** to edit it).
 
 A synth is saved as one `.msy` file: the graph, every input value, the variables, node positions, the canvas view, and any loaded audio files. It's readable text, and it's compiled whenever it's opened. The plugin opens the same files. See [Files and formats](../reference/files.md).

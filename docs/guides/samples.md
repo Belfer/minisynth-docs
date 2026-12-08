@@ -1,6 +1,6 @@
 # The sample projects
 
-MiniSynth comes with a `samples` folder of over fifty finished instruments, sorted into folders by what they are: basses, leads, keys, pads, strings, winds and so on. Open one with **File > Open...** (**File > Open Synth...** in the plugin), or add it to the project you have open with **File > Import > Synth...** (it joins the **Synths** tab), and take it apart: each shows a different way to build a synth from nodes. They're all polyphonic, with per-note sound design before *Voice Output* and shared effects after *Voice Mix*.
+MiniSynth comes with a `samples` folder of over sixty finished instruments, sorted into folders by what they are: basses, leads, keys, pads, strings, winds and so on. Open one with **File > Open...** (**File > Open Synth...** in the plugin), or add it to the project you have open with **File > Import > Synth...** (it joins the **Synths** tab), and take it apart: each shows a different way to build a synth from nodes. They're all polyphonic, with per-note sound design before *Voice Output* and shared effects after *Voice Mix*.
 
 | Folder | What's in it |
 |---|---|
@@ -16,8 +16,9 @@ MiniSynth comes with a `samples` folder of over fifty finished instruments, sort
 | `voices` | Choirs and a talkbox |
 | `drums` | Single drums and a General MIDI kit |
 | `ai` | Five synths written by AIs that were asked to share their feelings |
+| `songs` | A whole song as a project, its instruments in `songs/synths` (app and MiniSynth Player) |
 
-They're all about as loud as each other (a single note at velocity 0.8 is about -16 dB), so you can switch between them without touching the volume; each has a **Volume** control (**Master Vol** in `ai`) under *Output* (*General* in `drum_kit`). All of them except the drawbar organ and `entropy_drone` play louder the harder you play, and sound at their set level at velocity 0.8: plucked, struck and keyboard sounds by about 9 dB from soft to hard, the rest more gently. The **mod wheel** adds vibrato to the leads, the bowed strings and the winds.
+They're all about as loud as each other (a single note at velocity 0.8 is about -16 dB; the song's synths in `songs/synths` are balanced for the song instead), so you can switch between them without touching the volume; each has a **Volume** control (**Master Vol** in `ai`) under *Output* (*General* in `drum_kit`). All of them except the drawbar organ and `entropy_drone` play louder the harder you play, and sound at their set level at velocity 0.8: plucked, struck and keyboard sounds by about 9 dB from soft to hard, the rest more gently. The **mod wheel** adds vibrato to the leads, the bowed strings and the winds.
 
 ## Synths by genre
 
@@ -178,16 +179,101 @@ Tunes are in semitones (±12) and move the whole drum, its pitch drops included;
 
 The kit selects each drum with *Comparator* nodes on the note number, which is also a good example of building key-split instruments.
 
-## Drum loops (`samples/tracks`)
+## Tracks (`samples/tracks`)
 
-[Tracks](../getting-started/tour.md#transport-app-only) to open with **File > Open...** in the app. Each is a 2-bar loop on one layer, recorded on `drum_kit`, which opens with it, so it shows on the [step grid](../getting-started/tour.md#steps) for you to change while it plays (`half_time` on 1/8 steps, the others on 1/16). A track doesn't keep a tempo, so set it on the transport bar. Mute or solo single drums with the grid's **M** and **S**, or build on a loop in another [layer](../getting-started/tour.md#layers); **File > Import > Track...** puts one in the project you have open.
+[Tracks](../getting-started/tour.md#transport-app-only) to open with **File > Open...** in the app, in a folder for each genre. Each opens with the synth it was recorded on, so it plays as it is; click another synth on the **Synths** tab to hear the selected layer on it (its knob moves follow controls of the same name). Each keeps the tempo it was written for (opening one sets the transport bar to it), its key, and names for its layers. **File > Import > Track...** puts one in the project you have open.
 
-| Track | What it is | Tempo |
+Between them they show what a track can hold besides notes: knob moves, pitch bends, the mod wheel and the sustain pedal, parts on several layers, time signatures other than 4/4, notes off the grid (Quantize off), and tracks that play once instead of looping. Quantize is 1/16 and Loop is on unless a table says otherwise.
+
+### Drums (`tracks/drums`)
+
+Two-bar loops on one layer, on `drum_kit`, so they show on the [step grid](../getting-started/tour.md#steps) for you to change while they play. Mute or solo single drums with the grid's **M** and **S**, or build on a loop in another [layer](../getting-started/tour.md#layers).
+
+| Track | What it is | BPM |
 |---|---|---|
-| `half_time` | Kick, hi-hats on the eighths, and the snare and clap on beat 3 (Quantize 1/8) | 80-100 |
-| `drum_and_bass` | A two-step: the kick on 1 and the "and" of 3, the snare on 2 and 4, ghost snares and busy hats | 170-175 |
-| `drum_roll` | Snare 16ths swelling over two bars into a tom fill, landing on the crash as it comes round | Any |
-| `suspicious_drumloop` | A slow, laid-back groove that sounds oddly familiar. Any resemblance is purely coincidental | About 90 |
+| `half_time` | Kick, hi-hats on the eighths, and the snare and clap on beat 3 (Quantize 1/8) | 120 |
+| `boom_bap` | A dusty 90s hip hop beat: heavy kick, cracking snare with ghost notes, an open hat to turn it round; knob moves give the kick a longer boom and tune the snare down | 90 |
+| `suspicious_drumloop` | A slow, laid-back groove that sounds oddly familiar. Any resemblance is purely coincidental | 90 |
+| `bossa_nova` | The bossa clave on the side stick, the kick's gentle pulse, soft hi-hats and the pedal on 2 and 4 | 130 |
+| `shuffle_blues_drums` | A blues shuffle in 12/8: ride and hi-hat pedal on the triplet swing, ghost snares, a tom fill (Quantize 1/8) | 120 |
+| `drum_and_bass` | A two-step: the kick on 1 and the "and" of 3, the snare on 2 and 4, ghost snares and busy hats | 174 |
+| `drum_roll` | Snare 16ths swelling over two bars into a tom fill, landing on the crash as it comes round | 120 |
+
+### Electronic (`tracks/electronic`)
+
+| Track | Synth | What it is | BPM |
+|---|---|---|---|
+| `house_stabs` | `house_chord_stab` | Off-beat Fm7 and Eb7 stabs with a push into each bar; **Decay** opens over two bars and closes again | 124 |
+| `acid_line` | `techno_acid_bass` | A 16th-note acid line in A with accents and octave jumps; **Drive** turns up over the first bar, and **Delay** opens in the second | 130 |
+| `trance_arp` | `trance_supersaw_lead` | A 16th arpeggio over Am, F, C and G, with held chords on layer 2; **Detune** widens over the four bars and **Reverb** grows at the end | 138 |
+| `dubstep_wobble` | `dubstep_deep_wobble` | Half time: the wobble starts again with every note, so the notes' rhythm is the wobble's; **Cutoff**, **Wavetable** and **Resonance** change the growl | 140 |
+| `dnb_reese_roller` | `dnb_reese_bass` | A rolling reese line in E minor; **Cutoff** opens over three bars and the **Phaser** swirls deeper | 174 |
+| `synthwave_drive` | `synthwave_brass_lead` | A brassy lead over F, G, Am and Em chords (layer 2), bending up into the high note, the mod wheel on the long notes, **Chorus** widening | 100 |
+| `clockwork_sequence` | `neural_pulse_clockwork` | IDM in 5/4: a seven-note figure going round against the bar's ten eighths, so it lands differently every bar, over a 3+2 pulse on layer 2; **Filter Cutoff** opens and **Comb Feedback** flips | 110 |
+
+### Hip hop (`tracks/hip_hop`)
+
+| Track | Synth | What it is | BPM |
+|---|---|---|---|
+| `lofi_guitar` | `classical_guitar` | Lazy, swung strums of Cmaj7, Am7, Dm7 and G7, played loose (Quantize off), the tone turned dark with **Brightness** | 80 |
+| `talkbox_hook` | `talkbox_lead` | A West coast funk hook over Cm7 to F7, sliding up into notes and falling off them (pitch bends); **Drive** up in the second half | 92 |
+| `trap_808` | `trap_808_bass` | A half-time 808 line with a triplet roll, and pitch bends gliding between notes; **Drive** up in the second bar (Quantize 1/32) | 145 |
+
+### Jazz and soul (`tracks/jazz_soul`)
+
+| Track | Synth | What it is | BPM |
+|---|---|---|---|
+| `sax_ballad` | `alto_sax` | A late-night ballad in E flat played freely (Quantize off): scoops up into notes, mod-wheel vibrato on the long ones, a fall off the last; plays once | 66 |
+| `neo_soul_keys` | `pop_fm_electric_piano` | Dm9, G13, Cmaj9 and A7b9, held on the sustain pedal (CC 64), and an answering line on layer 2; **Chorus** deepens in the second half | 85 |
+| `walking_bass` | `pizzicato` | A walking line through Gm7, C7, Fmaj7 and D7, a note a beat with chromatic steps into each chord and a triplet skip (Quantize off) | 140 |
+
+### Orchestral (`tracks/orchestral`)
+
+| Track | Synth | What it is | BPM |
+|---|---|---|---|
+| `cello_lament` | `cello` | A slow tune in D minor played freely (Quantize off): it bends up into its first note, the mod wheel swells the vibrato on the long notes, and **Reverb** grows on the last; plays once | 60 |
+| `brass_fanfare` | `trumpet` | A fanfare in C for three trumpets, one on each layer: the tune, a third under it, and the roots (mute or solo them to hear each); plays once | 112 |
+| `string_ostinato` | `orchestral_strings` | Film-score 16ths in D minor over held low notes (layer 2); **Attack** turned right down at the start so the 16ths speak, **Cutoff** opening as it builds | 120 |
+| `harp_lullaby` | `harp` | A lullaby in 6/8: broken chords in eighths, a tune above on layer 2, **Brightness** opening up halfway (Quantize 1/8) | 100 |
+| `bell_peal` | `tubular_bells` | Change ringing on six bells, "plain hunt": every bell once a bar, neighbours swapping each row, back to rounds after twelve bars (6/8, Quantize 1/8) | 90 |
+
+### World (`tracks/world`)
+
+| Track | Synth | What it is | BPM |
+|---|---|---|---|
+| `balkan_flute` | `flute` | A dance tune in 7/8, counted 2+2+3, accented on each group, with the mod wheel adding vibrato to the held notes | 150 |
+| `celtic_jig` | `tin_whistle` | An Irish-style jig in D in 6/8, running eighths with quick grace notes (cuts) before some notes (Quantize off) | 170 |
+
+### Ambient (`tracks/ambient`)
+
+| Track | Synth | What it is | BPM |
+|---|---|---|---|
+| `choir_drone` | `female_choir` | Slow chords over a held A (layer 2), the **Vowel** moving from "oo" through "ah" and back; plays once (Quantize 1/4) | 60 |
+| `ambient_waltz` | `ambient_cinematic_pad` | Eight bars of slow chords in 3/4 over a low D, **Reverb** growing and the **LFO Rate** slowing; plays once (Quantize 1/4) | 66 |
+| `wind_chimes_garden` | `wind_chimes` | Pentatonic notes in no fixed rhythm (Quantize off), a few at a time, then a gust of many | 90 |
+
+### Rock (`tracks/rock`)
+
+| Track | Synth | What it is | BPM |
+|---|---|---|---|
+| `crunch_riff` | `rock_crunch_guitar` | A power-chord riff in E, palm-muted chugs between the open chords, a whole-tone bend at the end, more **Drive** in the second bar | 120 |
+
+## Songs (`samples/songs`)
+
+A whole song, saved as a project, to open with **File > Open...** in the app: press Play and it plays to the end. [MiniSynth Player](player.md) plays it too. Its instruments are linked synth files in `songs/synths`, so you can also open or import each one on its own.
+
+`celtic_pub_session.msp` is an Irish pub session in 6/8 at 170 BPM: the Celtic Jig in D, then a second jig in G for the lift, 136 bars played once. Each instrument is a [layer with a synth of its own](../getting-started/tour.md#layers), so selecting a layer opens its synth in the editor, and you can mute or solo instruments the same way. Quantize is off, for the cuts, rolls and banjo triplets.
+
+| Layer | Synth | How it's made |
+|---|---|---|
+| 1 | `bodhran` | A goatskin frame drum with a tipper: C2 (36) the open bass stroke, C#2 (37) a mid stroke, D2 (38) a top stroke near the rim. |
+| 2 | `guitar` | Six-string acoustic strumming, a chord per key: major chords on their root from D3 to C#4 (50-61), minor chords an octave up (62-73, so E minor is E4). Velocity above 0.7 is a downstroke with the bass string. |
+| 3 | `fiddle` | Real violin recordings, one Sample Player per recorded note from D4 to B5, with vibrato only on held notes. The recordings are from the University of Iowa Musical Instrument Samples, built into the synth file, which makes it much bigger than the others. |
+| 4 | `whistle` | A D tin whistle, D5 to B6: breath in the bore, a tongued chiff, and vibrato on held notes. |
+| 5 | `banjo` | An Irish tenor banjo, D3 to B4: one steel string per note, a plectrum click and a drum-head body. |
+| 6 | `accordion` | A B/C button accordion, D4 to B5: three wet-tuned reeds, bellows air and a valve click. |
+| 7 | `pipes` | The uilleann pipes' chanter, D4 to B5: one double reed through a conical bore, bag pressure and reed rasp. |
+| 8 | `drones` | Three drone reeds (bass, baritone, tenor) at two and four times the key held: D2 (38) gives the usual D drones, held under the tune. |
 
 ## Synths by AIs (`samples/ai`)
 

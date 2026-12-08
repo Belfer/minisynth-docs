@@ -3,8 +3,9 @@
 MiniSynth comes as:
 
 - **MiniSynth**, the standalone app: the editor plus a playable keyboard and a transport to record and loop tracks, using your default sound card.
+- **MiniSynth Player**: plays songs, projects and tracks from a playlist, like a music player. See [MiniSynth Player](../guides/player.md).
 - **MiniSynth** as a VST3 and a VST2 plugin: the synth's controls, with the whole editor inside. See [Using the plugin in a DAW](plugins.md).
-- The **sample projects**: over fifty finished instruments to open and take apart. See [The sample projects](../guides/samples.md).
+- The **sample projects**: over sixty finished instruments and a whole song to open and take apart. See [The sample projects](../guides/samples.md).
 
 It runs on Windows 10 and 11 (64-bit), macOS 11 or later (Apple Silicon and Intel) and Linux (x86-64, X11).
 
@@ -21,7 +22,7 @@ Download the latest version for your system from the [download page](https://bel
 
 ### Windows installer
 
-The installer puts the app in `Program Files\MiniSynth` with a Start menu shortcut (and a desktop one if you tick it), and the plugins where DAWs find them: the VST3 plugin in `C:\Program Files\Common Files\VST3`, and the VST2 plugin in a folder you choose (`C:\Program Files\VSTPlugins` unless you change it). Untick the plugins on the *Select Components* page to install only the app. It also makes MiniSynth open its files: double-click a project (`.msp`), song (`.mss`), synth (`.msy`) or track (`.mst`) to open it in the app. To update, run the newer installer: it replaces the old version and keeps your settings. Uninstall it from Windows' *Installed apps*; your settings stay in your user folder.
+The installer puts the app in `Program Files\MiniSynth` with a Start menu shortcut (and a desktop one if you tick it), and the plugins where DAWs find them: the VST3 plugin in `C:\Program Files\Common Files\VST3`, and the VST2 plugin in a folder you choose (`C:\Program Files\VSTPlugins` unless you change it). Untick the plugins on the *Select Components* page to install only the app. It also makes MiniSynth open its files, each type with its own icon: double-click a project (`.msp`), synth (`.msy`) or track (`.mst`) to open it in the app, or a song (`.mss`) to play it in MiniSynth Player (to edit a song, right-click it and pick **Open with > MiniSynth**, or use **File > Open...** in the app). The player is ticked on the *Select Components* page; untick it to leave it out, and songs open in MiniSynth instead. To update, run the newer installer: it replaces the old version and keeps your settings. Uninstall it from Windows' *Installed apps*; your settings stay in your user folder.
 
 Windows may warn that the installer is from an unknown publisher, because it isn't signed yet. Click **More info**, then **Run anyway**.
 
@@ -29,11 +30,11 @@ The sample synths are installed in `Program Files\MiniSynth\samples`, which only
 
 ### What's in a download
 
-Each zip has the standalone app at the top, three folders, `VST3/` and `VST2/` (the plugins) and `samples/` (the sample projects), the licence (`LICENSE.md`) and the third-party notices. The Linux one also has `install-file-types.sh` (see [Opening files with a double-click](#opening-files-with-a-double-click)). MiniSynth is free to use and comes as is, without warranty; see the [licence](https://belfer.github.io/minisynth-docs/license). The app keeps its settings in your user folder (see [Files and formats](../reference/files.md#other-files)), so you can put it anywhere. Every version, older ones included, is also on the [releases page](https://github.com/Belfer/minisynth-docs/releases).
+Each zip has the standalone app and MiniSynth Player at the top, three folders, `VST3/` and `VST2/` (the plugins) and `samples/` (the sample projects), the licence (`LICENSE.md`) and the third-party notices. The Linux one also has `install-file-types.sh` and the `icons/` it installs (see [Opening files with a double-click](#opening-files-with-a-double-click)). MiniSynth is free to use and comes as is, without warranty; see the [licence](https://belfer.github.io/minisynth-docs/license). The app keeps its settings in your user folder (see [Files and formats](../reference/files.md#other-files)), so you can put it anywhere. Every version, older ones included, is also on the [releases page](https://github.com/Belfer/minisynth-docs/releases).
 
 ### Opening files with a double-click
 
-The Windows installer sets this up (see above). With the Windows zip, right-click a file, choose **Open with**, and pick `MiniSynth.exe`.
+The Windows installer sets this up (see above). With the Windows zip, right-click a file, choose **Open with**, and pick `MiniSynth.exe` (for songs, `MiniSynthPlayer.exe` to play them).
 
 On Linux, run the script that comes with the app once, from the folder you unpacked into:
 
@@ -41,7 +42,7 @@ On Linux, run the script that comes with the app once, from the folder you unpac
 ./install-file-types.sh
 ```
 
-It registers MiniSynth's file types and a menu entry for your user only (in `~/.local/share`), with no `sudo`. Run it again if you move the folder; `./install-file-types.sh --remove` undoes it.
+It registers MiniSynth's file types with their icons, and menu entries for MiniSynth and MiniSynth Player, for your user only (in `~/.local/share`), with no `sudo`. Songs open in the player, the other types in MiniSynth. Run it again if you move the folder; `./install-file-types.sh --remove` undoes it.
 
 On macOS this isn't possible yet: it needs MiniSynth to come as an app bundle, which is coming in a later version. Until then, open files with **File > Open...**, or drop one on the app's window.
 

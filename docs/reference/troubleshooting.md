@@ -103,11 +103,24 @@ Only variables marked *Automatable* are DAW parameters. Promote the input to a v
 | *Opened, with some notes* | A project's linked file is missing, or was changed elsewhere since the project was saved. Each note says which version is used. |
 | *Couldn't open the project* (or song, synth, track) | The file isn't one MiniSynth can read; the message says why. A file *saved by a newer version of MiniSynth* needs that version: update the app. |
 | *Couldn't open the file* | MiniSynth opens projects (`.msp`), songs (`.mss`), synths (`.msy`) and tracks (`.mst`). |
-| *Nothing to open* | **Open from Clipboard** found no synth, project or song in the clipboard. |
+| *Nothing to open* | **Open from Clipboard** found no synth, project or song in the clipboard. A compressed song can't go through the clipboard: export it with **File > Settings... > Files > Readable text**, or open the file. |
+| *The compressed song is cut short* | The file is incomplete (a download or copy that stopped early). Get the whole file again. |
+| *The compressed song is damaged* | Its bytes were changed, often by copying or sending it as text (an email body, a chat message, a text editor). Send the file itself, or export it as readable text (**File > Settings... > Files**). |
+| *Saved by a newer version of MiniSynth (compressed song version ...)*, *compressed in a way this version doesn't know* | Update MiniSynth to open it. |
+| *Only songs (.mss) are compressed* | The file holds a project, synth or track packed like a song. Save it again from the app that made it. |
+| *The song is too big to compress* | Export it as readable text (**File > Settings... > Files**). |
 | *Song exported, without some parts* | A part had nothing to put in the song, such as a linked file that's missing with no copy in the project. Locate it (right-click it in the Synths tab, or **File > Track File**), then export again. |
 | *Unsupported WAV format* | Use PCM 8/16/24/32-bit or 32/64-bit float WAV files. |
 
+**A layer plays on the track's synth instead of its own.** Its synth has errors (or, for a track on its own, its synth file isn't where the track says), so it falls back to the track's synth, in the app's export, MiniSynth Player and `--render` alike (`--render` says *a layer's synth has errors*). Open the layer's synth and fix it, or check it with `MiniSynth --check`.
+
+**An export ends with a note about a steady tail.** A sound that keeps going without notes (wind, a drone, noise) never dies away, so the export ends once its level stays below -60 dB without getting quieter, and fades it out. To have it stop with the song, multiply it by a [Tempo](../nodes/modulators.md#tempo) node's Track Playing.
+
+**MiniSynth Player greys out a file, or says its synth doesn't load or has errors.** A track on its own needs its synth file where the track says (next to it, relative to the track); move the synth back or open the track in MiniSynth and save it again. A synth with errors: open it in MiniSynth, which lists them. See [MiniSynth Player](../guides/player.md#what-plays).
+
 To check a file without opening the app, run `MiniSynth --check <file>` in a terminal: it prints the errors and warnings of a synth, track, project or song (each of its synths compiled).
+
+`MiniSynth --render <file.mst, .msp or .mss>` renders the track to an audio file, as **File > Export > Audio** does, without opening the app: `--out file.wav` (a WAV next to the file by default; `.flac`, `.mp3` or `.ogg` for those formats), `--tempo BPM` (the file's tempo by default, else 120), `--passes N` (times round a loop), `--bits 16|24|32` (WAV and FLAC, 24 by default; FLAC has no 32), `--bitrate 32..320` (MP3, in kbps, 320 by default), `--quality -1..10` (Ogg Vorbis, 6 by default; both wider than the export window offers) and `--rate 44100|48000|96000` (48 kHz by default; MP3 can't be 96 kHz). The file is tagged with a project's or song's **Song Info** (title, description, credits, album, track number, genre and year; each empty field the track's) and the track's key and tempo, as **File > Export > Audio** does.
 
 ## Known limitations
 

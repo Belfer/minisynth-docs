@@ -37,6 +37,7 @@ link <from node> <output index> <to node> <input index>   a connection; after bo
 - **Node ids** are unique positive integers (1, 2, 3... is fine). **Variable ids** are a separate set of unique positive integers.
 - **Positions** only matter for how the graph looks. Lay the graph out left to right in signal order, about 230 units apart horizontally and 170 vertically, with the global section below the voice section.
 - Don't write `resource` lines (embedded audio files): you can't produce them. Use the built-in wavetables.
+- Optional credits: start the file with `minisynth 2` instead and put an `info` line after it, `info name="..." description="..." author="..." copyright="..." license="..." link="..."` (any of them). Everything else stays the same.
 
 ### Variables
 
@@ -202,7 +203,8 @@ minisong 1
 synth id="lead" name="Lead"
 synth id="pad" name="Pad"
 track id="riff" name="Riff"
-view synth="lead" track="riff"
+view synth="lead" track="riff" tempo=128
+info name="Night Riff" author="AI" description="A 2-bar riff"
 
 @part synth "lead"
 minisynth 1
@@ -215,25 +217,34 @@ minisynth 1
 @end
 
 @part track "riff"
-minitrack 1
-track bars=2 time=4/4 loop=1 quantize=16
+minitrack 3
+synth part="lead"
+track bars=2 time=4/4 loop=1 quantize=16 tempo=128 key="C minor" name="Riff"
+layer number=1 name="Lead"
+layer number=2 name="Pad" part="pad"
 note beat=0 length=0.5 key=60 velocity=0.8
 note beat=0.5 length=0.5 key=63 velocity=0.7
+note beat=0 length=8 key=48 velocity=0.6 layer=2
 param beat=0 lane="Cutoff" value=0.2
 param beat=4 lane="Cutoff" value=0.8
 @end
 ```
 
-- First the entries: a `synth` or `track` line per part, with an `id` (lowercase letters, digits and `-`, unique) and a `name` (shown, in quotes). Then `view`: the synth that's open and the track that plays.
+- First the entries: a `synth` or `track` line per part, with an `id` (lowercase letters, digits and `-`, unique) and a `name` (shown, in quotes). Then `view`: the synth that's open, the track that plays and its `tempo` (BPM, 20 to 300; opening the song sets the transport to it, 120 when left out).
+- `info` (optional): the song's title and credits, which exported audio is tagged with: `name`, `description`, `author`, `copyright`, `license`, `link`, `album`, `number` (1 to 999), `genre`, `year`. Leave out what you don't know.
 - Then each part's text between `@part <kind> "<id>"` and `@end`, exactly as its own file would be. No line inside a part may start with `@`.
-- **The track plays on the synth that's open** (`view synth=`); the other synths are in the app's Synths tab, where the user switches between them and the track keeps playing. Several synths playing at once (channels) come in a later version, so put what must sound together in one synth (one track can play a bass line and chords on the same synth, on different layers).
+- **The track plays on its synth**: the part its `synth part="<id>"` line names (the one that's open, `view synth=`, when it names none). A layer can play another synth part: `layer number=<1-9> part="<id>"` in the track's text (with `name=` too, if you like). So one track can play a bass line on one synth and chords on another, each on its own layer.
 - The user opens it with **File > Open...**, or copies your reply and uses **File > Open from Clipboard** (a code block around it is fine). It opens as a new project.
+- Always write a song as text, as above. MiniSynth saves songs compressed by default (the same text, packed, so the file is smaller) and opens both kinds, so a song you write as text opens as it is. You can't read or edit a compressed song; ask the user to export it again with **File > Settings... > Files > Readable text**, or to open it and copy the parts you need.
 
-### The track part (minitrack 1)
+### The track part (minitrack 3)
 
 ```text
-minitrack 1                                       first line, always
+minitrack 3                                       first line, always (minitrack 1 also opens, without the bracketed 3 lines)
+synth part="<id>"                                 the synth part the track plays on (3)
 track bars=<n> time=<beats>/<unit> loop=<0|1> quantize=<0|4|8|16|32> [muted=<layers>] [solo=<layers>]
+      [tempo=<BPM>] [swing=<0-0.75>] [key="<note> <scale>"] [name="..."] [description="..."]   (3)
+layer number=<1-9> [name="..."] [part="<id>"]     a layer's name, and the synth part it plays on (3; the track's when left out)
 note beat=<start> length=<length> key=<0-127> velocity=<0-1> [layer=<1-9>]
 bend beat=<b> value=<-1 to 1>                     pitch bend
 cc beat=<b> number=<0-127> value=<0-1>            a controller: 1 mod wheel, 64 sustain (>= 0.5 held), 4 the hi-hat pedal
@@ -246,7 +257,7 @@ param beat=<b> lane="<control name>" value=<0-1>  a knob move: the synth's varia
 - `quantize` snaps note starts when the track plays (16: 16ths); write notes on the grid anyway.
 - `layer` (1 to 9, 1 when left out) groups parts, such as the bass line on 1 and chords on 2, so the user can mute, solo or re-record each one.
 - `param` lanes move a control by its **variable name**, 0 to 1 across its range (0.5 is the middle of a log knob's travel, not of its Hz). Only use names of variables in the synth that plays the track.
-- Leave out `synth` and `recent` lines (they're for track files on their own); in a song the project says which synth plays.
+- In a song, leave out `recent` lines and the `path=` and `synth=` fields (they're for track files on their own): name synths by part id, `synth part="<id>"` for the track's and `layer number=<n> part="<id>"` for a layer's own.
 - A drum track needs a drum synth: one whose notes play different drums, on the General MIDI notes (36 kick, 38 snare, 42 closed hi-hat, 46 open hi-hat, 49 crash).
 
 ## Every node
@@ -686,6 +697,7 @@ Outputs:
 - 2 **BPM** (Control): The tempo in beats per minute.
 - 3 **Beat Phase** (Control): A ramp from 0 to 1 over each Division, in step with the song's position: 0 on each beat (or bar) of the timeline. It stays still while the DAW is stopped.
 - 4 **Playing** (Gate): 1 while the DAW is playing. In the app it's always 1.
+- 5 **Track Playing** (Gate): 1 while the song plays: in the app, while the track plays (not while stopped or counting in); in a DAW, while it plays (as Playing). Use it for sounds that belong to the song rather than to the notes, such as wind or rain: multiply them by it, through a [Slew Limiter](nodes/modulators.md#slew-limiter) to fade them in and out. Added in 1.4.
 
 In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo in the transport bar, along the bottom of the window. While the song plays, Beat Phase follows its position from bar 1; while it's stopped, Beat Phase keeps counting (from bar 1 again after Stop), so tempo-synced sounds keep moving while you play.
 

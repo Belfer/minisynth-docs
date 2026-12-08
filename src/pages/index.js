@@ -29,7 +29,7 @@ const FEATURES = [
     text: 'Promote any input to a variable and it becomes a knob, slider or switch on the synth’s controls, automatable from your DAW.',
   },
   {
-    title: 'Over fifty instruments',
+    title: 'Over sixty instruments',
     text: 'Basses, leads, keys, pads, strings, winds, drums and more, ready to play and to take apart. Or have an AI write one for you.',
   },
 ];

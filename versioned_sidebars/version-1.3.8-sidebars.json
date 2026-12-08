@@ -1,0 +1,178 @@
+{
+  "docs": [
+    {
+      "type": "doc",
+      "id": "README",
+      "label": "Home"
+    },
+    {
+      "type": "category",
+      "label": "Getting started",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "getting-started/install",
+          "label": "Installing"
+        },
+        {
+          "type": "doc",
+          "id": "getting-started/tour",
+          "label": "A tour of the editor"
+        },
+        {
+          "type": "doc",
+          "id": "getting-started/first-synth",
+          "label": "Your first synth"
+        },
+        {
+          "type": "doc",
+          "id": "getting-started/plugins",
+          "label": "Using the plugin in a DAW"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Concepts",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "concepts/signals",
+          "label": "Signals and pin types"
+        },
+        {
+          "type": "doc",
+          "id": "concepts/sections",
+          "label": "Voices and the global section"
+        },
+        {
+          "type": "doc",
+          "id": "concepts/parameters",
+          "label": "Variables and automation"
+        },
+        {
+          "type": "doc",
+          "id": "concepts/resources",
+          "label": "Wavetables, samples and curves"
+        },
+        {
+          "type": "doc",
+          "id": "concepts/quality",
+          "label": "Sound quality and latency"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Guides",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "guides/recipes",
+          "label": "Patching recipes"
+        },
+        {
+          "type": "doc",
+          "id": "guides/samples",
+          "label": "The sample projects"
+        },
+        {
+          "type": "doc",
+          "id": "guides/growl",
+          "label": "Designing a dubstep growl"
+        },
+        {
+          "type": "doc",
+          "id": "guides/ai",
+          "label": "Making synths with an AI"
+        },
+        {
+          "type": "doc",
+          "id": "guides/player",
+          "label": "MiniSynth Player"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Node reference",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "nodes/io",
+          "label": "Inputs and outputs"
+        },
+        {
+          "type": "doc",
+          "id": "nodes/generators",
+          "label": "Generators"
+        },
+        {
+          "type": "doc",
+          "id": "nodes/modulators",
+          "label": "Modulators"
+        },
+        {
+          "type": "doc",
+          "id": "nodes/filters",
+          "label": "Filters"
+        },
+        {
+          "type": "doc",
+          "id": "nodes/distortion",
+          "label": "Distortion"
+        },
+        {
+          "type": "doc",
+          "id": "nodes/effects",
+          "label": "Effects"
+        },
+        {
+          "type": "doc",
+          "id": "nodes/math",
+          "label": "Math and logic"
+        },
+        {
+          "type": "doc",
+          "id": "nodes/utilities",
+          "label": "Utilities"
+        }
+      ],
+      "link": {
+        "type": "doc",
+        "id": "nodes/README"
+      }
+    },
+    {
+      "type": "category",
+      "label": "Reference",
+      "collapsible": true,
+      "collapsed": false,
+      "items": [
+        {
+          "type": "doc",
+          "id": "reference/shortcuts",
+          "label": "Keyboard and mouse"
+        },
+        {
+          "type": "doc",
+          "id": "reference/files",
+          "label": "Files and formats"
+        },
+        {
+          "type": "doc",
+          "id": "reference/troubleshooting",
+          "label": "Troubleshooting"
+        }
+      ]
+    }
+  ]
+}

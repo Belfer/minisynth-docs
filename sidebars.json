@@ -91,6 +91,11 @@
           "type": "doc",
           "id": "guides/ai",
           "label": "Making synths with an AI"
+        },
+        {
+          "type": "doc",
+          "id": "guides/player",
+          "label": "MiniSynth Player"
         }
       ]
     },

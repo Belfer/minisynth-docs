@@ -78,5 +78,5 @@ The Reverb runs once, however many notes play, and the Limiter guarantees the ou
 ## Where next
 
 - [Patching recipes](../guides/recipes.md): velocity, key tracking, stereo, layering and more.
-- [The sample projects](../guides/samples.md): over fifty finished instruments to open and take apart.
+- [The sample projects](../guides/samples.md): over sixty finished instruments and a whole song to open and take apart.
 - [Node reference](../nodes/README.md): every node and pin.

@@ -153,6 +153,7 @@ The tempo as a rate or a time at a note length, for tempo-synced LFOs and delays
 | BPM | Control | The tempo in beats per minute. |
 | Beat Phase | Control | A ramp from 0 to 1 over each Division, in step with the song's position: 0 on each beat (or bar) of the timeline. It stays still while the DAW is stopped. |
 | Playing | Gate | 1 while the DAW is playing. In the app it's always 1. |
+| Track Playing | Gate | 1 while the song plays: in the app, while the track plays (not while stopped or counting in); in a DAW, while it plays (as Playing). Use it for sounds that belong to the song rather than to the notes, such as wind or rain: multiply them by it, through a [Slew Limiter](modulators.md#slew-limiter) to fade them in and out. Added in 1.4. |
 
 In a DAW, the tempo and position come from the project, so the plugin follows tempo changes. In the standalone app, set the tempo in the transport bar, along the bottom of the window. While the song plays, Beat Phase follows its position from bar 1; while it's stopped, Beat Phase keeps counting (from bar 1 again after Stop), so tempo-synced sounds keep moving while you play.
 

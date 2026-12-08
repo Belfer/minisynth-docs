@@ -9,13 +9,14 @@
 | Ctrl+Shift+V | Open a synth, project or song from the clipboard (plugin: a synth; also in its controls view) |
 | Ctrl+S | Save project (plugin: the synth) |
 | Ctrl+Shift+S | Save project as (plugin: the synth) |
+| Ctrl+R | In the app: export the track as audio (**File > Export > Audio...**) |
 | Ctrl+Z | Undo |
 | Ctrl+Y, Ctrl+Shift+Z | Redo |
 | Ctrl+C, Ctrl+X | Copy or cut the selected nodes (Node Editor focused) |
 | Ctrl+V | Paste nodes where the mouse is (Node Editor focused) |
 | Ctrl+D | Duplicate the selected nodes (Node Editor focused) |
 | Delete | Delete the selected nodes (Node Editor focused) |
-| Esc | Close a dialog or message; in the app, quit (asks about unsaved changes) |
+| Esc | Close a dialog or message; disarm a control armed for the mouse wheel; otherwise, in the app, quit (asks about unsaved changes) |
 | Space | In the app: play from bar 1, or stop (not while typing in a text field) |
 | Home | Recenter: fit the whole graph in view (Node Editor focused) |
 
@@ -62,7 +63,7 @@ Two rows of keys play about two and a half octaves, laid out like a piano: the l
 - A held key keeps its note if you change the octave or key, and releases it when you let go.
 - Keys don't play while you're typing in a text field or a dialog is open, or while Ctrl, Alt or Cmd is held.
 - Switching to another window releases all notes.
-- **While you hold keys**, the scroll wheel moves the mod wheel, and a **right-click** lets you bend them with the mouse (move it up or down). Right-click again, or let go of every key, to have the mouse back. See [Bending and modulating while you play](../getting-started/tour.md#bending-and-modulating-while-you-play).
+- **While you hold keys**, the scroll wheel moves the mod wheel (except over a control you clicked to arm it, which it changes), and a **right-click** lets you bend them with the mouse (move it up or down). Right-click again, or let go of every key, to have the mouse back. See [Bending and modulating while you play](../getting-started/tour.md#bending-and-modulating-while-you-play).
 
 Note names here use the convention where MIDI 60 is C4; some DAWs (Ableton Live, Logic, Cubase) call it C3, and FL Studio calls it C5.
 
@@ -97,15 +98,16 @@ They play at velocity 0.8; click a drum higher up to hit it harder. See [Drum ki
 | Shift+scroll or a sideways swipe | Move a bar at a time (when the track is longer than the grid) |
 | Click a drum's **M** or **S** | Mute it, or solo it (soloing another moves the solo there) |
 | Ctrl+click **S** | Add the drum to those soloed |
-| Click a layer square | Pick the layer to record into |
-| Right-click a layer square | *Solo*, *Mute*, *Clear Layer...* (Ctrl+click *Solo* adds it to those soloed) |
+| Click a layer square | Pick the layer to record into; its synth opens in the editor, and what you play goes to it |
+| Right-click a layer square | Its name, *Solo*, *Mute*, *Synth* (*The Track's*, or another of the project's synths) and *Clear Layer...* (Ctrl+click *Solo* adds it to those soloed) |
 
-See [Steps](../getting-started/tour.md#steps) and [Layers](../getting-started/tour.md#layers).
+See [Steps](../getting-started/tour.md#steps) and [Layers](../getting-started/tour.md#layers). MiniSynth Player has keys of its own: see [Playing](../guides/player.md#playing).
 
 ## Controls
 
 | Mouse | Action |
 |---|---|
 | Drag a knob up or down | Turn it (Shift: fine) |
+| Click a control, then scroll over it | Change it (about 1% a notch, Shift: 0.1%; one step for whole numbers, choices and toggles). Click elsewhere or press Escape to stop |
 | Double-click a knob | Back to its default |
 | Right-click a control | *Reset to* its default |
